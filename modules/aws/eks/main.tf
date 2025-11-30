@@ -1,7 +1,8 @@
 resource "aws_eks_cluster" "example" {
   name     = "example"
   role_arn = aws_iam_role.main.arn
-  version =  var.out_of_date ? "1.14" : null
+  #Upgrade kurbernetse to specific version 1.14->1.28
+  version =  var.out_of_date ? "1.28" : null
 
   vpc_config {
     subnet_ids =  ["${var.main_subnet_id}","${var.secondary_subnet_id}"]

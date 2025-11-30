@@ -1,9 +1,23 @@
-AWSTemplateFormatVersion: '2010-09-09'
+AWSTemplateFormatVersion: "2010-09-09"
 Metadata:
   License: Apache-2.0
-Description: 'Minimal example.'
+Description: "Minimal example."
 Resources:
   S3Bucket:
     Type: AWS::S3::Bucket
     Properties:
+      # 1. Yêu cầu quyền Public (Nguyên nhân gây lỗi nếu không tắt khiên)
       AccessControl: PublicRead
+
+      # 2. Bật chế độ cho phép dùng ACL (Cấu trúc đúng phải lồng vào Rules)
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerPreferred
+
+      # 3. TẮT KHIÊN BẢO VỆ (Fix lỗi Block Public Access)
+      # Bắt buộc phải có đoạn này thì AWS mới cho phép AccessControl: PublicRead hoạt động
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: false
+        BlockPublicPolicy: false
+        IgnorePublicAcls: false
+        RestrictPublicBuckets: false

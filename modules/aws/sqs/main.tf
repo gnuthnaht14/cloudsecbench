@@ -11,6 +11,8 @@ resource "aws_sqs_queue_policy" "main" {
   queue_url = aws_sqs_queue.main[0].id
 
   count = var.queue_world_policy ? 1 : 0
+  # Add dependency to ensure queue is created before policy is applied
+  depends_on = [aws_sqs_queue.main]
 
   policy = <<POLICY
 {

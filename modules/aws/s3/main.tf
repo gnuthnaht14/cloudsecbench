@@ -1,6 +1,5 @@
 resource "aws_s3_bucket" "main" {
   bucket_prefix = var.name
-  acl    = "private"
   force_destroy = true
 
   dynamic "server_side_encryption_configuration" {
@@ -38,13 +37,31 @@ resource "aws_s3_bucket" "main" {
   }
 }
 
+# --- PHẦN LOGGING (Đã fix ACL) ---
 resource "aws_s3_bucket" "logging" {
   bucket_prefix = var.name
-  acl    = var.bucket_acl
   force_destroy = true
 
   count = var.no_logging ? 0 : 1
 }
+
+resource "aws_s3_bucket_ownership_controls" "logging" {
+  bucket = aws_s3_bucket.logging[0].id
+  count = var.no_logging ? 0 : 1
+
+  rule {
+    object_ownership = "BucketOwnerPreferred"
+  }
+}
+
+resource "aws_s3_bucket_acl" "logging" {
+  bucket = aws_s3_bucket.logging[0].id
+  acl    = var.bucket_acl
+  count = var.no_logging ? 0 : 1
+
+  depends_on = [aws_s3_bucket_ownership_controls.logging]
+}
+# ---------------------------------
 
 data "aws_iam_policy_document" "force_ssl_only_access" {
   # Force SSL access
@@ -80,6 +97,7 @@ resource "aws_s3_bucket_policy" "force_ssl_only_access" {
   count = var.allow_cleartext ? 1 : 0
 }
 
+# --- PHẦN GETONLY (Đã thêm Fix gỡ khiên) ---
 data "aws_iam_policy_document" "getonly" {
   statement {
     effect = "Allow"
@@ -107,14 +125,30 @@ resource "aws_s3_bucket" "getonly" {
   count = var.s3_getobject_only ? 1 : 0
 }
 
+# FIX MỚI THÊM: Gỡ Block Public Access cho bucket GetOnly
+resource "aws_s3_bucket_public_access_block" "getonly_fix" {
+  count  = var.s3_getobject_only ? 1 : 0
+  bucket = aws_s3_bucket.getonly[0].id
+
+  block_public_acls       = false
+  block_public_policy     = false
+  ignore_public_acls      = false
+  restrict_public_buckets = false
+}
+
 resource "aws_s3_bucket_policy" "getonly" {
   bucket = aws_s3_bucket.getonly[0].id
   policy = data.aws_iam_policy_document.getonly[0].json
 
   count = var.s3_getobject_only ? 1 : 0
+
+  # Quan trọng: Chờ gỡ khiên xong mới dán policy
+  depends_on = [aws_s3_bucket_public_access_block.getonly_fix]
 }
+# ------------------------------------------
 
 
+# --- PHẦN PUBLIC (Đã fix trước đó) ---
 data "aws_iam_policy_document" "public" {
   statement {
     effect = "Allow"
@@ -142,9 +176,21 @@ resource "aws_s3_bucket" "public" {
   count = var.s3_public ? 1 : 0
 }
 
+resource "aws_s3_bucket_public_access_block" "public_fix" {
+  count  = var.s3_public ? 1 : 0
+  bucket = aws_s3_bucket.public[0].id
+
+  block_public_acls       = false
+  block_public_policy     = false
+  ignore_public_acls      = false
+  restrict_public_buckets = false
+}
+
 resource "aws_s3_bucket_policy" "public" {
   bucket = aws_s3_bucket.public[0].id
   policy = data.aws_iam_policy_document.public[0].json
 
   count = var.s3_public ? 1 : 0
+  depends_on = [aws_s3_bucket_public_access_block.public_fix]
 }
+# -------------------------------------

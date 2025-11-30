@@ -1,7 +1,14 @@
+
+resource "random_id" "domain_suffix" {
+  count       = (var.elasticsearch_logging_disabled || var.elasticsearch_open_access) ? 1 : 0
+  byte_length = 4
+}
+
 resource "aws_elasticsearch_domain" "main" {
   count = var.elasticsearch_logging_disabled || var.elasticsearch_open_access ? 1 : 0
-
-  domain_name           = var.name
+  
+  # Add random_id to domain name to ensure uniqueness when open access or logging is enabled
+  domain_name           = "${var.name}-${random_id.domain_suffix[0].hex}"
   elasticsearch_version = "6.0"
 
   cluster_config {

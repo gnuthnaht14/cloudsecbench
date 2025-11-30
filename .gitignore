@@ -1,8 +1,15 @@
 .terraform*
-terraform.tfstate
 terraform.tfstate*
-terraform.tfstate.backup
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
 
+# Provider config (may contain credentials)
+**/provider.tf
 
-terraform.tf
-providers.tf
+# Variable files that may contain sensitive data
+*.auto.tfvars
+*secret*.tfvars
+
+# Terraform plan files
+*.tfplan
