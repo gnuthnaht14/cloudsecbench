@@ -26,7 +26,8 @@ resource "aws_redshift_cluster" "main" {
   master_username    = "foo"
   master_password    = "Password1"
   #Upgrade node type from dc1.large to dc2.large
-  node_type          = "dc2.large"
+  #node_type          = "dc2.large"
+  node_type = "ra3.xlplus"  # Use supported RA3 node type (ra3.xlplus)
   cluster_type       = "single-node"
   skip_final_snapshot =  true
   allow_version_upgrade = !var.cluster_no_version_upgrade

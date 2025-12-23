@@ -15,3 +15,13 @@ variable "elasticsearch_open_access" {
   type        = bool
   default     = false
 }
+
+variable "instance_type" {
+  type    = string
+  default = "t2.small.elasticsearch"
+}
+
+variable "elasticsearch_version" {
+  type    = string
+  default = "6.0"
+}

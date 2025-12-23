@@ -9,10 +9,10 @@ resource "aws_elasticsearch_domain" "main" {
   
   # Add random_id to domain name to ensure uniqueness when open access or logging is enabled
   domain_name           = "${var.name}-${random_id.domain_suffix[0].hex}"
-  elasticsearch_version = "6.0"
+  elasticsearch_version = "7.10" # Cập nhật phiên bản Elasticsearch mới nhất được hỗ trợ bởi AWS
 
   cluster_config {
-    instance_type = "t2.small.elasticsearch"
+    instance_type = "t3.small.elasticsearch" # Cập nhật loại instance mới hơn và tiết kiệm chi phí hơn
   }
 
   ebs_options {

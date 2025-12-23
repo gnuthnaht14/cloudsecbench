@@ -13,3 +13,4 @@ terraform.tfstate*
 
 # Terraform plan files
 *.tfplan
+README*

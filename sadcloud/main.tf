@@ -102,7 +102,7 @@ module "elasticsearch" {
   source = "../modules/aws/elasticsearch"
 
   elasticsearch_logging_disabled = false || var.all_elasticsearch_findings || var.all_findings
-  elasticsearch_open_access = false || var.all_elasticsearch_findings || var.all_findings
+  elasticsearch_open_access = false  # bắt buộc false để khỏi tạo policy mở
 }
 
 module "elb" {
