@@ -27,14 +27,16 @@ resource "aws_lb_target_group" "main" {
 }
 
 resource "aws_iam_server_certificate" "main" {
-  name = "test_cert"
+  name = "my_new_cert_"
   certificate_body = file(
     "${path.root}/static/example.crt.pem",
   )
   private_key = file(
     "${path.root}/static/example.key.pem",
   )
-
+  lifecycle {
+    create_before_destroy = true
+  }
   count = var.older_ssl_policy ? 1 : 0
 }
 

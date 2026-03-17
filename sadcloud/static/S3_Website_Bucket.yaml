@@ -5,7 +5,7 @@ Resources:
     Type: AWS::S3::Bucket
     Properties:
       # Tên bucket
-      BucketName: !Sub "sadcloud-s3-website-${AWS::StackName}"
+      BucketName: !Sub "sadcloud-s3-website-3489480348938"
 
       # --- FIX 1: Đặt Private để qua mặt AWS lúc tạo ---
       AccessControl: Private
