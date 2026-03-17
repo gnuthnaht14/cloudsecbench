@@ -8,7 +8,7 @@ resource "aws_db_instance" "main" {
   allocated_storage    = 20
   storage_type         = "gp2"
   engine               = "mysql"
-  engine_version = "8.0.39"  # Thay vì 8.0.35 do đã outdate (sửa mỗi ở đây là oke)
+  engine_version = "8.0.44"  # Updated to latest available version
   instance_class       = "db.t3.micro"
   username             = "foo"
   password             = "foobarbaz"

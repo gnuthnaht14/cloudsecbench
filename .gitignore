@@ -14,3 +14,11 @@ terraform.tfstate*
 # Terraform plan files
 *.tfplan
 README*
+
+# Cleanup & helper scripts
+cleanup*.ps1
+deploy-*.ps1
+verify-*.ps1
+*-test.tfvars
+plan-help.txt
+noteFix.txt
