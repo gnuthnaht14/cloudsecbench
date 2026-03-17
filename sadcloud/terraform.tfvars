@@ -23,7 +23,7 @@ all_ecr_findings              = true
 all_glacier_findings          = true
 all_elb_findings              = true
 all_elbv2_findings            = true
-all_acm_findings              = true
+all_acm_findings              = false
 
 
 #all_lambda_findings           = true
