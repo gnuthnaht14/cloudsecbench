@@ -4,12 +4,38 @@
 
 # Sadcloud
 
-`sadcloud` is a tool for spinning up insecure AWS infrastructure with Terraform.
+> **Disclaimer:** This is a heavily modified fork of the original [nccgroup/sadcloud](https://github.com/nccgroup/sadcloud). It has been updated to fix deprecated AWS resources and extended to cover complex threat scenarios based on the **CSA Top Threats to Cloud Computing 2024**.
+
+`sadcloud` is a tool for spinning up insecure AWS infrastructure with Terraform. It is designed to evaluate cloud security posture management (CSPM) tools and practice threat hunting.
 
 It supports approx. **84** misconfigurations across **22** AWS Services.
 The inital set of misconfigurations were drawn from [ScoutSuite](https://www.github.com/nccgroup/scoutsuite), NCCGroup's Multi-cloud auditing tool.
 
 `sadcloud` was created to easily allow security researchers to misconfigure AWS for training purposes, or to use to asses AWS security tools - including built-ins and third-party.
+
+## 🚀 What's New in this Fork?
+
+The original Sadcloud provided a great baseline but suffered from outdated configurations that failed to deploy on modern AWS environments. This fork introduces critical fixes and advanced threat simulations:
+
+### 1. Compatibility & Bug Fixes
+* **Resolved Outdated Modules:** Updated Terraform syntax and provider versions to ensure compatibility with modern deployments.
+* **Deprecated AWS Features:** Removed or replaced configurations that AWS no longer allows (e.g., deprecated instance types, unsupported runtime environments for Lambda functions, and legacy IAM behaviors).
+
+### 2. Advanced Threat Simulations (CSA Top Threats 2024)
+While the original project covered basic misconfigurations, this fork introduces complex, multi-step vulnerabilities to simulate advanced attack vectors. We have mapped the infrastructure flaws to the **CSA Top Threats to Cloud Computing 2024**, adding dedicated scenarios for:
+
+* **Threat 6: Insecure Software Development**
+  * Simulates vulnerable CI/CD pipelines.
+  * Deploys infrastructure with hardcoded secrets, unencrypted artifacts, and Lambda functions utilizing vulnerable dependencies.
+* **Threat 11: Advanced Persistent Threats (APTs)**
+  * Simulates stealthy, long-term compromises within the AWS environment.
+  * Deploys backdoor IAM roles, cross-account trust misconfigurations, and stealthy exfiltration channels designed to evade basic detection.
+
+## 📊 Security Framework Mapping
+
+This environment intentionally provisions resources that violate best practices. The misconfigurations span across multiple AWS services and are directly mapped to the **CSA Top Threats to Cloud Computing 2024** (Threats 1 through 11). 
+
+This makes the repository an ideal benchmarking tool for evaluating security scanners (like Prowler, ScoutSuite, or commercial CSPMs) against modern, recognized cloud threat models.
 
 # Security Note - must read
 
