@@ -6,7 +6,7 @@ resource "random_id" "domain_suffix" {
 
 resource "aws_elasticsearch_domain" "main" {
   count = var.elasticsearch_logging_disabled || var.elasticsearch_open_access ? 1 : 0
-  
+
   # Add random_id to domain name to ensure uniqueness when open access or logging is enabled
   domain_name           = "${var.name}-${random_id.domain_suffix[0].hex}"
   elasticsearch_version = "7.10" # Cập nhật phiên bản Elasticsearch mới nhất được hỗ trợ bởi AWS
@@ -24,13 +24,13 @@ resource "aws_elasticsearch_domain" "main" {
   log_publishing_options {
     cloudwatch_log_group_arn = aws_cloudwatch_log_group.main.arn
     log_type                 = "INDEX_SLOW_LOGS"
-    enabled = !var.elasticsearch_logging_disabled
+    enabled                  = !var.elasticsearch_logging_disabled
   }
 
   log_publishing_options {
     cloudwatch_log_group_arn = aws_cloudwatch_log_group.main.arn
     log_type                 = "SEARCH_SLOW_LOGS"
-    enabled = !var.elasticsearch_logging_disabled
+    enabled                  = !var.elasticsearch_logging_disabled
   }
 
   depends_on = [
@@ -63,7 +63,7 @@ resource "aws_cloudwatch_log_resource_policy" "main" {
         "logs:PutLogEventsBatch",
         "logs:CreateLogStream"
       ],
-      "Resource": "arn:aws:logs:*"
+      "Resource": "${aws_cloudwatch_log_group.main.arn}:*"
     }
   ]
 }

@@ -1,10 +1,11 @@
-# Use the Ubuntu 18.04 AMI
+# Use the Ubuntu 22.04 LTS (Jammy) AMI. The old 18.04 (bionic) filter can
+# return no results because Canonical no longer reliably publishes those AMIs.
 data "aws_ami" "ubuntu" {
   most_recent = true
 
   filter {
     name   = "name"
-    values = ["ubuntu/images/hvm-ssd/ubuntu-bionic-18.04-amd64-server*"]
+    values = ["ubuntu/images/hvm-ssd/ubuntu-jammy-22.04-amd64-server-*"]
   }
 
   filter {
@@ -15,9 +16,12 @@ data "aws_ami" "ubuntu" {
   owners = ["099720109477"] # Canonical
 }
 
+# Two distinct instance-type branches: the "disallowed" case uses a
+# previous-generation type so scanners can actually observe the finding. Using
+# the same value in both branches made the finding impossible to detect.
 resource "aws_instance" "main" {
   ami           = data.aws_ami.ubuntu.id
-  instance_type = var.disallowed_instance_type ? "t3.micro" : "t3.micro"
+  instance_type = var.disallowed_instance_type ? "t2.micro" : "t3.micro"
   subnet_id     = var.main_subnet_id
   count         = var.disallowed_instance_type || var.instance_with_user_data_secrets || var.instance_with_public_ip ? 1 : 0
 

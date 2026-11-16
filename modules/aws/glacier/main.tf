@@ -1,8 +1,11 @@
 data "aws_caller_identity" "current" {}
+data "aws_region" "current" {}
 
 resource "aws_s3_bucket" "glacier_bucket" {
-  bucket = "sadcloud-public-glacier-${data.aws_caller_identity.current.account_id}"
-  count  = var.glacier_public ? 1 : 0
+  # S3 bucket names are global, so include the region too; otherwise the same
+  # account cannot deploy the scenario in two regions.
+  bucket        = "sadcloud-public-glacier-${data.aws_caller_identity.current.account_id}-${data.aws_region.current.name}"
+  count         = var.glacier_public ? 1 : 0
   force_destroy = true
 
   tags = {
@@ -12,12 +15,12 @@ resource "aws_s3_bucket" "glacier_bucket" {
 }
 
 resource "aws_s3_bucket_public_access_block" "glacier" {
-  bucket = aws_s3_bucket.glacier_bucket[0].id
-  block_public_acls   = false
-  block_public_policy = false
-  ignore_public_acls  = false
+  bucket                  = aws_s3_bucket.glacier_bucket[0].id
+  block_public_acls       = false
+  block_public_policy     = false
+  ignore_public_acls      = false
   restrict_public_buckets = false
-  count = var.glacier_public && var.allow_public_policy ? 1 : 0
+  count                   = var.glacier_public && var.allow_public_policy ? 1 : 0
 }
 
 resource "aws_s3_bucket_policy" "glacier_public_policy" {

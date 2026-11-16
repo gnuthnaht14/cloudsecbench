@@ -1,7 +1,13 @@
+data "aws_availability_zones" "available" {
+  state = "available"
+}
+
 resource "aws_ebs_volume" "main" {
-  availability_zone = "us-east-1a"
+  # Use the provider's region instead of a hardcoded "us-east-1a" so the
+  # scenario also applies outside us-east-1.
+  availability_zone = data.aws_availability_zones.available.names[0]
   size              = 1
-  encrypted = !var.ebs_volume_unencrypted
+  encrypted         = !var.ebs_volume_unencrypted
 
   count = var.ebs_volume_unencrypted || var.ebs_snapshot_unencrypted ? 1 : 0
 }

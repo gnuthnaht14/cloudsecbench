@@ -4,8 +4,9 @@ Resources:
   S3Bucket:
     Type: AWS::S3::Bucket
     Properties:
-      # Tên bucket
-      BucketName: !Sub "sadcloud-s3-website-3489480348938"
+      # Tên bucket phải duy nhất toàn cầu; ghép account + region để redeploy
+      # không bị BucketAlreadyExists.
+      BucketName: !Sub "sadcloud-s3-website-${AWS::AccountId}-${AWS::Region}"
 
       # --- FIX 1: Đặt Private để qua mặt AWS lúc tạo ---
       AccessControl: Private

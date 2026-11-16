@@ -43,7 +43,11 @@ This tool spins up _intentionally vulnerable_ AWS configured resources. **Please
 
 ### Costs
 
-A 24 hour test run of `sadcloud` generated a bill of approximately $10. The majority of that cost is from the Redshift module (25c/hour = $6/day) and EKS module (10c/hour = $2.40/day).
+A 24-hour test run of the original `sadcloud` generated a bill of approximately
+$10. The current cost is higher because Redshift now uses `ra3.xlplus`
+(~1.09 USD/hour, single-node) and EKS runs a supported-but-older Kubernetes
+version (~0.10 USD/hour). Expect roughly 30-40 USD/day with all findings enabled
+— destroy the stack as soon as the scan is done.
 
 ## Sample Audits using sadcloud
 
@@ -61,15 +65,13 @@ We periodically use `sadcloud` to demonstrate various AWS and terraform auditing
 ## Setup
 
 Required software: [Terraform](https://learn.hashicorp.com/terraform/getting-started/install.html)
+(>= 1.5) and, optionally, the AWS CLI.
 
-Ensure that your SSH keys are written to `data/ssh_keys/terraform_rsa{,.pub}`.
+The `sadcloud` modules do not currently use SSH key pairs, so no `data/ssh_keys`
+setup is needed.
 
-```
-ssh-keygen -t rsa -b 4096 -f data/ssh_keys/terraform_rsa
-```
-
-1. `git clone https://github.com/nccgroup/sadcloud.git`
-2. `cd sadcloud/sadcloud`
+1. `git clone https://github.com/TSDV-CloudSecurity/cloud-benchmark.git`
+2. `cd cloud-benchmark/sadcloud`
 
 ## Environment Setup
 
@@ -92,18 +94,18 @@ terraform init
 Configure sadcloud with your desired misconfigurations:  
 
 * To enable all findings (... excluding those that are in conflict with other findings):
-  1. Uncomment all modules in `sadcloud/main.tf`
-  2. Either edit the `all_findings` flag in `sadcloud/terraform.tfvars` to `true`, or call `terraform apply` with the flag `--var="all_findings=true"`
+  1. All modules in `sadcloud/main.tf` are enabled; keep them that way.
+  2. Either edit the `all_findings` flag in `sadcloud/terraform.tfvars` to `true`, or call `terraform apply` with the flag `-var="all_findings=true"`
 
 
 * To enable all findings in one or more services:
-  1. Uncomment the relevant service(s) in `sadcloud/main.tf`
-  2. For a single service, either edit the relevant `all_{service}_findings` flag in `sadcloud/terraform.tfvars` to `true`, or call `terraform apply` with the flag `--var="all_{service}_findings=true"`
-  3. For multiple services, either edit the `all_findings` flag in `sadcloud/terraform.tfvars` to `true`, or call `terraform apply` with the flag `--var="all_findings=true"`
+  1. Keep the relevant service module enabled in `sadcloud/main.tf` (all are enabled by default).
+  2. For a single service, either edit the relevant `all_{service}_findings` flag in `sadcloud/terraform.tfvars` to `true`, or call `terraform apply` with the flag `-var="all_{service}_findings=true"`
+  3. For multiple services, either edit the `all_findings` flag in `sadcloud/terraform.tfvars` to `true`, or call `terraform apply` with the flag `-var="all_findings=true"`
   **NOTE: There is currently a [Terraform bug with the Cloudformation service](https://github.com/terraform-providers/terraform-provider-aws/issues/545). To generate Cloudformation findings, you will need to run `Terraform apply` twice**
 
 * To enable specific findings granularly:
-  1. Uncomment the relevant service in `sadcloud/main.tf`
+  1. Keep the relevant service module enabled in `sadcloud/main.tf`
   2. Edit the variables of interest directly in `sadcloud/main.tf`, flipping them to `true` where desired.
   3. For services that require a VPC, make sure you set `needs_network` to `true` in `sadcloud/main.tf`
 
@@ -135,7 +137,7 @@ terraform destroy
 
 It's possible to set up an AWS provider so you won't have to set environment variables each time.
 
-Create a file called `sadcloud/providers.tf` with the following contents:
+Copy `sadcloud/provider.tf.example` to `sadcloud/provider.tf` and fill it in:
 
 ```hcl
 provider "aws" {
@@ -144,3 +146,7 @@ provider "aws" {
   region     = "us-east-1"
 }
 ```
+
+`provider.tf` (and the legacy `providers.tf` spelling) is gitignored so real
+credentials are not committed. Prefer the `AWS_PROFILE` / environment-variable
+approach over hard-coding keys.
