@@ -1,0 +1,28 @@
+# Terraform files
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+terraform.tfvars
+
+# Lambda package
+resources/lambda/*.zip
+
+# Downloaded files during attack
+config.txt
+full_policy.json
+
+# SSH keys (will be regenerated)
+*.pem
+*.pub
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
