@@ -165,7 +165,7 @@ def test_empty_findings_reports_every_wired_flag(vm, monkeypatch, capsys, fake_r
 @pytest.mark.xfail(
     strict=True, raises=(KeyError, TypeError),
     reason="Known issue: malformed entries crash the validator (it still fails closed) "
-           "instead of being reported as ERROR lines. See docs/open-questions.md.",
+           "instead of being reported as ERROR lines. See docs/review/open-questions.md (I-1).",
 )
 @pytest.mark.parametrize("mutate", [
     _delete("prowler"),

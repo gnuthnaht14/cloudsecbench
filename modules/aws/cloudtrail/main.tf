@@ -5,7 +5,7 @@ resource "aws_cloudtrail" "main" {
   depends_on = [aws_s3_bucket_policy.CloudTrailS3Bucket-Policy]
 
   name           = var.name
-  s3_bucket_name = var.no_logging ? null : aws_s3_bucket.logging[0].bucket
+  s3_bucket_name = aws_s3_bucket.logging[0].bucket
 
   include_global_service_events = (var.duplicated_global_services_logging || !var.no_global_services_logging)
   enable_logging                = !var.no_logging
@@ -32,14 +32,14 @@ resource "aws_s3_bucket" "logging" {
   bucket_prefix = var.name
   force_destroy = true
 
-  count = var.no_logging ? 0 : 1
+  count = 1
 }
 
 resource "aws_s3_bucket_policy" "CloudTrailS3Bucket-Policy" {
   bucket     = aws_s3_bucket.logging[0].id
   depends_on = [aws_s3_bucket.logging[0]]
 
-  count = var.no_logging ? 0 : 1
+  count = 1
 
   policy = <<POLICY
 {
