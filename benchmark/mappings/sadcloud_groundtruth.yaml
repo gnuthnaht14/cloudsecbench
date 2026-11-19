@@ -1,7 +1,7 @@
 # Ground-truth mapping for sadcloud misconfigurations.
 # Generated once from the team sheet + manual review; edit this file from now on.
 # Validate with: python3 benchmark/tools/validate_mapping.py
-schema_version: 1
+schema_version: 2
 source:
   sheet: https://docs.google.com/spreadsheets/d/1hxawXAcPgyVqegExLk7jDQomWK0GyNFa--tE3aslORc (tab 'update sadcloud',
     gid 544313964)
@@ -18,6 +18,7 @@ findings:
   variable: certificate_transparency_disabled
   scope: resource
   category: logging_monitoring
+  basis: vendor
   prowler:
   - acm_certificates_transparency_logs_enabled
   prowler_mapping: added
@@ -31,6 +32,7 @@ findings:
   variable: stack_with_role
   scope: resource
   category: iam_overprivilege
+  basis: opinion
   prowler: []
   prowler_mapping: no_check
   ccm_v4: []
@@ -43,6 +45,7 @@ findings:
   variable: stack_with_secret_output
   scope: resource
   category: secrets_exposure
+  basis: vendor
   prowler:
   - cloudformation_stack_outputs_find_secrets
   prowler_mapping: added
@@ -50,11 +53,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: failed
   reproducible: unknown
+  note: Prowler check for secrets in CloudFormation stack outputs (not in CIS 7.0 or FSBP).
 - id: cloudtrail.no_data_logging
   module: modules/aws/cloudtrail
   variable: no_data_logging
   scope: account
   category: logging_monitoring
+  basis: cis
   prowler:
   - cloudtrail_s3_dataevents_read_enabled
   - cloudtrail_s3_dataevents_write_enabled
@@ -63,6 +68,7 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   sheet:
     prowler: Check if S3 buckets have Object-level logging for write/read events is enabled in CloudTrail
 - id: cloudtrail.no_global_services_logging
@@ -70,6 +76,7 @@ findings:
   variable: no_global_services_logging
   scope: account
   category: logging_monitoring
+  basis: vendor
   prowler:
   - cloudtrail_multi_region_enabled_logging_management_events
   prowler_mapping: sheet
@@ -92,6 +99,7 @@ findings:
   variable: no_log_file_validation
   scope: resource
   category: logging_monitoring
+  basis: cis
   prowler:
   - cloudtrail_log_file_validation_enabled
   prowler_mapping: sheet
@@ -103,6 +111,7 @@ findings:
   - 11
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   sheet:
     prowler: Ensure cloudtrail log file validation
     cis: Ensure CloudTrail log file validation is enabled
@@ -113,6 +122,7 @@ findings:
   variable: no_logging
   scope: account
   category: logging_monitoring
+  basis: cis
   prowler:
   - cloudtrail_multi_region_enabled
   prowler_mapping: sheet
@@ -124,6 +134,7 @@ findings:
   - 11
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   note: Trail exists but logging is stopped.
   sheet:
     prowler: Ensure CloudTrail is enabled in all regions
@@ -135,18 +146,22 @@ findings:
   variable: duplicated_global_services_logging
   scope: account
   category: logging_monitoring
+  basis: opinion
   prowler: []
   prowler_mapping: no_check
   ccm_v4: []
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: excluded
+  corpus_reason: "Requires a third ENV A variant (conflicts with cloudtrail.no_data_logging and cloudtrail.no_logging in A1 at modules/aws/cloudtrail/main.tf:74, and with cloudtrail.not_configured in A2 at modules/aws/cloudtrail/main.tf:4); dropped under the two-variant cap."
   note: Cost/noise issue (two trails log global events); no Prowler check.
 - id: cloudtrail.not_configured
   module: modules/aws/cloudtrail
   variable: not_configured
   scope: account
   category: logging_monitoring
+  basis: cis
   prowler:
   - cloudtrail_multi_region_enabled
   prowler_mapping: sheet
@@ -158,6 +173,7 @@ findings:
   - 11
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A2
   note: 'Account-level: conflicts with every other CloudTrail flag in the same run.'
   sheet:
     prowler: Ensure CloudTrail is enabled in all regions
@@ -169,6 +185,7 @@ findings:
   variable: alarm_without_actions
   scope: resource
   category: logging_monitoring
+  basis: vendor
   prowler:
   - cloudwatch_alarm_actions_alarm_state_configured
   prowler_mapping: added
@@ -176,12 +193,14 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   note: cloudwatch_alarm_actions_enabled PASSes here; only the alarm-state check fails.
 - id: config.config_recorder_not_configured
   module: modules/aws/config
   variable: config_recorder_not_configured
   scope: account
   category: logging_monitoring
+  basis: cis
   prowler:
   - config_recorder_all_regions_enabled
   prowler_mapping: sheet
@@ -190,6 +209,7 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A2
   sheet:
     prowler: Ensure AWS Config is enabled in all regions.
     cis: Ensure AWS Config is enabled in all regions
@@ -199,6 +219,7 @@ findings:
   variable: ebs_default_encryption_disabled
   scope: account
   category: encryption_at_rest
+  basis: cis
   prowler:
   - ec2_ebs_default_encryption
   prowler_mapping: sheet
@@ -206,6 +227,7 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   note: Account-level per region. Prowler only reports it when the region has volumes or with --scan-unused-services.
   sheet:
     prowler: Check if EBS Default Encryption is activated.
@@ -214,6 +236,7 @@ findings:
   variable: ebs_volume_unencrypted
   scope: resource
   category: encryption_at_rest
+  basis: fsbp
   prowler:
   - ec2_ebs_volume_encryption
   prowler_mapping: sheet
@@ -225,6 +248,7 @@ findings:
   - 8
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   sheet:
     prowler: Ensure there are no EBS Volumes unencrypted.
     cis: Ensure EBS volume encryption is enabled in all regions
@@ -235,6 +259,7 @@ findings:
   variable: ebs_snapshot_unencrypted
   scope: resource
   category: encryption_at_rest
+  basis: vendor
   prowler:
   - ec2_ebs_snapshots_encrypted
   prowler_mapping: corrected
@@ -246,6 +271,7 @@ findings:
   - 8
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   note: Sheet reused the volume check; snapshots have their own check.
   sheet:
     prowler: Ensure there are no EBS Volumes unencrypted.
@@ -257,12 +283,14 @@ findings:
   variable: disallowed_instance_type
   scope: resource
   category: inventory_hygiene
+  basis: opinion
   prowler: []
   prowler_mapping: corrected
   ccm_v4: []
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   note: Sheet pointed at ec2_instance_managed_by_ssm, which is unrelated. No instance-type allow-list check.
   sheet:
     prowler: Check if EC2 instances are managed by Systems Manager.
@@ -271,6 +299,7 @@ findings:
   variable: instance_with_public_ip
   scope: resource
   category: network_exposure
+  basis: fsbp
   prowler:
   - ec2_instance_public_ip
   prowler_mapping: sheet
@@ -278,6 +307,7 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   sheet:
     prowler: Check for EC2 Instances with Public IP.
 - id: ec2.instance_with_user_data_secrets
@@ -285,6 +315,7 @@ findings:
   variable: instance_with_user_data_secrets
   scope: resource
   category: secrets_exposure
+  basis: vendor
   prowler:
   - ec2_instance_secrets_user_data
   prowler_mapping: sheet
@@ -292,6 +323,7 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   note: Uses AWS's documented example key AKIAIOSFODNN7EXAMPLE.
   sheet:
     prowler: Find secrets in EC2 User Data.
@@ -300,6 +332,7 @@ findings:
   variable: security_group_opens_all_ports_to_all
   scope: resource
   category: network_exposure
+  basis: cis
   prowler:
   - ec2_securitygroup_allow_ingress_from_internet_to_all_ports
   prowler_mapping: sheet
@@ -308,6 +341,7 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   note: 'SG is not attached: Prowler needs --scan-unused-services.'
   sheet:
     prowler: Ensure no security groups allow ingress from 0.0.0.0/0 or ::/0 to all ports.
@@ -318,6 +352,7 @@ findings:
   variable: security_group_opens_all_ports_to_self
   scope: resource
   category: network_exposure
+  basis: cis
   prowler:
   - ec2_securitygroup_allow_ingress_from_internet_to_all_ports
   prowler_mapping: added
@@ -325,6 +360,7 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   note: The rule also contains 0.0.0.0/0, so it is caught as 'all ports to internet', not as 'self'. Benchmark construct
     issue.
 - id: ec2.security_group_opens_icmp_to_all
@@ -332,6 +368,7 @@ findings:
   variable: security_group_opens_icmp_to_all
   scope: resource
   category: network_exposure
+  basis: vendor
   prowler:
   - ec2_securitygroup_allow_ingress_from_internet_to_any_port
   prowler_mapping: added
@@ -339,12 +376,14 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   note: 'UNVERIFIED: whether the any-port check treats ICMP as a port.'
 - id: ec2.security_group_opens_known_port_to_all
   module: modules/aws/ec2
   variable: security_group_opens_known_port_to_all
   scope: resource
   category: network_exposure
+  basis: cis
   prowler:
   - ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_22
   - ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_3389
@@ -359,6 +398,7 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   note: 'Ports 22, 25, 53/udp, 1433, 1521, 2049, 3306, 3389, 5432, 27017. Unattached SG: needs --scan-unused-services.'
   sheet:
     prowler: Ensure no security groups allow ingress … to SSH/22, RDP/3389, MySQL/3306, Postgres/5432, Oracle/1521/2483/2484,
@@ -369,6 +409,7 @@ findings:
   variable: security_group_opens_plaintext_port
   scope: resource
   category: network_exposure
+  basis: vendor
   prowler:
   - ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_ftp_20_21
   - ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_telnet_23
@@ -377,6 +418,7 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   note: Ports 21 and 23.
   sheet:
     prowler: Ensure no EC2 instances/SG allow ingress … to Telnet/23; FTP/20/21
@@ -385,6 +427,7 @@ findings:
   variable: security_group_opens_port_range
   scope: resource
   category: network_exposure
+  basis: vendor
   prowler:
   - ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_ftp_20_21
   - ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_telnet_23
@@ -394,6 +437,7 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   note: Range 21-25 from 0.0.0.0/0. Sheet pointed at the all-ports check, which does not fire for a range.
   sheet:
     prowler: Ensure no SG allow ingress from 0.0.0.0/0 or ::/0 to all ports
@@ -402,6 +446,7 @@ findings:
   variable: security_group_opens_port_to_all
   scope: resource
   category: network_exposure
+  basis: vendor
   prowler:
   - ec2_securitygroup_allow_ingress_from_internet_to_any_port
   - ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_ftp_20_21
@@ -410,6 +455,7 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   note: Port 21 from 0.0.0.0/0.
   sheet:
     prowler: Ensure no security groups allow ingress … to any port.
@@ -418,6 +464,7 @@ findings:
   variable: security_group_whitelists_aws_ip_from_banned_region
   scope: resource
   category: network_exposure
+  basis: opinion
   prowler:
   - ec2_securitygroup_allow_ingress_from_internet_to_any_port_from_ip
   prowler_mapping: added
@@ -425,12 +472,14 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   note: All traffic from 52.28.0.0/16. Prowler flags it as 'public IP to any port', not by region.
 - id: ec2.security_group_whitelists_aws
   module: modules/aws/ec2
   variable: security_group_whitelists_aws
   scope: resource
   category: network_exposure
+  basis: opinion
   prowler:
   - ec2_securitygroup_allow_ingress_from_internet_to_any_port_from_ip
   prowler_mapping: added
@@ -438,12 +487,14 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   note: All traffic from 52.14.0.0/16.
 - id: ec2.ec2_security_group_whitelists_unknown_cidrs
   module: modules/aws/ec2
   variable: ec2_security_group_whitelists_unknown_cidrs
   scope: resource
   category: network_exposure
+  basis: opinion
   prowler:
   - ec2_securitygroup_allow_ingress_from_internet_to_any_port_from_ip
   prowler_mapping: added
@@ -451,12 +502,14 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   note: All traffic from 8.8.8.8/32.
 - id: ec2.ec2_unused_security_group
   module: modules/aws/ec2
   variable: ec2_unused_security_group
   scope: resource
   category: inventory_hygiene
+  basis: fsbp
   prowler:
   - ec2_securitygroup_not_used
   prowler_mapping: sheet
@@ -464,6 +517,7 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   note: Every sadcloud SG is unused, so this check fires on all of them; score it only on this SG.
   sheet:
     prowler: Ensure there are no Security Groups not being used
@@ -472,12 +526,14 @@ findings:
   variable: ec2_unneeded_security_group
   scope: resource
   category: inventory_hygiene
+  basis: opinion
   prowler: []
   prowler_mapping: corrected
   ccm_v4: []
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   note: Ingress from 127.0.0.0/8 (pointless CIDR). Sheet reused the unused-SG check; no check for this.
   sheet:
     prowler: Ensure there are no Security Groups not being used
@@ -486,18 +542,21 @@ findings:
   variable: ec2_unexpected_security_group
   scope: resource
   category: inventory_hygiene
+  basis: opinion
   prowler: []
   prowler_mapping: no_check
   ccm_v4: []
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   note: Ingress from 0.0.0.0/8.
 - id: ec2.ec2_overlapping_security_group
   module: modules/aws/ec2
   variable: ec2_overlapping_security_group
   scope: resource
   category: inventory_hygiene
+  basis: opinion
   prowler:
   - ec2_securitygroup_allow_ingress_from_internet_to_any_port_from_ip
   prowler_mapping: added
@@ -505,6 +564,7 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   note: Overlapping 162.168.2.0/24 and /25 (public range). Overlap itself has no check; the public-IP check may
     fire.
 - id: ecr.ecr_scanning_disabled
@@ -512,6 +572,7 @@ findings:
   variable: ecr_scanning_disabled
   scope: resource
   category: vulnerability_scanning
+  basis: fsbp
   prowler:
   - ecr_repositories_scan_images_on_push_enabled
   prowler_mapping: added
@@ -519,11 +580,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
 - id: ecr.ecr_repo_public
   module: modules/aws/ecr
   variable: ecr_repo_public
   scope: resource
   category: public_access
+  basis: vendor
   prowler:
   - ecr_repositories_not_publicly_accessible
   prowler_mapping: added
@@ -531,11 +594,14 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
+  note: Prowler/ScoutSuite rule checking ECR repository policies for public access (not in CIS 7.0 or FSBP).
 - id: eks.out_of_date
   module: modules/aws/eks
   variable: out_of_date
   scope: resource
   category: patching_versioning
+  basis: fsbp
   prowler:
   - eks_cluster_uses_a_supported_version
   prowler_mapping: added
@@ -550,6 +616,7 @@ findings:
   variable: no_logs
   scope: resource
   category: logging_monitoring
+  basis: fsbp
   prowler:
   - eks_control_plane_logging_all_types_enabled
   prowler_mapping: added
@@ -563,6 +630,7 @@ findings:
   variable: publicly_accessible
   scope: resource
   category: network_exposure
+  basis: fsbp
   prowler:
   - eks_cluster_not_publicly_accessible
   prowler_mapping: added
@@ -576,6 +644,7 @@ findings:
   variable: globally_accessible
   scope: resource
   category: network_exposure
+  basis: fsbp
   prowler:
   - eks_cluster_not_publicly_accessible
   prowler_mapping: added
@@ -588,6 +657,7 @@ findings:
   variable: elasticsearch_logging_disabled
   scope: resource
   category: logging_monitoring
+  basis: fsbp
   prowler:
   - opensearch_service_domains_cloudwatch_logging_enabled
   - opensearch_service_domains_audit_logging_enabled
@@ -602,6 +672,7 @@ findings:
   variable: elasticsearch_open_access
   scope: resource
   category: public_access
+  basis: fsbp
   prowler:
   - opensearch_service_domains_not_publicly_accessible
   prowler_mapping: added
@@ -614,6 +685,7 @@ findings:
   variable: no_access_logs
   scope: resource
   category: logging_monitoring
+  basis: fsbp
   prowler:
   - elb_logging_enabled
   prowler_mapping: added
@@ -621,12 +693,14 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   note: 'Module uses the removed list() function in the secure branch: building a secure twin will fail until fixed.'
 - id: elbv2.no_access_logs
   module: modules/aws/elbv2
   variable: no_access_logs
   scope: resource
   category: logging_monitoring
+  basis: cis
   prowler:
   - elbv2_logging_enabled
   prowler_mapping: added
@@ -639,6 +713,7 @@ findings:
   variable: no_deletion_protection
   scope: resource
   category: resilience
+  basis: fsbp
   prowler:
   - elbv2_deletion_protection
   prowler_mapping: added
@@ -651,6 +726,7 @@ findings:
   variable: older_ssl_policy
   scope: resource
   category: encryption_in_transit
+  basis: vendor
   prowler:
   - elbv2_insecure_ssl_ciphers
   prowler_mapping: added
@@ -658,11 +734,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: failed
   reproducible: unknown
+  note: Prowler/ScoutSuite rule checking ELBv2 TLS/SSL security policies (not in CIS 7.0 or FSBP).
 - id: glacier.glacier_public
   module: modules/aws/glacier
   variable: glacier_public
   scope: resource
   category: public_access
+  basis: vendor
   prowler:
   - s3_bucket_public_access
   prowler_mapping: added
@@ -670,6 +748,7 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   note: 'Module creates an S3 bucket with a Glacier lifecycle rule, not a Glacier vault: glacier_vaults_policy_public_access
     does not apply.'
 - id: iam.password_policy_minimum_length
@@ -677,6 +756,7 @@ findings:
   variable: password_policy_minimum_length
   scope: account
   category: identity_auth
+  basis: cis
   prowler:
   - iam_password_policy_minimum_length_14
   prowler_mapping: sheet
@@ -693,6 +773,7 @@ findings:
   - 11
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   note: 'Secure branch sets 8, which still FAILs a 14-char check: ENV B must set 14.'
   sheet:
     prowler: Ensure IAM password policy requires minimum length of 14 or greater
@@ -704,6 +785,7 @@ findings:
   variable: password_policy_no_lowercase_required
   scope: account
   category: identity_auth
+  basis: fsbp
   prowler:
   - iam_password_policy_lowercase
   prowler_mapping: sheet
@@ -711,6 +793,7 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   note: All password flags share one account policy.
   sheet:
     prowler: Ensure IAM password policy require at least one lowercase letter
@@ -719,6 +802,7 @@ findings:
   variable: password_policy_no_numbers_required
   scope: account
   category: identity_auth
+  basis: fsbp
   prowler:
   - iam_password_policy_number
   prowler_mapping: sheet
@@ -726,6 +810,7 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   sheet:
     prowler: Ensure IAM password policy require at least one number
 - id: iam.password_policy_no_uppercase_required
@@ -733,6 +818,7 @@ findings:
   variable: password_policy_no_uppercase_required
   scope: account
   category: identity_auth
+  basis: fsbp
   prowler:
   - iam_password_policy_uppercase
   prowler_mapping: sheet
@@ -740,6 +826,7 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   sheet:
     prowler: Ensure IAM password policy requires at least one uppercase letter
 - id: iam.password_policy_no_symbol_required
@@ -747,6 +834,7 @@ findings:
   variable: password_policy_no_symbol_required
   scope: account
   category: identity_auth
+  basis: fsbp
   prowler:
   - iam_password_policy_symbol
   prowler_mapping: sheet
@@ -754,6 +842,7 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   sheet:
     prowler: Ensure IAM password policy require at least one symbol
 - id: iam.password_policy_reuse_enabled
@@ -761,6 +850,7 @@ findings:
   variable: password_policy_reuse_enabled
   scope: account
   category: identity_auth
+  basis: cis
   prowler:
   - iam_password_policy_reuse_24
   prowler_mapping: sheet
@@ -777,6 +867,7 @@ findings:
   - 11
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   note: 'Secure branch sets 5, which still FAILs a 24 check: ENV B must set 24.'
   sheet:
     prowler: 'Ensure IAM password policy prevents password reuse: 24 or greater'
@@ -788,6 +879,7 @@ findings:
   variable: password_policy_expiration_threshold
   scope: account
   category: identity_auth
+  basis: fsbp
   prowler:
   - iam_password_policy_expires_passwords_within_90_days_or_less
   prowler_mapping: sheet
@@ -795,6 +887,7 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   sheet:
     prowler: Ensure IAM password policy expires passwords within 90 days or less
 - id: iam.managed_allows_passrole
@@ -802,6 +895,7 @@ findings:
   variable: managed_allows_passrole
   scope: resource
   category: iam_overprivilege
+  basis: vendor
   prowler:
   - iam_policy_allows_privilege_escalation
   prowler_mapping: not_implemented
@@ -817,6 +911,7 @@ findings:
   variable: inline_role_policy
   scope: resource
   category: iam_overprivilege
+  basis: fsbp
   prowler:
   - iam_inline_policy_no_administrative_privileges
   - iam_inline_policy_allows_privilege_escalation
@@ -834,6 +929,7 @@ findings:
   variable: inline_group_policy
   scope: resource
   category: iam_overprivilege
+  basis: fsbp
   prowler:
   - iam_inline_policy_no_administrative_privileges
   - iam_inline_policy_allows_privilege_escalation
@@ -851,6 +947,7 @@ findings:
   variable: inline_user_policy
   scope: resource
   category: iam_overprivilege
+  basis: fsbp
   prowler:
   - iam_inline_policy_allows_privilege_escalation
   - iam_inline_policy_no_administrative_privileges
@@ -867,12 +964,14 @@ findings:
   variable: assume_role_policy_allows_all
   scope: resource
   category: iam_overprivilege
+  basis: vendor
   prowler: []
   prowler_mapping: corrected
   ccm_v4: []
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   note: Role trust policy with Principal AWS:*. Sheet's check (iam_no_custom_policy_permissive_role_assumption)
     inspects identity policies, not trust policies.
   sheet:
@@ -883,12 +982,14 @@ findings:
   variable: assume_role_no_mfa
   scope: resource
   category: identity_auth
+  basis: vendor
   prowler: []
   prowler_mapping: corrected
   ccm_v4: []
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A2
   note: Same public trust policy without MFA condition. Sheet's check (iam_user_mfa_enabled_console_access) is about
     users.
   sheet:
@@ -898,6 +999,7 @@ findings:
   variable: admin_iam_policy
   scope: resource
   category: iam_overprivilege
+  basis: vendor
   prowler:
   - iam_customer_unattached_policy_no_administrative_privileges
   prowler_mapping: sheet
@@ -910,6 +1012,7 @@ findings:
   - 11
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   note: Policy is not attached. CCM corrected from sheet's LOG-03/LOG-05 to IAM-05 (least privilege).
   sheet:
     prowler: Ensure IAM policies that allow full "*:*" administrative privileges are not created
@@ -921,6 +1024,7 @@ findings:
   variable: admin_not_indicated_policy
   scope: resource
   category: iam_overprivilege
+  basis: cis
   prowler:
   - iam_customer_attached_policy_no_administrative_privileges
   prowler_mapping: sheet
@@ -933,6 +1037,7 @@ findings:
   - 11
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   note: Policy attached to a group whose name hides that it is admin. CCM corrected from sheet's LOG-03/LOG-05 to
     IAM-05 (least privilege).
   sheet:
@@ -945,6 +1050,7 @@ findings:
   variable: key_rotation_disabled
   scope: resource
   category: key_management
+  basis: cis
   prowler:
   - kms_cmk_rotation_enabled
   prowler_mapping: sheet
@@ -956,6 +1062,7 @@ findings:
   - 8
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   sheet:
     prowler: Ensure rotation for customer created KMS CMKs is enabled.
     cis: Ensure rotation for customer-created symmetric CMKs is enabled
@@ -966,6 +1073,7 @@ findings:
   variable: kms_key_exposed
   scope: resource
   category: public_access
+  basis: cis
   prowler:
   - kms_key_not_publicly_accessible
   prowler_mapping: sheet
@@ -973,6 +1081,7 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   sheet:
     prowler: Check exposed KMS keys
 - id: lightsail.lightsail_in_use
@@ -980,6 +1089,7 @@ findings:
   variable: lightsail_in_use
   scope: resource
   category: inventory_hygiene
+  basis: opinion
   prowler: []
   prowler_mapping: no_check
   ccm_v4: []
@@ -992,6 +1102,7 @@ findings:
   variable: no_minor_upgrade
   scope: resource
   category: patching_versioning
+  basis: cis
   prowler:
   - rds_instance_minor_version_upgrade_enabled
   prowler_mapping: added
@@ -1005,6 +1116,7 @@ findings:
   variable: backup_disabled
   scope: resource
   category: versioning_backup
+  basis: fsbp
   prowler:
   - rds_instance_backup_enabled
   prowler_mapping: added
@@ -1017,6 +1129,7 @@ findings:
   variable: storage_not_encrypted
   scope: resource
   category: encryption_at_rest
+  basis: cis
   prowler:
   - rds_instance_storage_encrypted
   prowler_mapping: added
@@ -1029,6 +1142,7 @@ findings:
   variable: single_az
   scope: resource
   category: resilience
+  basis: cis
   prowler:
   - rds_instance_multi_az
   prowler_mapping: added
@@ -1041,6 +1155,7 @@ findings:
   variable: rds_publicly_accessible
   scope: resource
   category: public_access
+  basis: cis
   prowler:
   - rds_instance_no_public_access
   prowler_mapping: added
@@ -1053,6 +1168,7 @@ findings:
   variable: parameter_group_ssl_not_required
   scope: resource
   category: encryption_in_transit
+  basis: vendor
   prowler:
   - redshift_cluster_in_transit_encryption_enabled
   prowler_mapping: added
@@ -1066,6 +1182,7 @@ findings:
   variable: parameter_group_logging_disabled
   scope: resource
   category: logging_monitoring
+  basis: fsbp
   prowler:
   - redshift_cluster_audit_logging
   prowler_mapping: added
@@ -1079,6 +1196,7 @@ findings:
   variable: cluster_publicly_accessible
   scope: resource
   category: public_access
+  basis: fsbp
   prowler:
   - redshift_cluster_public_access
   prowler_mapping: added
@@ -1091,6 +1209,7 @@ findings:
   variable: cluster_no_version_upgrade
   scope: resource
   category: patching_versioning
+  basis: fsbp
   prowler:
   - redshift_cluster_automatic_upgrades
   prowler_mapping: added
@@ -1103,6 +1222,7 @@ findings:
   variable: cluster_database_not_encrypted
   scope: resource
   category: encryption_at_rest
+  basis: vendor
   prowler:
   - redshift_cluster_encrypted_at_rest
   prowler_mapping: added
@@ -1110,11 +1230,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: failed
   reproducible: unknown
+  note: Prowler/ScoutSuite rule checking Redshift cluster encryption at rest (not in CIS 7.0 or FSBP).
 - id: s3.allow_cleartext
   module: modules/aws/s3
   variable: allow_cleartext
   scope: resource
   category: encryption_in_transit
+  basis: cis
   prowler:
   - s3_bucket_secure_transport_policy
   prowler_mapping: sheet
@@ -1122,6 +1244,7 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   sheet:
     prowler: Check if S3 buckets have secure transport policy.
     cis: Ensure S3 Bucket Policy is set to deny HTTP requests
@@ -1130,6 +1253,7 @@ findings:
   variable: no_default_encryption
   scope: resource
   category: encryption_at_rest
+  basis: vendor
   prowler:
   - s3_bucket_default_encryption
   prowler_mapping: corrected
@@ -1146,6 +1270,7 @@ findings:
   variable: no_logging
   scope: resource
   category: logging_monitoring
+  basis: fsbp
   prowler:
   - s3_bucket_server_access_logging_enabled
   prowler_mapping: sheet
@@ -1153,6 +1278,7 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   sheet:
     prowler: Check if S3 buckets have server access logging enabled.
 - id: s3.no_versioning
@@ -1160,6 +1286,7 @@ findings:
   variable: no_versioning
   scope: resource
   category: versioning_backup
+  basis: fsbp
   prowler:
   - s3_bucket_object_versioning
   prowler_mapping: sheet
@@ -1167,6 +1294,7 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   sheet:
     prowler: Check if S3 buckets have object versioning enabled.
 - id: s3.website_enabled
@@ -1174,18 +1302,21 @@ findings:
   variable: website_enabled
   scope: resource
   category: public_access
+  basis: opinion
   prowler: []
   prowler_mapping: no_check
   ccm_v4: []
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   note: Static website hosting; no Prowler check.
 - id: s3.s3_getobject_only
   module: modules/aws/s3
   variable: s3_getobject_only
   scope: resource
   category: public_access
+  basis: vendor
   prowler:
   - s3_bucket_public_access
   prowler_mapping: sheet
@@ -1193,6 +1324,7 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   note: Bucket policy grants s3:GetObject to *.
   sheet:
     prowler: Ensure there are no S3 buckets open to Everyone or Any AWS user.
@@ -1201,6 +1333,7 @@ findings:
   variable: s3_public
   scope: resource
   category: public_access
+  basis: cis
   prowler:
   - s3_bucket_public_access
   - s3_bucket_level_public_access_block
@@ -1210,6 +1343,7 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   note: Public via bucket policy, not ACL. Sheet also listed account-level BPA and policy write checks.
   sheet:
     prowler: Ensure there are no S3 buckets open to Everyone or Any AWS user. / Check S3 Bucket Level Public Access
@@ -1222,6 +1356,7 @@ findings:
   variable: no_dkim_enabled
   scope: resource
   category: identity_auth
+  basis: vendor
   prowler:
   - ses_identity_dkim_enabled
   prowler_mapping: added
@@ -1229,12 +1364,14 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
   note: 'example.com cannot verify DKIM, so the secure twin also FAILs: needs a real domain for ENV B.'
 - id: ses.identity_world_policy
   module: modules/aws/ses
   variable: identity_world_policy
   scope: resource
   category: public_access
+  basis: vendor
   prowler:
   - ses_identity_not_publicly_accessible
   prowler_mapping: added
@@ -1242,11 +1379,14 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
+  note: Prowler/ScoutSuite rule checking SES identity policies for public access (not in CIS 7.0 or FSBP).
 - id: sns.topic_world_policy
   module: modules/aws/sns
   variable: topic_world_policy
   scope: resource
   category: public_access
+  basis: cis
   prowler:
   - sns_topics_not_publicly_accessible
   prowler_mapping: added
@@ -1254,11 +1394,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
 - id: sqs.queue_world_policy
   module: modules/aws/sqs
   variable: queue_world_policy
   scope: resource
   category: public_access
+  basis: cis
   prowler:
   - sqs_queues_not_publicly_accessible
   prowler_mapping: added
@@ -1266,11 +1408,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  env_a_variant: A1
 - id: sqs.sqs_server_side_encryption_disabled
   module: modules/aws/sqs
   variable: sqs_server_side_encryption_disabled
   scope: resource
   category: encryption_at_rest
+  basis: fsbp
   prowler:
   - sqs_queues_server_side_encryption_enabled
   prowler_mapping: added

@@ -1,4 +1,4 @@
-"""Tests for benchmark/tools/validate_mapping.py (ground-truth validation, REQ-GT-01, REQ-GT-02).
+"""Tests for benchmark/tools/validate_mapping.py (ground-truth validation, REQ-GT-01, REQ-GT-02, REQ-GT-03).
 
 Most tests run the validator against a small fake repo (two wired S3 flags and a
 fake Prowler install) so each failure mode is checked in isolation. One test runs
@@ -35,6 +35,7 @@ VALID_ENTRIES = [
         "variable": "s3_public",
         "scope": "resource",
         "category": "public_access",
+        "basis": "cis",
         "prowler": ["s3_bucket_public_access"],
         "prowler_mapping": "sheet",
         "ccm_v4": [],
@@ -48,6 +49,7 @@ VALID_ENTRIES = [
         "variable": "no_logging",
         "scope": "resource",
         "category": "logging_monitoring",
+        "basis": "fsbp",
         "prowler": ["s3_bucket_server_access_logging_enabled"],
         "prowler_mapping": "added",
         "ccm_v4": [],
@@ -56,6 +58,17 @@ VALID_ENTRIES = [
         "reproducible": "unknown",
     },
 ]
+
+CORPUS_FIELDS = {
+    "corpus": "mvp",
+    "env_a_variant": "A1",
+    "resource": {
+        "type": "AWS::S3::Bucket",
+        "tf_address": "module.s3.aws_s3_bucket.public[0]",
+    },
+    "verify": "s3.bucket_policy_is_public",
+    "twin": "aws_s3_bucket.s3_public_twin",
+}
 
 PROWLER_CHECKS = ["s3_bucket_public_access", "s3_bucket_server_access_logging_enabled"]
 
@@ -80,15 +93,15 @@ def fake_repo(tmp_path):
     return tmp_path
 
 
-def write_mapping(repo, entries):
+def write_mapping(repo, entries, schema_version=2):
     path = repo / "mapping.yaml"
-    path.write_text(yaml.safe_dump({"schema_version": 1, "findings": entries}))
+    path.write_text(yaml.safe_dump({"schema_version": schema_version, "findings": entries}))
     return path
 
 
-def run(vm, monkeypatch, capsys, repo, entries, *extra_args):
+def run(vm, monkeypatch, capsys, repo, entries, *extra_args, schema_version=2):
     """Run main() against the fake repo; return (exit code, ERROR lines, full stdout)."""
-    mapping = write_mapping(repo, entries)
+    mapping = write_mapping(repo, entries, schema_version=schema_version)
     monkeypatch.setattr(vm, "ROOT", str(repo))
     monkeypatch.setattr(sys, "argv", [
         "validate_mapping.py", "--mapping", str(mapping),
@@ -133,6 +146,12 @@ def _delete(field, index=0):
     return mutate
 
 
+def _update(fields, index=0):
+    def mutate(entries):
+        entries[index].update(copy.deepcopy(fields))
+    return mutate
+
+
 @pytest.mark.parametrize("mutate, expected", [
     (_dup, "duplicate id: s3.s3_public"),
     (_drop_second, "wired flag without mapping entry: s3.no_logging"),
@@ -142,8 +161,25 @@ def _delete(field, index=0):
     (_set("scope", "region"), "scope='region' not in"),
     (_set("deploy_status", "ok"), "deploy_status='ok' not in"),
     (_delete("category"), "category=None not in"),
+    (_delete("basis"), "basis=None not in"),
+    (_set("basis", "custom"), "basis='custom' not in"),
+    (_set("basis", "vendor"), "basis=vendor requires a non-empty note"),
+    (_set("basis", "opinion"), "basis=opinion requires a non-empty note"),
+    (_update({"prowler_mapping": "corrected", "prowler": [], "basis": "cis"}), "basis=cis requires non-empty prowler list"),
+    (_update({"prowler_mapping": "corrected", "prowler": [], "basis": "fsbp"}), "basis=fsbp requires non-empty prowler list"),
+    (_set("prowler", []), "prowler_mapping=sheet requires non-empty prowler list"),
+    (_set("prowler", [], index=1), "prowler_mapping=added requires non-empty prowler list"),
     (_set("prowler_mapping", "no_check"), "prowler_mapping=no_check but prowler list is not empty"),
+    (_update({"prowler_mapping": "not_implemented", "prowler": [], "corpus": "mvp"}), "prowler_mapping=not_implemented requires corpus='excluded'"),
     (_set("prowler", ["made_up_check"]), "unknown Prowler check 'made_up_check'"),
+    (_set("corpus", "unknown"), "corpus='unknown' not in"),
+    (_set("corpus", "excluded"), "corpus='excluded' requires a non-empty corpus_reason"),
+    (_set("env_a_variant", "A3"), "env_a_variant='A3' not in"),
+    (_update(CORPUS_FIELDS) if False else _update({"corpus": "mvp"}), "requires env_a_variant"),
+    (_update({**CORPUS_FIELDS, "resource": {"type": "S3Bucket", "tf_address": "x"}}), "must match AWS::<Service>::<Type>"),
+    (_update({**CORPUS_FIELDS, "resource": {"type": "AWS::S3::Bucket"}}), "resource.tf_address is required"),
+    (_update({**CORPUS_FIELDS, "verify": "badref"}), "verify='badref' must match <module>.<function>"),
+    (_update({**CORPUS_FIELDS, "twin": "badtwin"}), "twin='badtwin' must match <resource_type>.<name>"),
 ])
 def test_invalid_mapping_is_reported(vm, monkeypatch, capsys, fake_repo, mutate, expected):
     entries = copy.deepcopy(VALID_ENTRIES)
@@ -151,6 +187,90 @@ def test_invalid_mapping_is_reported(vm, monkeypatch, capsys, fake_repo, mutate,
     rc, errors, _ = run(vm, monkeypatch, capsys, fake_repo, entries)
     assert rc == 1
     assert any(expected in e for e in errors), errors
+
+
+def test_schema_version_must_be_2(vm, monkeypatch, capsys, fake_repo):
+    rc, errors, _ = run(vm, monkeypatch, capsys, fake_repo, copy.deepcopy(VALID_ENTRIES), schema_version=1)
+    assert rc == 1
+    assert any("schema_version=1" in e for e in errors), errors
+
+
+def test_corrected_allows_empty_and_non_empty_prowler(vm, fake_repo):
+    entries = copy.deepcopy(VALID_ENTRIES)
+    entries[0].update({"prowler_mapping": "corrected", "prowler": [], "basis": "vendor", "note": "No check"})
+    entries[1].update({"prowler_mapping": "corrected"})
+    errors = vm.validate(
+        {"schema_version": 2, "findings": entries},
+        root=str(fake_repo),
+        prowler_dir=str(fake_repo / "prowler"),
+    )
+    assert errors == []
+
+
+def test_valid_corpus_entries_pass_including_null_tf_address(vm, fake_repo):
+    verify_dir = fake_repo / "benchmark" / "verify"
+    verify_dir.mkdir(parents=True)
+    (verify_dir / "s3.py").write_text(
+        "def bucket_policy_is_public(session, target):\n    return True\n"
+    )
+    entries = copy.deepcopy(VALID_ENTRIES)
+    entries[0].update(copy.deepcopy(CORPUS_FIELDS))
+    entries[1].update({
+        "corpus": "target",
+        "env_a_variant": "A2",
+        "resource": {"type": "AWS::S3::Bucket", "tf_address": None},
+        "verify": "s3.bucket_policy_is_public",
+        "twin": "aws_s3_bucket.no_logging_twin",
+    })
+    errors = vm.validate(
+        {"schema_version": 2, "findings": entries},
+        root=str(fake_repo),
+        prowler_dir=str(fake_repo / "prowler"),
+    )
+    assert errors == []
+
+
+def test_verify_callable_resolution_failure_reported(vm, fake_repo):
+    verify_dir = fake_repo / "benchmark" / "verify"
+    verify_dir.mkdir(parents=True)
+    (verify_dir / "s3.py").write_text("# missing function\n")
+    entries = copy.deepcopy(VALID_ENTRIES)
+    entries[0].update(copy.deepcopy(CORPUS_FIELDS))
+    errors = vm.validate(
+        {"schema_version": 2, "findings": entries},
+        root=str(fake_repo),
+        prowler_dir=str(fake_repo / "prowler"),
+    )
+    assert any("verify function 's3.bucket_policy_is_public' not found or not callable" in e for e in errors)
+
+
+def test_basis_derivation_checked_against_cis_7_and_fsbp(vm, fake_repo):
+    compliance = fake_repo / "prowler" / "compliance" / "aws"
+    compliance.mkdir(parents=True)
+    (compliance / "cis_7.0_aws.json").write_text(json.dumps({"Requirements": [
+        {"Id": "2.1.1", "Checks": ["s3_bucket_public_access"]},
+    ]}))
+    (compliance / "aws_foundational_security_best_practices_aws.json").write_text(json.dumps({"Requirements": [
+        {"Id": "S3.9", "Checks": ["s3_bucket_server_access_logging_enabled"]},
+    ]}))
+
+    valid_doc = {"schema_version": 2, "findings": copy.deepcopy(VALID_ENTRIES)}
+    assert vm.validate(valid_doc, root=str(fake_repo), prowler_dir=str(fake_repo / "prowler")) == []
+
+    bad_doc = copy.deepcopy(valid_doc)
+    bad_doc["findings"][0]["basis"] = "fsbp"
+    bad_doc["findings"][1]["basis"] = "vendor"
+    bad_doc["findings"][1]["note"] = "wrongly marked vendor"
+    errors = vm.validate(bad_doc, root=str(fake_repo), prowler_dir=str(fake_repo / "prowler"))
+    assert any("does not match CIS 7.0 derivation" in e for e in errors), errors
+    assert any("does not match FSBP derivation" in e for e in errors), errors
+
+
+def test_load_and_validate_importable_api(vm, fake_repo):
+    mapping = write_mapping(fake_repo, VALID_ENTRIES)
+    doc = vm.load(mapping)
+    assert doc["schema_version"] == 2
+    assert vm.validate(doc, root=str(fake_repo), prowler_dir=str(fake_repo / "prowler")) == []
 
 
 def test_empty_findings_reports_every_wired_flag(vm, monkeypatch, capsys, fake_repo):
@@ -162,11 +282,6 @@ def test_empty_findings_reports_every_wired_flag(vm, monkeypatch, capsys, fake_r
     ]
 
 
-@pytest.mark.xfail(
-    strict=True, raises=(KeyError, TypeError),
-    reason="Known issue: malformed entries crash the validator (it still fails closed) "
-           "instead of being reported as ERROR lines. See docs/review/open-questions.md (I-1).",
-)
 @pytest.mark.parametrize("mutate", [
     _delete("prowler"),
     _delete("variable"),
@@ -174,8 +289,6 @@ def test_empty_findings_reports_every_wired_flag(vm, monkeypatch, capsys, fake_r
     _set("reproducible", True),
 ], ids=["missing-prowler", "missing-variable", "unquoted-yes"])
 def test_malformed_entry_is_reported_not_crashed(vm, monkeypatch, capsys, fake_repo, mutate):
-    """If this starts passing, remove the xfail marker. A failure with any other
-    exception, or rc == 0, means the validator now fails open: a real bug."""
     entries = copy.deepcopy(VALID_ENTRIES)
     mutate(entries)
     rc, errors, _ = run(vm, monkeypatch, capsys, fake_repo, entries)
@@ -195,19 +308,20 @@ def test_missing_prowler_skips_check_ids_with_warning(vm, monkeypatch, capsys, f
 def test_cis_export(vm, monkeypatch, capsys, fake_repo):
     compliance = fake_repo / "prowler" / "compliance" / "aws"
     compliance.mkdir(parents=True)
-    (compliance / "cis_6.0_aws.json").write_text(json.dumps({"Requirements": [
+    (compliance / "cis_7.0_aws.json").write_text(json.dumps({"Requirements": [
         {"Id": "2.1.4", "Checks": ["s3_bucket_public_access"]},
         {"Id": "2.1.1", "Checks": ["s3_bucket_public_access", "unrelated_check"]},
         {"Id": "3.1", "Checks": []},
     ]}))
     out_csv = fake_repo / "out.csv"
     rc, errors, _ = run(vm, monkeypatch, capsys, fake_repo, VALID_ENTRIES,
-                        "--cis", "6.0", "--csv", str(out_csv))
+                        "--cis", "7.0", "--csv", str(out_csv))
     assert rc == 0 and errors == []
     rows = {r["id"]: r for r in csv.DictReader(out_csv.open())}
-    assert rows["s3.s3_public"]["cis_6.0"] == "2.1.1;2.1.4"
-    assert rows["s3.no_logging"]["cis_6.0"] == ""
+    assert rows["s3.s3_public"]["cis_7.0"] == "2.1.1;2.1.4"
+    assert rows["s3.no_logging"]["cis_7.0"] == ""
     assert rows["s3.s3_public"]["prowler"] == "s3_bucket_public_access"
+    assert rows["s3.s3_public"]["basis"] == "cis"
 
 
 def test_real_mapping_matches_repo(vm, monkeypatch, capsys):
