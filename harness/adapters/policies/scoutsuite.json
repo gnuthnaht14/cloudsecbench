@@ -1,0 +1,20 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ScoutSuiteReadOnlyAdditions",
+      "Effect": "Allow",
+      "Action": [
+        "account:Get*",
+        "ec2:GetEbsEncryptionByDefault",
+        "ec2:GetSnapshotBlockPublicAccessState",
+        "s3:GetAccountPublicAccessBlock",
+        "s3:GetBucketPublicAccessBlock",
+        "support:Describe*",
+        "tag:GetResources",
+        "tag:GetTagKeys"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

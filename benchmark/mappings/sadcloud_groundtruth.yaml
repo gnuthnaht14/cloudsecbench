@@ -291,7 +291,9 @@ findings:
   deploy_status: reported_ok
   reproducible: 'yes'
   env_a_variant: A1
-  note: Sheet pointed at ec2_instance_managed_by_ssm, which is unrelated. No instance-type allow-list check.
+  note: 'Sheet pointed at ec2_instance_managed_by_ssm, which is unrelated. No instance-type allow-list check. Free Plan check (Free
+    Plan, ap-southeast-2): blocked by InvalidParameterCombination (t2.micro is not eligible for Free Tier; t3.micro works
+    for other EC2 instance entries).'
   sheet:
     prowler: Check if EC2 instances are managed by Systems Manager.
 - id: ec2.instance_with_public_ip
@@ -750,7 +752,8 @@ findings:
   reproducible: 'yes'
   env_a_variant: A1
   note: 'Module creates an S3 bucket with a Glacier lifecycle rule, not a Glacier vault: glacier_vaults_policy_public_access
-    does not apply.'
+    does not apply. Free Plan check (Free Plan, ap-southeast-2): not blocked by Free Plan, but apply failed with S3 BlockPublicPolicy
+    AccessDenied due to missing depends_on on aws_s3_bucket_public_access_block.glacier.'
 - id: iam.password_policy_minimum_length
   module: modules/aws/iam
   variable: password_policy_minimum_length
@@ -938,7 +941,8 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: unknown
-  note: Allow + NotAction on *.
+  note: 'Allow + NotAction on *. Free Plan check (Free Plan, ap-southeast-2): iam:CreateGroup blocked by explicit deny in built-in
+    SCP p-escmkwmv.'
   sheet:
     prowler: Ensure IAM inline policies that allow full "*:*" administrative privileges are not associated to IAM
       identities
@@ -1038,8 +1042,9 @@ findings:
   deploy_status: reported_ok
   reproducible: 'yes'
   env_a_variant: A1
-  note: Policy attached to a group whose name hides that it is admin. CCM corrected from sheet's LOG-03/LOG-05 to
-    IAM-05 (least privilege).
+  note: 'Policy attached to a group whose name hides that it is admin. CCM corrected from sheet''s LOG-03/LOG-05 to
+    IAM-05 (least privilege). Free Plan check (Free Plan, ap-southeast-2): iam:CreateGroup blocked by explicit deny in built-in
+    SCP p-escmkwmv.'
   sheet:
     prowler: Ensure IAM Customer-Managed policies that allow full "*:*" administrative privileges are not attached
     cis: Ensure IAM policies that allow full ":" administrative privileges are not attached
