@@ -1,0 +1,4 @@
+{"detail": "rc=3, records=188", "ended_at": "2026-11-24T03:24:26Z", "env": "baseline", "run_id": "r20261124-1", "started_at": "2026-11-24T03:17:19Z", "status": "ok", "step": "baseline", "tool": "prowler"}
+{"detail": "rc=200", "ended_at": "2026-11-24T03:26:46Z", "env": "baseline", "run_id": "r20261124-1", "started_at": "2026-11-24T03:24:28Z", "status": "ok", "step": "baseline", "tool": "scoutsuite"}
+{"detail": "rc=2, exported=True, benchmark=cis_v300_1", "ended_at": "2026-11-24T03:28:31Z", "env": "baseline", "run_id": "r20261124-1", "started_at": "2026-11-24T03:28:12Z", "status": "ok", "step": "baseline", "tool": "steampipe"}
+{"detail": "rc=1, records=0", "ended_at": "2026-11-24T03:32:28Z", "env": "baseline", "run_id": "r20261124-1", "started_at": "2026-11-24T03:32:10Z", "status": "failed", "step": "baseline", "tool": "cloudsploit"}

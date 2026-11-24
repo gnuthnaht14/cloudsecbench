@@ -1,0 +1,1933 @@
+[
+  {
+    "message": "Athena WorkGroup primary does not encrypt the query results.",
+    "metadata": {
+      "event_code": "athena_workgroup_encryption",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.48.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "",
+      "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "Athena WorkGroup primary does not encrypt the query results.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [
+        "encryption"
+      ],
+      "depends_on": [],
+      "related_to": [],
+      "additional_urls": [
+        "https://aws.amazon.com/blogs/big-data/introducing-managed-query-results-for-amazon-athena/",
+        "https://docs.aws.amazon.com/athena/latest/ug/managed-results.html",
+        "https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/aws/Athena/encryption-enabled.html",
+        "https://docs.aws.amazon.com/athena/latest/ug/encrypting-managed-results.html",
+        "https://docs.aws.amazon.com/athena/latest/ug/encrypting-query-results-stored-in-s3.html",
+        "https://docs.aws.amazon.com/athena/latest/ug/workgroups-minimum-encryption.html",
+        "https://aws.amazon.com/blogs/aws/launch-amazon-athena-adds-support-for-querying-encrypted-data/"
+      ],
+      "notes": "",
+      "compliance": {
+        "AWS-Foundational-Security-Best-Practices": [
+          "Athena.1"
+        ],
+        "AWS-Foundational-Technical-Review": [
+          "SDAT-002"
+        ],
+        "C5-2025": [
+          "OPS-31.01B",
+          "IAM-07.03B",
+          "CRY-01.02AC",
+          "CRY-05.01AC",
+          "PSS-12.02B"
+        ],
+        "CCC-v2025.10": [
+          "CCC.Core.CN02.AR01"
+        ],
+        "ISO27001-2022": [
+          "A.8.11",
+          "A.8.24"
+        ],
+        "KISA-ISMS-P-2023": [
+          "2.7.1",
+          "2.10.2"
+        ],
+        "KISA-ISMS-P-2023-korean": [
+          "2.7.1",
+          "2.10.2"
+        ],
+        "NIS2": [
+          "9.2.a"
+        ],
+        "PCI-4.0": [
+          "3.5.1.2",
+          "8.3.2.3"
+        ]
+      },
+      "scan_id": "01a20d0f-5f91-7459-8a51-e7f6bd0686c7",
+      "provider_uid": "111111111111",
+      "provider": "aws"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "analytic": {
+        "category": "athena",
+        "name": "Athena workgroup encrypts query results in S3 with server-side encryption",
+        "type": "Rule",
+        "type_id": 1,
+        "uid": "athena_workgroup_encryption"
+      },
+      "created_time": 1795490241,
+      "created_time_dt": "2026-11-24T10:17:21.041266",
+      "desc": "**Athena workgroups** are evaluated for **encryption of query results** to confirm result data is stored encrypted at rest, whether saved in Amazon S3 or via managed query results",
+      "title": "Athena workgroup encrypts query results in S3 with server-side encryption",
+      "types": [
+        "Software and Configuration Checks/AWS Security Best Practices",
+        "Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices",
+        "Software and Configuration Checks/Industry and Regulatory Standards/CIS AWS Foundations Benchmark",
+        "Effects/Data Exposure"
+      ],
+      "uid": "prowler-aws-athena_workgroup_encryption-111111111111-ap-southeast-2-primary"
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "ap-southeast-2",
+        "data": {
+          "details": "",
+          "metadata": {
+            "arn": "arn:aws:athena:ap-southeast-2:111111111111:workgroup/primary",
+            "name": "primary",
+            "state": "ENABLED",
+            "encryption_configuration": {
+              "encryption_option": "",
+              "encrypted": false
+            },
+            "enforce_workgroup_configuration": false,
+            "queries": false,
+            "region": "ap-southeast-2",
+            "cloudwatch_logging": true,
+            "tags": []
+          }
+        },
+        "group": {
+          "name": "athena"
+        },
+        "labels": [],
+        "name": "primary",
+        "type": "AwsAthenaWorkGroup",
+        "uid": "arn:aws:athena:ap-southeast-2:111111111111:workgroup/primary"
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "",
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "111111111111",
+        "labels": []
+      },
+      "org": {
+        "name": "",
+        "ou_uid": "",
+        "ou_name": "",
+        "uid": ""
+      },
+      "provider": "aws",
+      "region": "ap-southeast-2"
+    },
+    "remediation": {
+      "desc": "Enable and enforce **workgroup result encryption** with **AWS KMS customer managed keys** (`SSE_KMS` or managed results with a KMS key). Set a minimum encryption level and prevent client overrides. Apply **least privilege** to key and result access, rotate keys, and audit usage to maintain defense in depth.",
+      "references": [
+        "https://hub.prowler.com/check/athena_workgroup_encryption"
+      ]
+    },
+    "risk_details": "Unencrypted query outputs can be read at rest by unintended principals through S3 misconfigurations or cross-account access.\n\nImpact: **Confidentiality loss**, enabling **data exfiltration** and supporting **lateral movement** by exposing sensitive fields outside intended boundaries.",
+    "time": 1795490241,
+    "time_dt": "2026-11-24T10:17:21.041266",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "Athena WorkGroup primary does not enforce the workgroup configuration, so it can be overridden by the client-side settings.",
+    "metadata": {
+      "event_code": "athena_workgroup_enforce_configuration",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.48.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "",
+      "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "Athena WorkGroup primary does not enforce the workgroup configuration, so it can be overridden by the client-side settings.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [
+        "encryption"
+      ],
+      "depends_on": [],
+      "related_to": [],
+      "additional_urls": [
+        "https://docs.aws.amazon.com/athena/latest/ug/workgroups-settings-override.html",
+        "https://support.icompaas.com/support/solutions/articles/62000233407-ensure-that-workgroup-configuration-is-enforced-so-it-cannot-be-overriden-by-client-side-settings-"
+      ],
+      "notes": "",
+      "compliance": {
+        "C5-2025": [
+          "OIS-04.03B",
+          "OPS-05.03AC"
+        ],
+        "KISA-ISMS-P-2023": [
+          "2.6.2",
+          "2.10.2"
+        ],
+        "KISA-ISMS-P-2023-korean": [
+          "2.6.2",
+          "2.10.2"
+        ]
+      },
+      "scan_id": "01a20d0f-5f91-7459-8a51-e7f6bd0686c7",
+      "provider_uid": "111111111111",
+      "provider": "aws"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "analytic": {
+        "category": "athena",
+        "name": "Athena workgroup enforces workgroup configuration and cannot be overridden by client-side settings",
+        "type": "Rule",
+        "type_id": 1,
+        "uid": "athena_workgroup_enforce_configuration"
+      },
+      "created_time": 1795490241,
+      "created_time_dt": "2026-11-24T10:17:21.041266",
+      "desc": "**Athena workgroups** that set `enforce_workgroup_configuration=true` apply the **workgroup's settings** to every query, overriding client-side options for results location, expected bucket owner, encryption, and control of objects written to the results bucket.",
+      "title": "Athena workgroup enforces workgroup configuration and cannot be overridden by client-side settings",
+      "types": [
+        "Software and Configuration Checks/AWS Security Best Practices",
+        "Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices"
+      ],
+      "uid": "prowler-aws-athena_workgroup_enforce_configuration-111111111111-ap-southeast-2-primary"
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "ap-southeast-2",
+        "data": {
+          "details": "",
+          "metadata": {
+            "arn": "arn:aws:athena:ap-southeast-2:111111111111:workgroup/primary",
+            "name": "primary",
+            "state": "ENABLED",
+            "encryption_configuration": {
+              "encryption_option": "",
+              "encrypted": false
+            },
+            "enforce_workgroup_configuration": false,
+            "queries": false,
+            "region": "ap-southeast-2",
+            "cloudwatch_logging": true,
+            "tags": []
+          }
+        },
+        "group": {
+          "name": "athena"
+        },
+        "labels": [],
+        "name": "primary",
+        "type": "AwsAthenaWorkGroup",
+        "uid": "arn:aws:athena:ap-southeast-2:111111111111:workgroup/primary"
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "",
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "111111111111",
+        "labels": []
+      },
+      "org": {
+        "name": "",
+        "ou_uid": "",
+        "ou_name": "",
+        "uid": ""
+      },
+      "provider": "aws",
+      "region": "ap-southeast-2"
+    },
+    "remediation": {
+      "desc": "Set `enforce_workgroup_configuration=true` to centralize control.\n\nRequire **encrypted results** (prefer **SSE-KMS**), restrict output to approved S3 locations with expected bucket owner, and apply **least privilege**. Monitor results access and logs as part of **defense in depth**.",
+      "references": [
+        "https://hub.prowler.com/check/athena_workgroup_enforce_configuration"
+      ]
+    },
+    "risk_details": "Without enforcement, clients may disable or change result **encryption**, redirect outputs to unintended or cross-account buckets, and bypass retention controls.\n\nThis enables data exposure (C), result tampering (I), and weak auditability, complicating incident response.",
+    "time": 1795490241,
+    "time_dt": "2026-11-24T10:17:21.041266",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "No Backup Vault exist.",
+    "metadata": {
+      "event_code": "backup_vaults_exist",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.48.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "",
+      "version": "1.5.0"
+    },
+    "severity_id": 2,
+    "severity": "Low",
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "No Backup Vault exist.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [
+        "resilience"
+      ],
+      "depends_on": [],
+      "related_to": [],
+      "additional_urls": [
+        "https://docs.aws.amazon.com/aws-backup/latest/devguide/vaults.html"
+      ],
+      "notes": "",
+      "compliance": {
+        "ASD-Essential-Eight-Nov 2023": [
+          "E8-8.1"
+        ],
+        "AWS-Foundational-Technical-Review": [
+          "BAR-001"
+        ],
+        "C5-2025": [
+          "OPS-06.01B",
+          "OPS-07.01B",
+          "OPS-08.01B",
+          "OPS-09.02B",
+          "CRY-16.02B",
+          "DEV-11.02B",
+          "BCM-01.01B",
+          "BCM-01.02B",
+          "BCM-02.01B"
+        ],
+        "CCC-v2025.10": [
+          "CCC.Core.CN08.AR01",
+          "CCC.Core.CN14.AR01",
+          "CCC.Core.CN14.AR02",
+          "CCC.Core.CN14.AR03"
+        ],
+        "ENS-RD2022": [
+          "mp.info.6.aws.bcku.1"
+        ],
+        "ISO27001-2022": [
+          "A.8.13"
+        ],
+        "KISA-ISMS-P-2023": [
+          "2.9.3",
+          "2.12.1"
+        ],
+        "KISA-ISMS-P-2023-korean": [
+          "2.9.3",
+          "2.12.1"
+        ],
+        "NIS2": [
+          "3.6.2",
+          "4.1.2.f",
+          "4.1.2.g",
+          "4.2.2.b",
+          "4.2.2.e",
+          "12.1.2.c",
+          "12.2.2.b"
+        ],
+        "NIST-CSF-2.0": [
+          "be_5",
+          "ds_3",
+          "ip_4",
+          "rc_rp_1"
+        ],
+        "SecNumCloud-3.2": [
+          "12.5",
+          "17.6"
+        ]
+      },
+      "scan_id": "01a20d0f-5f91-7459-8a51-e7f6bd0686c7",
+      "provider_uid": "111111111111",
+      "provider": "aws"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "analytic": {
+        "category": "backup",
+        "name": "At least one AWS Backup vault exists",
+        "type": "Rule",
+        "type_id": 1,
+        "uid": "backup_vaults_exist"
+      },
+      "created_time": 1795490241,
+      "created_time_dt": "2026-11-24T10:17:21.041266",
+      "desc": "**AWS Backup** in the account/region includes at least one **backup vault** that stores and organizes recovery points for use by backup plans and copies.",
+      "title": "At least one AWS Backup vault exists",
+      "types": [
+        "Software and Configuration Checks/AWS Security Best Practices",
+        "Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices"
+      ],
+      "uid": "prowler-aws-backup_vaults_exist-111111111111-ap-southeast-2-111111111111"
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "ap-southeast-2",
+        "data": {
+          "details": "",
+          "metadata": {}
+        },
+        "group": {
+          "name": "backup"
+        },
+        "labels": [],
+        "name": "111111111111",
+        "type": "AwsBackupBackupVault",
+        "uid": "arn:aws:backup:ap-southeast-2:111111111111:backup-vault"
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "",
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "111111111111",
+        "labels": []
+      },
+      "org": {
+        "name": "",
+        "ou_uid": "",
+        "ou_name": "",
+        "uid": ""
+      },
+      "provider": "aws",
+      "region": "ap-southeast-2"
+    },
+    "remediation": {
+      "desc": "Create and maintain a **backup vault** in each required region. Enforce **least privilege** access, encrypt with **KMS CMKs**, and enable **Vault Lock** to prevent tampering. Use lifecycle rules and cross-region/cross-account copies, and regularly test restores for **defense in depth**.",
+      "references": [
+        "https://hub.prowler.com/check/backup_vaults_exist"
+      ]
+    },
+    "risk_details": "Without a vault, recovery points cannot be created or retained in AWS Backup, degrading **availability** and **integrity**. Data may be irrecoverable after deletion, ransomware, or misconfiguration, and RPO/RTO targets may be missed during incidents.",
+    "time": 1795490241,
+    "time_dt": "2026-11-24T10:17:21.041266",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "Bedrock has no guardrails configured in region ap-southeast-2.",
+    "metadata": {
+      "event_code": "bedrock_guardrails_configured",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.48.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "",
+      "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "Bedrock has no guardrails configured in region ap-southeast-2.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [
+        "gen-ai"
+      ],
+      "depends_on": [],
+      "related_to": [
+        "bedrock_guardrail_prompt_attack_filter_enabled",
+        "bedrock_guardrail_sensitive_information_filter_enabled",
+        "bedrock_agent_guardrail_enabled"
+      ],
+      "additional_urls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-create.html"
+      ],
+      "notes": "This check validates guardrail existence per successfully scanned region. It does not verify attachment to agents or the use of guardrails on model invocations. Regions where Bedrock guardrails cannot be enumerated are skipped to avoid false failures.",
+      "compliance": {
+        "AWS-AI-Security-Framework-1.0": [
+          "AISF-AI-01"
+        ],
+        "KISA-ISMS-P-2023": [
+          "2.10.2"
+        ],
+        "KISA-ISMS-P-2023-korean": [
+          "2.10.2"
+        ]
+      },
+      "scan_id": "01a20d0f-5f91-7459-8a51-e7f6bd0686c7",
+      "provider_uid": "111111111111",
+      "provider": "aws"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "analytic": {
+        "category": "bedrock",
+        "name": "Bedrock has at least one guardrail configured in the audited region",
+        "type": "Rule",
+        "type_id": 1,
+        "uid": "bedrock_guardrails_configured"
+      },
+      "created_time": 1795490241,
+      "created_time_dt": "2026-11-24T10:17:21.041266",
+      "desc": "**Amazon Bedrock guardrails** provide reusable safety policies for filtering harmful or unwanted content in model inputs and outputs.\n\nThis evaluation checks whether at least one guardrail exists in each successfully scanned region. It does **not** verify that guardrails are attached to agents or passed on individual model invocation API calls.",
+      "title": "Bedrock has at least one guardrail configured in the audited region",
+      "types": [
+        "Software and Configuration Checks/AWS Security Best Practices",
+        "Software and Configuration Checks/AWS Security Best Practices/Runtime Behavior Analysis"
+      ],
+      "uid": "prowler-aws-bedrock_guardrails_configured-111111111111-ap-southeast-2-bedrock-guardrails"
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "ap-southeast-2",
+        "data": {
+          "details": "",
+          "metadata": {}
+        },
+        "group": {
+          "name": "bedrock"
+        },
+        "labels": [],
+        "name": "bedrock-guardrails",
+        "type": "Other",
+        "uid": "arn:aws:bedrock:ap-southeast-2:111111111111:guardrails"
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "",
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "111111111111",
+        "labels": []
+      },
+      "org": {
+        "name": "",
+        "ou_uid": "",
+        "ou_name": "",
+        "uid": ""
+      },
+      "provider": "aws",
+      "region": "ap-southeast-2"
+    },
+    "remediation": {
+      "desc": "Create at least one **Bedrock guardrail** in each region where Bedrock is used, then separately ensure those guardrails are attached to relevant agents and invocation paths.\n- Configure **content filters** for harmful categories (hate, violence, sexual, misconduct)\n- Add **sensitive information filters** and **denied topic policies**\n- Apply guardrails at the API call level using `guardrailIdentifier` where supported",
+      "references": [
+        "https://hub.prowler.com/check/bedrock_guardrails_configured"
+      ]
+    },
+    "risk_details": "Without any configured **Bedrock guardrails** in a region, teams lack a native reusable policy object for **content filtering** and **safety controls**. Applications may invoke models without standardized protections against **harmful content**, **prompt injection**, or **sensitive-data exposure** unless equivalent controls are enforced elsewhere.",
+    "time": 1795490241,
+    "time_dt": "2026-11-24T10:17:21.041266",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "Athena WorkGroup primary has CloudWatch logging enabled.",
+    "metadata": {
+      "event_code": "athena_workgroup_logging_enabled",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.48.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "",
+      "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "Athena WorkGroup primary has CloudWatch logging enabled.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [
+        "logging"
+      ],
+      "depends_on": [],
+      "related_to": [],
+      "additional_urls": [
+        "https://docs.aws.amazon.com/athena/latest/ug/security-logging-monitoring.html",
+        "https://docs.aws.amazon.com/athena/latest/ug/athena-cloudwatch-metrics-enable.html",
+        "https://stackoverflow.com/questions/68896809/how-to-save-queries-executed-by-athena-in-logsgroup-cloudwatch",
+        "https://support.icompaas.com/support/solutions/articles/62000233405-ensure-that-logging-is-enabled-for-amazon-athena-workgroups-to-capture-query-activity-",
+        "https://docs.aws.amazon.com/securityhub/latest/userguide/athena-controls.html#athena-4"
+      ],
+      "notes": "",
+      "compliance": {
+        "C5-2025": [
+          "AM-01.01AC",
+          "OPS-11.02AC",
+          "OPS-15.01B",
+          "OPS-15.02B",
+          "OPS-15.03B",
+          "OPS-15.01AC",
+          "OPS-26.05B",
+          "OPS-26.01AS",
+          "SSO-05.01AC",
+          "PSS-04.05B"
+        ],
+        "ISO27001-2022": [
+          "A.8.15"
+        ],
+        "KISA-ISMS-P-2023": [
+          "2.9.4",
+          "2.10.2"
+        ],
+        "KISA-ISMS-P-2023-korean": [
+          "2.9.4",
+          "2.10.2"
+        ],
+        "NIS2": [
+          "3.2.3.c"
+        ],
+        "SOC2": [
+          "cc_a_1_1"
+        ]
+      },
+      "scan_id": "01a20d0f-5f91-7459-8a51-e7f6bd0686c7",
+      "provider_uid": "111111111111",
+      "provider": "aws"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "analytic": {
+        "category": "athena",
+        "name": "Amazon Athena workgroup has CloudWatch logging enabled",
+        "type": "Rule",
+        "type_id": 1,
+        "uid": "athena_workgroup_logging_enabled"
+      },
+      "created_time": 1795490241,
+      "created_time_dt": "2026-11-24T10:17:21.041266",
+      "desc": "**Athena workgroups** publish **query metrics** to CloudWatch. This evaluation determines whether each workgroup has query activity logging enabled in CloudWatch.",
+      "title": "Amazon Athena workgroup has CloudWatch logging enabled",
+      "types": [
+        "Software and Configuration Checks/AWS Security Best Practices",
+        "Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices",
+        "TTPs/Defense Evasion"
+      ],
+      "uid": "prowler-aws-athena_workgroup_logging_enabled-111111111111-ap-southeast-2-primary"
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "ap-southeast-2",
+        "data": {
+          "details": "",
+          "metadata": {
+            "arn": "arn:aws:athena:ap-southeast-2:111111111111:workgroup/primary",
+            "name": "primary",
+            "state": "ENABLED",
+            "encryption_configuration": {
+              "encryption_option": "",
+              "encrypted": false
+            },
+            "enforce_workgroup_configuration": false,
+            "queries": false,
+            "region": "ap-southeast-2",
+            "cloudwatch_logging": true,
+            "tags": []
+          }
+        },
+        "group": {
+          "name": "athena"
+        },
+        "labels": [],
+        "name": "primary",
+        "type": "AwsAthenaWorkGroup",
+        "uid": "arn:aws:athena:ap-southeast-2:111111111111:workgroup/primary"
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "",
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "111111111111",
+        "labels": []
+      },
+      "org": {
+        "name": "",
+        "ou_uid": "",
+        "ou_name": "",
+        "uid": ""
+      },
+      "provider": "aws",
+      "region": "ap-southeast-2"
+    },
+    "remediation": {
+      "desc": "Enable and enforce **CloudWatch query logging** for all workgroups (`PublishCloudWatchMetricsEnabled`).\n- Apply least privilege to logs and encrypt at rest\n- Set retention and anomaly alerts\n- Correlate with **CloudTrail** for user attribution\n- Centralize logs to a monitoring account",
+      "references": [
+        "https://hub.prowler.com/check/athena_workgroup_logging_enabled"
+      ]
+    },
+    "risk_details": "Without CloudWatch query logging, risky or anomalous queries go unobserved, weakening **confidentiality** and **integrity**. Compromised or insider accounts can exfiltrate data and alter datasets without timely detection, hampering forensics and containment.",
+    "time": 1795490241,
+    "time_dt": "2026-11-24T10:17:21.041266",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "IAM Role AWSManagedAccountManagementAccessRole does not have AmazonBedrockFullAccess policy attached.",
+    "metadata": {
+      "event_code": "bedrock_full_access_policy_attached",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.48.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "",
+      "version": "1.5.0"
+    },
+    "severity_id": 4,
+    "severity": "High",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "IAM Role AWSManagedAccountManagementAccessRole does not have AmazonBedrockFullAccess policy attached.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [
+        "gen-ai",
+        "identity-access"
+      ],
+      "depends_on": [],
+      "related_to": [
+        "iam_role_administratoraccess_policy"
+      ],
+      "additional_urls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/security-iam.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#grant-least-privilege"
+      ],
+      "notes": "",
+      "compliance": {
+        "AWS-AI-Security-Framework-1.0": [
+          "AISF-IAM-02"
+        ],
+        "AWS-Well-Architected-Framework-Security-Pillar": [
+          "SEC03-BP02"
+        ],
+        "C5-2025": [
+          "IAM-06.01B"
+        ],
+        "ISO27001-2022": [
+          "A.8.2"
+        ],
+        "KISA-ISMS-P-2023": [
+          "2.5.5"
+        ],
+        "KISA-ISMS-P-2023-korean": [
+          "2.5.5"
+        ],
+        "NIST-CSF-2.0": [
+          "ac_4"
+        ],
+        "SecNumCloud-3.2": [
+          "9.3"
+        ],
+        "SOC2": [
+          "cc_6_3"
+        ]
+      },
+      "scan_id": "01a20d0f-5f91-7459-8a51-e7f6bd0686c7",
+      "provider_uid": "111111111111",
+      "provider": "aws"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "analytic": {
+        "category": "bedrock",
+        "name": "IAM role does not have AmazonBedrockFullAccess managed policy attached",
+        "type": "Rule",
+        "type_id": 1,
+        "uid": "bedrock_full_access_policy_attached"
+      },
+      "created_time": 1795490241,
+      "created_time_dt": "2026-11-24T10:17:21.041266",
+      "desc": "**IAM roles** (excluding service roles) are evaluated for attachment of the AWS-managed `AmazonBedrockFullAccess` policy.\n\nThis policy grants unrestricted access to all Amazon Bedrock actions and resources.",
+      "title": "IAM role does not have AmazonBedrockFullAccess managed policy attached",
+      "types": [
+        "Software and Configuration Checks/AWS Security Best Practices",
+        "Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices"
+      ],
+      "uid": "prowler-aws-bedrock_full_access_policy_attached-111111111111-ap-southeast-2-AWSManagedAccountManagementAccessRole"
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "ap-southeast-2",
+        "data": {
+          "details": "",
+          "metadata": {
+            "name": "AWSManagedAccountManagementAccessRole",
+            "arn": "arn:aws:iam::111111111111:role/managed/AWSManagedAccountManagementAccessRole",
+            "assume_role_policy": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Principal": {
+                    "AWS": "arn:aws:iam::803908676389:root"
+                  },
+                  "Action": "sts:AssumeRole",
+                  "Condition": {
+                    "StringEquals": {
+                      "aws:CalledViaLast": "aws-role-management.amazonaws.com"
+                    }
+                  }
+                }
+              ]
+            },
+            "is_service_role": false,
+            "attached_policies": [
+              {
+                "PolicyName": "AWSManagedAccountManagementAccess",
+                "PolicyArn": "arn:aws:iam::aws:policy/AWSManagedAccountManagementAccess"
+              }
+            ],
+            "inline_policies": [],
+            "permissions_boundary": null,
+            "tags": []
+          }
+        },
+        "group": {
+          "name": "bedrock"
+        },
+        "labels": [],
+        "name": "AWSManagedAccountManagementAccessRole",
+        "type": "AwsIamRole",
+        "uid": "arn:aws:iam::111111111111:role/managed/AWSManagedAccountManagementAccessRole"
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "",
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "111111111111",
+        "labels": []
+      },
+      "org": {
+        "name": "",
+        "ou_uid": "",
+        "ou_name": "",
+        "uid": ""
+      },
+      "provider": "aws",
+      "region": "ap-southeast-2"
+    },
+    "remediation": {
+      "desc": "Apply **least privilege**: replace `AmazonBedrockFullAccess` with a custom policy granting only the specific Bedrock actions required.\n\nUse **permissions boundaries** and **SCPs** to limit the scope of Bedrock permissions. Regularly review access with **IAM Access Analyzer** to identify and remove unused privileges.",
+      "references": [
+        "https://hub.prowler.com/check/bedrock_full_access_policy_attached"
+      ]
+    },
+    "risk_details": "The `AmazonBedrockFullAccess` policy grants broad permissions across all Bedrock resources. If a role with this policy is compromised, an attacker could:\n- Invoke any model to exfiltrate data or generate harmful content\n- Modify guardrails, logging, and security configurations\n- Incur significant costs through unrestricted model invocations",
+    "time": 1795490241,
+    "time_dt": "2026-11-24T10:17:21.041266",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "IAM Role AWSManagedAdvancedFeaturesActivationRole does not have AmazonBedrockFullAccess policy attached.",
+    "metadata": {
+      "event_code": "bedrock_full_access_policy_attached",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.48.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "",
+      "version": "1.5.0"
+    },
+    "severity_id": 4,
+    "severity": "High",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "IAM Role AWSManagedAdvancedFeaturesActivationRole does not have AmazonBedrockFullAccess policy attached.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [
+        "gen-ai",
+        "identity-access"
+      ],
+      "depends_on": [],
+      "related_to": [
+        "iam_role_administratoraccess_policy"
+      ],
+      "additional_urls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/security-iam.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#grant-least-privilege"
+      ],
+      "notes": "",
+      "compliance": {
+        "AWS-AI-Security-Framework-1.0": [
+          "AISF-IAM-02"
+        ],
+        "AWS-Well-Architected-Framework-Security-Pillar": [
+          "SEC03-BP02"
+        ],
+        "C5-2025": [
+          "IAM-06.01B"
+        ],
+        "ISO27001-2022": [
+          "A.8.2"
+        ],
+        "KISA-ISMS-P-2023": [
+          "2.5.5"
+        ],
+        "KISA-ISMS-P-2023-korean": [
+          "2.5.5"
+        ],
+        "NIST-CSF-2.0": [
+          "ac_4"
+        ],
+        "SecNumCloud-3.2": [
+          "9.3"
+        ],
+        "SOC2": [
+          "cc_6_3"
+        ]
+      },
+      "scan_id": "01a20d0f-5f91-7459-8a51-e7f6bd0686c7",
+      "provider_uid": "111111111111",
+      "provider": "aws"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "analytic": {
+        "category": "bedrock",
+        "name": "IAM role does not have AmazonBedrockFullAccess managed policy attached",
+        "type": "Rule",
+        "type_id": 1,
+        "uid": "bedrock_full_access_policy_attached"
+      },
+      "created_time": 1795490241,
+      "created_time_dt": "2026-11-24T10:17:21.041266",
+      "desc": "**IAM roles** (excluding service roles) are evaluated for attachment of the AWS-managed `AmazonBedrockFullAccess` policy.\n\nThis policy grants unrestricted access to all Amazon Bedrock actions and resources.",
+      "title": "IAM role does not have AmazonBedrockFullAccess managed policy attached",
+      "types": [
+        "Software and Configuration Checks/AWS Security Best Practices",
+        "Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices"
+      ],
+      "uid": "prowler-aws-bedrock_full_access_policy_attached-111111111111-ap-southeast-2-AWSManagedAdvancedFeaturesActivationRole"
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "ap-southeast-2",
+        "data": {
+          "details": "",
+          "metadata": {
+            "name": "AWSManagedAdvancedFeaturesActivationRole",
+            "arn": "arn:aws:iam::111111111111:role/managed/AWSManagedAdvancedFeaturesActivationRole",
+            "assume_role_policy": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Principal": {
+                    "AWS": "arn:aws:iam::803908676389:root"
+                  },
+                  "Action": "sts:AssumeRole",
+                  "Condition": {
+                    "StringEquals": {
+                      "aws:CalledViaLast": "account.amazonaws.com"
+                    }
+                  }
+                }
+              ]
+            },
+            "is_service_role": false,
+            "attached_policies": [
+              {
+                "PolicyName": "AWSManagedAdvancedFeaturesActivationAccess",
+                "PolicyArn": "arn:aws:iam::aws:policy/AWSManagedAdvancedFeaturesActivationAccess"
+              }
+            ],
+            "inline_policies": [],
+            "permissions_boundary": null,
+            "tags": []
+          }
+        },
+        "group": {
+          "name": "bedrock"
+        },
+        "labels": [],
+        "name": "AWSManagedAdvancedFeaturesActivationRole",
+        "type": "AwsIamRole",
+        "uid": "arn:aws:iam::111111111111:role/managed/AWSManagedAdvancedFeaturesActivationRole"
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "",
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "111111111111",
+        "labels": []
+      },
+      "org": {
+        "name": "",
+        "ou_uid": "",
+        "ou_name": "",
+        "uid": ""
+      },
+      "provider": "aws",
+      "region": "ap-southeast-2"
+    },
+    "remediation": {
+      "desc": "Apply **least privilege**: replace `AmazonBedrockFullAccess` with a custom policy granting only the specific Bedrock actions required.\n\nUse **permissions boundaries** and **SCPs** to limit the scope of Bedrock permissions. Regularly review access with **IAM Access Analyzer** to identify and remove unused privileges.",
+      "references": [
+        "https://hub.prowler.com/check/bedrock_full_access_policy_attached"
+      ]
+    },
+    "risk_details": "The `AmazonBedrockFullAccess` policy grants broad permissions across all Bedrock resources. If a role with this policy is compromised, an attacker could:\n- Invoke any model to exfiltrate data or generate harmful content\n- Modify guardrails, logging, and security configurations\n- Incur significant costs through unrestricted model invocations",
+    "time": 1795490241,
+    "time_dt": "2026-11-24T10:17:21.041266",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "IAM Role cloudsecbench-deploy does not have AmazonBedrockFullAccess policy attached.",
+    "metadata": {
+      "event_code": "bedrock_full_access_policy_attached",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.48.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "",
+      "version": "1.5.0"
+    },
+    "severity_id": 4,
+    "severity": "High",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "IAM Role cloudsecbench-deploy does not have AmazonBedrockFullAccess policy attached.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [
+        "gen-ai",
+        "identity-access"
+      ],
+      "depends_on": [],
+      "related_to": [
+        "iam_role_administratoraccess_policy"
+      ],
+      "additional_urls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/security-iam.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#grant-least-privilege"
+      ],
+      "notes": "",
+      "compliance": {
+        "AWS-AI-Security-Framework-1.0": [
+          "AISF-IAM-02"
+        ],
+        "AWS-Well-Architected-Framework-Security-Pillar": [
+          "SEC03-BP02"
+        ],
+        "C5-2025": [
+          "IAM-06.01B"
+        ],
+        "ISO27001-2022": [
+          "A.8.2"
+        ],
+        "KISA-ISMS-P-2023": [
+          "2.5.5"
+        ],
+        "KISA-ISMS-P-2023-korean": [
+          "2.5.5"
+        ],
+        "NIST-CSF-2.0": [
+          "ac_4"
+        ],
+        "SecNumCloud-3.2": [
+          "9.3"
+        ],
+        "SOC2": [
+          "cc_6_3"
+        ]
+      },
+      "scan_id": "01a20d0f-5f91-7459-8a51-e7f6bd0686c7",
+      "provider_uid": "111111111111",
+      "provider": "aws"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "analytic": {
+        "category": "bedrock",
+        "name": "IAM role does not have AmazonBedrockFullAccess managed policy attached",
+        "type": "Rule",
+        "type_id": 1,
+        "uid": "bedrock_full_access_policy_attached"
+      },
+      "created_time": 1795490241,
+      "created_time_dt": "2026-11-24T10:17:21.041266",
+      "desc": "**IAM roles** (excluding service roles) are evaluated for attachment of the AWS-managed `AmazonBedrockFullAccess` policy.\n\nThis policy grants unrestricted access to all Amazon Bedrock actions and resources.",
+      "title": "IAM role does not have AmazonBedrockFullAccess managed policy attached",
+      "types": [
+        "Software and Configuration Checks/AWS Security Best Practices",
+        "Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices"
+      ],
+      "uid": "prowler-aws-bedrock_full_access_policy_attached-111111111111-ap-southeast-2-cloudsecbench-deploy"
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "ap-southeast-2",
+        "data": {
+          "details": "",
+          "metadata": {
+            "name": "cloudsecbench-deploy",
+            "arn": "arn:aws:iam::111111111111:role/cloudsecbench-deploy",
+            "assume_role_policy": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Principal": {
+                    "AWS": "arn:aws:iam::111111111111:root"
+                  },
+                  "Action": "sts:AssumeRole"
+                }
+              ]
+            },
+            "is_service_role": false,
+            "attached_policies": [
+              {
+                "PolicyName": "AdministratorAccess",
+                "PolicyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+              }
+            ],
+            "inline_policies": [],
+            "permissions_boundary": null,
+            "tags": []
+          }
+        },
+        "group": {
+          "name": "bedrock"
+        },
+        "labels": [],
+        "name": "cloudsecbench-deploy",
+        "type": "AwsIamRole",
+        "uid": "arn:aws:iam::111111111111:role/cloudsecbench-deploy"
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "",
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "111111111111",
+        "labels": []
+      },
+      "org": {
+        "name": "",
+        "ou_uid": "",
+        "ou_name": "",
+        "uid": ""
+      },
+      "provider": "aws",
+      "region": "ap-southeast-2"
+    },
+    "remediation": {
+      "desc": "Apply **least privilege**: replace `AmazonBedrockFullAccess` with a custom policy granting only the specific Bedrock actions required.\n\nUse **permissions boundaries** and **SCPs** to limit the scope of Bedrock permissions. Regularly review access with **IAM Access Analyzer** to identify and remove unused privileges.",
+      "references": [
+        "https://hub.prowler.com/check/bedrock_full_access_policy_attached"
+      ]
+    },
+    "risk_details": "The `AmazonBedrockFullAccess` policy grants broad permissions across all Bedrock resources. If a role with this policy is compromised, an attacker could:\n- Invoke any model to exfiltrate data or generate harmful content\n- Modify guardrails, logging, and security configurations\n- Incur significant costs through unrestricted model invocations",
+    "time": 1795490241,
+    "time_dt": "2026-11-24T10:17:21.041266",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "Login to the AWS Console. Choose your account name on the top right of the window -> My Account -> Contact Information.",
+    "metadata": {
+      "event_code": "account_maintain_current_contact_details",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.48.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "",
+      "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "MANUAL",
+    "status_detail": "Login to the AWS Console. Choose your account name on the top right of the window -> My Account -> Contact Information.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [],
+      "depends_on": [],
+      "related_to": [],
+      "additional_urls": [
+        "https://repost.aws/knowledge-center/update-phone-number",
+        "https://support.stax.io/docs/accounts/update-aws-account-contact-details",
+        "https://maartenbruntink.nl/blog/2022/09/26/aws-account-hygiene-101-mass-updating-alternate-account-contacts/",
+        "https://docs.aws.amazon.com/security-ir/latest/userguide/update-account-contact-info.html",
+        "https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-contact-primary.html",
+        "https://repost.aws/knowledge-center/add-update-billing-contact",
+        "https://aws.amazon.com/blogs/security/update-the-alternate-security-contact-across-your-aws-accounts-for-timely-security-notifications/",
+        "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_update_contacts.html",
+        "https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-contact-alternate.html"
+      ],
+      "notes": "",
+      "compliance": {
+        "AWS-Account-Security-Onboarding": [
+          "Billing, emergency, security contacts"
+        ],
+        "AWS-AI-Security-Framework-1.0": [
+          "AISF-GOV-03"
+        ],
+        "AWS-Well-Architected-Framework-Security-Pillar": [
+          "SEC03-BP03",
+          "SEC10-BP01"
+        ],
+        "C5-2025": [
+          "IAM-03.01AS",
+          "IAM-06.06B",
+          "SSO-05.06B",
+          "SIM-01.03B",
+          "INQ-02.01B"
+        ],
+        "CIS-1.4": [
+          "1.1"
+        ],
+        "CIS-1.5": [
+          "1.1"
+        ],
+        "CIS-2.0": [
+          "1.1"
+        ],
+        "CIS-3.0": [
+          "1.1"
+        ],
+        "CIS-4.0.1": [
+          "1.1"
+        ],
+        "CIS-5.0": [
+          "1.1"
+        ],
+        "CIS-6.0": [
+          "2.1"
+        ],
+        "CIS-7.0": [
+          "2.2"
+        ],
+        "ENS-RD2022": [
+          "op.ext.7.aws.am.1"
+        ],
+        "ISO27001-2022": [
+          "A.5.5"
+        ],
+        "KISA-ISMS-P-2023": [
+          "2.10.2"
+        ],
+        "KISA-ISMS-P-2023-korean": [
+          "2.10.2"
+        ],
+        "NIS2": [
+          "2.2.3",
+          "3.5.3.a",
+          "5.1.7.b"
+        ]
+      },
+      "scan_id": "01a20d0f-5f91-7459-8a51-e7f6bd0686c7",
+      "provider_uid": "111111111111",
+      "provider": "aws"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "analytic": {
+        "category": "account",
+        "name": "AWS account contact information is current",
+        "type": "Rule",
+        "type_id": 1,
+        "uid": "account_maintain_current_contact_details"
+      },
+      "created_time": 1795490241,
+      "created_time_dt": "2026-11-24T10:17:21.041266",
+      "desc": "**AWS account contact information** is current for the **primary contact** and the **alternate contacts** for `security`, `billing`, and `operations`, with accurate email addresses and phone numbers.",
+      "title": "AWS account contact information is current",
+      "types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices"
+      ],
+      "uid": "prowler-aws-account_maintain_current_contact_details-111111111111-ap-southeast-2-111111111111"
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "ap-southeast-2",
+        "data": {
+          "details": "",
+          "metadata": {}
+        },
+        "group": {
+          "name": "account"
+        },
+        "labels": [],
+        "name": "111111111111",
+        "type": "Other",
+        "uid": "arn:aws:iam::111111111111:root"
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "",
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "111111111111",
+        "labels": []
+      },
+      "org": {
+        "name": "",
+        "ou_uid": "",
+        "ou_name": "",
+        "uid": ""
+      },
+      "provider": "aws",
+      "region": "ap-southeast-2"
+    },
+    "remediation": {
+      "desc": "Adopt:\n- **Primary** and **alternate contacts** for `security`, `billing`, `operations`\n- Shared, monitored aliases and SMS-capable phone numbers (non-personal)\n- Centralized management across accounts with periodic reviews\n- **Least privilege** for who can modify contact data\n- Regular reachability tests and documented ownership",
+      "references": [
+        "https://hub.prowler.com/check/account_maintain_current_contact_details"
+      ]
+    },
+    "risk_details": "Outdated or single-person contacts delay **security notifications**, slow **incident response**, and complicate **account recovery**.\n\nAWS may throttle services during abuse mitigation, reducing **availability**. Missed alerts enable ongoing misuse, risking **data exfiltration** and unauthorized changes (**integrity**).",
+    "time": 1795490241,
+    "time_dt": "2026-11-24T10:17:21.041266",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "Login to the AWS Console. Choose your account name on the top right of the window -> My Account -> Alternate Contacts -> Security Section.",
+    "metadata": {
+      "event_code": "account_security_contact_information_is_registered",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.48.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "",
+      "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "MANUAL",
+    "status_detail": "Login to the AWS Console. Choose your account name on the top right of the window -> My Account -> Alternate Contacts -> Security Section.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [],
+      "depends_on": [],
+      "related_to": [],
+      "additional_urls": [
+        "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/account_alternate_contact",
+        "https://support.icompaas.com/support/solutions/articles/62000234161-1-2-ensure-security-contact-information-is-registered-manual-",
+        "https://www.plerion.com/cloud-knowledge-base/ensure-security-contact-information-is-registered",
+        "https://repost.aws/articles/ARDFbpt-bvQ8iuErnqVVcCXQ/managing-aws-organization-alternate-contacts-via-csv"
+      ],
+      "notes": "",
+      "compliance": {
+        "AWS-Account-Security-Onboarding": [
+          "Billing, emergency, security contacts"
+        ],
+        "AWS-AI-Security-Framework-1.0": [
+          "AISF-GOV-03"
+        ],
+        "AWS-Foundational-Security-Best-Practices": [
+          "Account.1"
+        ],
+        "AWS-Well-Architected-Framework-Security-Pillar": [
+          "SEC03-BP03",
+          "SEC10-BP01"
+        ],
+        "C5-2025": [
+          "OIS-06.01B",
+          "SSO-05.06B",
+          "SIM-01.03B"
+        ],
+        "CIS-1.4": [
+          "1.2"
+        ],
+        "CIS-1.5": [
+          "1.2"
+        ],
+        "CIS-2.0": [
+          "1.2"
+        ],
+        "CIS-3.0": [
+          "1.2"
+        ],
+        "CIS-4.0.1": [
+          "1.2"
+        ],
+        "CIS-5.0": [
+          "1.2"
+        ],
+        "CIS-6.0": [
+          "2.2"
+        ],
+        "CIS-7.0": [
+          "2.3"
+        ],
+        "ENS-RD2022": [
+          "op.ext.7.aws.am.1"
+        ],
+        "ISO27001-2022": [
+          "A.5.5"
+        ],
+        "KISA-ISMS-P-2023": [
+          "2.10.2"
+        ],
+        "KISA-ISMS-P-2023-korean": [
+          "2.10.2"
+        ],
+        "NIS2": [
+          "1.1.1.a",
+          "1.2.3",
+          "2.2.1",
+          "3.1.2.d",
+          "3.5.3.a",
+          "5.1.7.b"
+        ],
+        "PCI-4.0": [
+          "A1.2.3.1"
+        ]
+      },
+      "scan_id": "01a20d0f-5f91-7459-8a51-e7f6bd0686c7",
+      "provider_uid": "111111111111",
+      "provider": "aws"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "analytic": {
+        "category": "account",
+        "name": "AWS account has security alternate contact registered",
+        "type": "Rule",
+        "type_id": 1,
+        "uid": "account_security_contact_information_is_registered"
+      },
+      "created_time": 1795490241,
+      "created_time_dt": "2026-11-24T10:17:21.041266",
+      "desc": "Account settings contain a **Security alternate contact** in Alternate Contacts (name, `EmailAddress`, `PhoneNumber`) for targeted AWS security notifications.",
+      "title": "AWS account has security alternate contact registered",
+      "types": [
+        "Software and Configuration Checks/AWS Security Best Practices",
+        "Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices"
+      ],
+      "uid": "prowler-aws-account_security_contact_information_is_registered-111111111111-ap-southeast-2-111111111111"
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "ap-southeast-2",
+        "data": {
+          "details": "",
+          "metadata": {}
+        },
+        "group": {
+          "name": "account"
+        },
+        "labels": [],
+        "name": "111111111111",
+        "type": "Other",
+        "uid": "arn:aws:iam::111111111111:root"
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "",
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "111111111111",
+        "labels": []
+      },
+      "org": {
+        "name": "",
+        "ou_uid": "",
+        "ou_name": "",
+        "uid": ""
+      },
+      "provider": "aws",
+      "region": "ap-southeast-2"
+    },
+    "remediation": {
+      "desc": "Define and maintain a **Security alternate contact**:\n- Use a monitored alias (e.g., `security@domain`) and team phone\n- Apply to every account (prefer Org-wide automation)\n- Review after org/personnel changes and test delivery\n- Document ownership and escalation paths\nAlign with **incident response** and **least privilege** principles.",
+      "references": [
+        "https://hub.prowler.com/check/account_security_contact_information_is_registered"
+      ]
+    },
+    "risk_details": "Missing or outdated **security contact** can delay or prevent AWS advisories from reaching responders, increasing risk to:\n- Confidentiality: data exfiltration from undetected compromise\n- Integrity: unauthorized changes persist longer\n- Availability: resource abuse (e.g., cryptomining) and outages",
+    "time": 1795490241,
+    "time_dt": "2026-11-24T10:17:21.041266",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "Login to the AWS Console as root. Choose your account name on the top right of the window -> My Account -> Configure Security Challenge Questions.",
+    "metadata": {
+      "event_code": "account_security_questions_are_registered_in_the_aws_account",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.48.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "",
+      "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "MANUAL",
+    "status_detail": "Login to the AWS Console as root. Choose your account name on the top right of the window -> My Account -> Configure Security Challenge Questions.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [],
+      "depends_on": [],
+      "related_to": [],
+      "additional_urls": [
+        "https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/aws/IAM/security-challenge-questions.html"
+      ],
+      "notes": "",
+      "compliance": {
+        "AWS-Well-Architected-Framework-Security-Pillar": [
+          "SEC03-BP03",
+          "SEC10-BP01"
+        ],
+        "CIS-1.4": [
+          "1.3"
+        ],
+        "CIS-1.5": [
+          "1.3"
+        ],
+        "CIS-2.0": [
+          "1.3"
+        ],
+        "CIS-3.0": [
+          "1.3"
+        ],
+        "CIS-4.0.1": [
+          "1.3"
+        ],
+        "ENS-RD2022": [
+          "op.ext.7.aws.am.1"
+        ],
+        "KISA-ISMS-P-2023": [
+          "2.5.1",
+          "2.5.3",
+          "2.10.2"
+        ],
+        "KISA-ISMS-P-2023-korean": [
+          "2.5.1",
+          "2.5.3",
+          "2.10.2"
+        ]
+      },
+      "scan_id": "01a20d0f-5f91-7459-8a51-e7f6bd0686c7",
+      "provider_uid": "111111111111",
+      "provider": "aws"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "analytic": {
+        "category": "account",
+        "name": "[DEPRECATED] AWS root user has security challenge questions configured",
+        "type": "Rule",
+        "type_id": 1,
+        "uid": "account_security_questions_are_registered_in_the_aws_account"
+      },
+      "created_time": 1795490241,
+      "created_time_dt": "2026-11-24T10:17:21.041266",
+      "desc": "[DEPRECATED] **AWS account root** configuration may include legacy **security challenge questions** for support identity verification. This evaluates whether those questions are set on the account. *New configuration is discontinued by AWS and remaining support for this feature is time-limited.*",
+      "title": "[DEPRECATED] AWS root user has security challenge questions configured",
+      "types": [
+        "Software and Configuration Checks/AWS Security Best Practices"
+      ],
+      "uid": "prowler-aws-account_security_questions_are_registered_in_the_aws_account-111111111111-ap-southeast-2-111111111111"
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "ap-southeast-2",
+        "data": {
+          "details": "",
+          "metadata": {}
+        },
+        "group": {
+          "name": "account"
+        },
+        "labels": [],
+        "name": "111111111111",
+        "type": "Other",
+        "uid": "arn:aws:iam::111111111111:root"
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "",
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "111111111111",
+        "labels": []
+      },
+      "org": {
+        "name": "",
+        "ou_uid": "",
+        "ou_name": "",
+        "uid": ""
+      },
+      "provider": "aws",
+      "region": "ap-southeast-2"
+    },
+    "remediation": {
+      "desc": "Favor stronger recovery instead of KBA:\n- Enforce **MFA for root** and minimize root use\n- Keep **alternate contacts** and root email current and protected\n- Establish a tightly controlled **break-glass role**, applying least privilege and separation of duties\n- Document and test recovery procedures; monitor root activity",
+      "references": [
+        "https://hub.prowler.com/check/account_security_questions_are_registered_in_the_aws_account"
+      ]
+    },
+    "risk_details": "Absence of these questions can limit support-assisted recovery if root credentials or MFA are lost, reducing **availability** and slowing **incident response**. Reliance on KBA also weakens **confidentiality** due to **social engineering**. Treat this as a recovery gap and adopt stronger, phishing-resistant factors.",
+    "time": 1795490241,
+    "time_dt": "2026-11-24T10:17:21.041266",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "Cannot verify unknown-image attestation activity: no 'enclave_golden_pcr_values' configured. Set a golden PCR list in audit_config and re-run this check.",
+    "metadata": {
+      "event_code": "kms_key_enclave_attestation_unknown_image",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.48.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "",
+      "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "MANUAL",
+    "status_detail": "Cannot verify unknown-image attestation activity: no 'enclave_golden_pcr_values' configured. Set a golden PCR list in audit_config and re-run this check.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [
+        "encryption",
+        "logging",
+        "trust-boundaries"
+      ],
+      "depends_on": [],
+      "related_to": [
+        "kms_key_enclave_attestation_pcr_mismatch",
+        "kms_key_enclave_debug_attestation_detected"
+      ],
+      "additional_urls": [
+        "https://docs.aws.amazon.com/kms/latest/developerguide/ct-nitro-enclave.html",
+        "https://docs.aws.amazon.com/enclaves/latest/user/set-up-attestation.html"
+      ],
+      "notes": "Requires `enclave_golden_pcr_values` in `audit_config`. Debug-mode events (zeroed PCR0/1/2) are discarded to avoid double reporting with `kms_key_enclave_debug_attestation_detected`. **PCR buckets without a golden list are not evaluated**: to catch unknown values in a PCR bucket, add a golden list for that bucket. Only standard PCR fields (ImageDigest/PCR0, PCR1-4, PCR8) exposed by CloudTrail are inspected; custom PCRs are out of scope. Severity is overridable per-finding via `enclave_unknown_image_severity`.",
+      "compliance": {
+        "AWS-AI-Security-Framework-1.0": [
+          "AISF-DETECT-03"
+        ],
+        "HIPAA": [
+          "164_312_c_2"
+        ],
+        "ISO27001-2022": [
+          "A.8.16"
+        ],
+        "MITRE-ATTACK": [
+          "T1078"
+        ],
+        "NIST-800-53-Revision-5": [
+          "si_4_2"
+        ],
+        "NIST-CSF-2.0": [
+          "cm_1"
+        ],
+        "PCI-4.0": [
+          "10.4.1.7"
+        ],
+        "SOC2": [
+          "cc_7_2"
+        ]
+      },
+      "scan_id": "01a20d0f-5f91-7459-8a51-e7f6bd0686c7",
+      "provider_uid": "111111111111",
+      "provider": "aws"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "analytic": {
+        "category": "kms",
+        "name": "No enclave with an unknown image identity has called this KMS key",
+        "type": "Rule",
+        "type_id": 1,
+        "uid": "kms_key_enclave_attestation_unknown_image"
+      },
+      "created_time": 1795490241,
+      "created_time_dt": "2026-11-24T10:17:21.041266",
+      "desc": "Scans CloudTrail attestation activity and flags PCR values missing from `enclave_golden_pcr_values` (only for buckets with a configured golden list). Complements `kms_key_enclave_attestation_pcr_mismatch` by catching real enclave calls with an unrecognized image. MEDIUM by default, overridable to HIGH via `enclave_unknown_image_severity`.",
+      "attacks": [
+        {
+          "tactic": {
+            "name": "Defense Evasion"
+          },
+          "technique": {
+            "name": "Valid Accounts",
+            "src_url": "https://attack.mitre.org/techniques/T1078/",
+            "uid": "T1078"
+          }
+        },
+        {
+          "tactic": {
+            "name": "Persistence"
+          },
+          "technique": {
+            "name": "Valid Accounts",
+            "src_url": "https://attack.mitre.org/techniques/T1078/",
+            "uid": "T1078"
+          }
+        },
+        {
+          "tactic": {
+            "name": "Privilege Escalation"
+          },
+          "technique": {
+            "name": "Valid Accounts",
+            "src_url": "https://attack.mitre.org/techniques/T1078/",
+            "uid": "T1078"
+          }
+        },
+        {
+          "tactic": {
+            "name": "Initial Access"
+          },
+          "technique": {
+            "name": "Valid Accounts",
+            "src_url": "https://attack.mitre.org/techniques/T1078/",
+            "uid": "T1078"
+          }
+        }
+      ],
+      "title": "No enclave with an unknown image identity has called this KMS key",
+      "types": [
+        "Software and Configuration Checks/AWS Security Best Practices"
+      ],
+      "uid": "prowler-aws-kms_key_enclave_attestation_unknown_image-111111111111-ap-southeast-2-arn:aws:kms:ap-southeast-2:111111111111:enclave-debug-attestation"
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "ap-southeast-2",
+        "data": {
+          "details": "",
+          "metadata": {
+            "arn": "arn:aws:kms:ap-southeast-2:111111111111:enclave-debug-attestation",
+            "id": "arn:aws:kms:ap-southeast-2:111111111111:enclave-debug-attestation",
+            "region": "ap-southeast-2",
+            "tags": []
+          }
+        },
+        "group": {
+          "name": "kms"
+        },
+        "labels": [],
+        "name": "arn:aws:kms:ap-southeast-2:111111111111:enclave-debug-attestation",
+        "type": "AwsKmsKey",
+        "uid": "arn:aws:kms:ap-southeast-2:111111111111:enclave-debug-attestation"
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "",
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "111111111111",
+        "labels": []
+      },
+      "org": {
+        "name": "",
+        "ou_uid": "",
+        "ou_name": "",
+        "uid": ""
+      },
+      "provider": "aws",
+      "region": "ap-southeast-2"
+    },
+    "remediation": {
+      "desc": "Treat the `enclave_golden_pcr_values` list as a **live registry of trusted enclave images**. Any runtime attestation from a PCR outside that list is either a *documentation gap* (extend the list) or a *suspected incident* (investigate).",
+      "references": [
+        "https://hub.prowler.com/check/kms_key_enclave_attestation_unknown_image"
+      ]
+    },
+    "risk_details": "An attestation event whose PCRs cannot be traced back to a known-good enclave build indicates either a stale golden list, a policy broad enough to accept unaudited images, or a compromise scenario in which an unknown image is being executed with legitimate KMS access. Materiality depends on the operator's threat model.",
+    "time": 1795490241,
+    "time_dt": "2026-11-24T10:17:21.041266",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  }
+]

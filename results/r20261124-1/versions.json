@@ -1,0 +1,21 @@
+{
+  "boto3": "1.43.78",
+  "providers": {
+    "aws": "5.100.0",
+    "random": "3.9.1",
+    "time": "0.14.2"
+  },
+  "python": "3.12.13",
+  "run_id": "r20261124-1",
+  "schema": "cloudsecbench.versions/1",
+  "terraform": "1.15.8",
+  "tools": {
+    "aws_compliance_mod": "1.14.0",
+    "cloudsploit": "cf9cd42d1e337aab9d1f697ddb0d2e8437a5d292",
+    "powerpipe": "1.6.0",
+    "prowler": "5.48.0",
+    "scoutsuite": "5.14.0",
+    "steampipe": "2.5.1",
+    "steampipe_aws_plugin": "1.36.0"
+  }
+}
