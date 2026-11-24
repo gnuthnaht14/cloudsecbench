@@ -2,17 +2,31 @@
 from __future__ import annotations
 
 import csv
+import json
+import math
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Iterable
 
 from benchmark.verify import VerifyReport
 from harness.adapters.base import Finding, ToolError
-from harness.config import A_ENVS, TRACKS, ContractError, write_json
+from harness.config import A_ENVS, TRACKS, ContractError, utc_now_iso, write_json
 from harness.gt import CapabilityMatrix, GTEntry
 from harness.resource_index import ResourceIndex
 
 METRICS_SCHEMA = "cloudsecbench.metrics/1"
+STABILITY_SCHEMA = "cloudsecbench.stability/1"
+WILSON_Z_95 = 1.959964
+
+PAIRWISE_CSV_COLUMNS = (
+    "track",
+    "tool_a",
+    "tool_b",
+    "n",
+    "only_a",
+    "only_b",
+    "p_value",
+)
 
 ADJUDICATION_CASES = frozenset(
     {"ambiguous_match", "mapping_error", "benchmark_failed", "extra_finding", "other"}
@@ -196,6 +210,30 @@ class ExtraFindingRow:
 
 
 @dataclass(frozen=True)
+class PairwiseRow:
+    """Single row of pairwise.csv (exact McNemar)."""
+
+    track: str
+    tool_a: str
+    tool_b: str
+    n: int
+    only_a: int
+    only_b: int
+    p_value: float
+
+    def to_csv_row(self) -> dict[str, str]:
+        return {
+            "track": self.track,
+            "tool_a": self.tool_a,
+            "tool_b": self.tool_b,
+            "n": str(self.n),
+            "only_a": str(self.only_a),
+            "only_b": str(self.only_b),
+            "p_value": f"{self.p_value:.12g}",
+        }
+
+
+@dataclass(frozen=True)
 class ScoreResult:
     """Complete scoring output for a run."""
 
@@ -204,6 +242,38 @@ class ScoreResult:
     metrics: dict[str, Any]
     extra_findings: tuple[ExtraFindingRow, ...]
     warnings: tuple[str, ...]
+    pairwise: tuple[PairwiseRow, ...] = ()
+
+
+def wilson_ci95(tp: int, n: int, z: float = WILSON_Z_95) -> list[float] | None:
+    """Compute Wilson 95% score interval for tp/n, clamped to [0.0, 1.0]."""
+    if n <= 0:
+        return None
+    p = tp / n
+    z2 = z * z
+    denom = 1.0 + z2 / n
+    center = (p + z2 / (2.0 * n)) / denom
+    half = (z * math.sqrt(p * (1.0 - p) / n + z2 / (4.0 * n * n))) / denom
+    lo = max(0.0, center - half)
+    hi = min(1.0, center + half)
+    return [round(lo, 6), round(hi, 6)]
+
+
+def exact_mcnemar_p(only_a: int, only_b: int) -> float:
+    """Exact two-sided binomial McNemar p-value (p=1.0 when b+c == 0)."""
+    n = only_a + only_b
+    if n <= 0:
+        return 1.0
+    k_max = min(only_a, only_b)
+    tail = sum(math.comb(n, k) for k in range(k_max + 1)) / (2**n)
+    return min(1.0, 2.0 * tail)
+
+
+def jaccard_index(set_a: set[str], set_b: set[str]) -> float:
+    """Jaccard similarity |A & B| / |A | B|, returning 1.0 when both sets are empty."""
+    if not set_a and not set_b:
+        return 1.0
+    return len(set_a & set_b) / len(set_a | set_b)
 
 
 def _validate_inputs(
@@ -343,12 +413,35 @@ def _compute_rate_metrics(
         "coverage": coverage,
         "recall_app": recall_app,
         "tpr": tpr,
-        "tpr_ci95": None,
+        "tpr_ci95": wilson_ci95(tp, gt),
         "fpr": fpr,
         "youden_j": youden_j,
         "precision": precision,
         "f1": f1,
         "precision_f1_note": _PRECISION_F1_CAVEAT,
+    }
+
+
+def _compute_macro_by_category(by_cat: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    active = [m for m in by_cat.values() if m["gt"] > 0]
+    if not active:
+        return {
+            "categories": 0,
+            "coverage": 0.0,
+            "recall_app": 0.0,
+            "tpr": 0.0,
+            "fpr": 0.0,
+            "youden_j": 0.0,
+        }
+    k = len(active)
+    fpr_cats = [m for m in active if (m["fp"] + m["tn"]) > 0]
+    return {
+        "categories": k,
+        "coverage": sum(m["coverage"] for m in active) / k,
+        "recall_app": sum(m["recall_app"] for m in active) / k,
+        "tpr": sum(m["tpr"] for m in active) / k,
+        "fpr": (sum(m["fpr"] for m in fpr_cats) / len(fpr_cats)) if fpr_cats else 0.0,
+        "youden_j": sum(m["youden_j"] for m in active) / k,
     }
 
 
@@ -738,9 +831,69 @@ def score_run(
 
         overall["dropped_findings"] = dropped_total
         overall["by_category"] = by_cat
+        overall["macro_by_category"] = _compute_macro_by_category(by_cat)
         overall["subset_cis_fsbp"] = subset_cis_fsbp
 
         tracks_metrics.setdefault(ti.track, {})[ti.tool] = overall
+
+    # Pairwise exact McNemar and per-track union / unique summary
+    outcomes_by_track_tool: dict[str, dict[str, dict[str, OutcomeRow]]] = {}
+    for row in all_outcomes:
+        if row.in_gt and not row.na:
+            outcomes_by_track_tool.setdefault(row.track, {}).setdefault(row.tool, {})[row.gt_id] = row
+
+    pairwise_rows: list[PairwiseRow] = []
+    track_summaries: dict[str, dict[str, Any]] = {}
+    for track in sorted(outcomes_by_track_tool):
+        by_tool = outcomes_by_track_tool[track]
+        tools_sorted = sorted(by_tool)
+        for i, tool_a in enumerate(tools_sorted):
+            for tool_b in tools_sorted[i + 1 :]:
+                common_ids = sorted(set(by_tool[tool_a]) & set(by_tool[tool_b]))
+                only_a = sum(
+                    1
+                    for gid in common_ids
+                    if by_tool[tool_a][gid].outcome_a == "TP" and by_tool[tool_b][gid].outcome_a == "FN"
+                )
+                only_b = sum(
+                    1
+                    for gid in common_ids
+                    if by_tool[tool_a][gid].outcome_a == "FN" and by_tool[tool_b][gid].outcome_a == "TP"
+                )
+                pairwise_rows.append(
+                    PairwiseRow(
+                        track=track,
+                        tool_a=tool_a,
+                        tool_b=tool_b,
+                        n=len(common_ids),
+                        only_a=only_a,
+                        only_b=only_b,
+                        p_value=exact_mcnemar_p(only_a, only_b),
+                    )
+                )
+
+        all_track_ids = sorted({gid for tmap in by_tool.values() for gid in tmap})
+        tp_sets = {
+            t: {gid for gid, r in by_tool[t].items() if r.outcome_a == "TP"}
+            for t in tools_sorted
+        }
+        union_tp = sorted({gid for s in tp_sets.values() for gid in s})
+        missed_by_all = [gid for gid in all_track_ids if gid not in union_tp]
+        unique_tp: dict[str, list[str]] = {}
+        for t in tools_sorted:
+            if len(tools_sorted) < 2:
+                unique_tp[t] = []
+            else:
+                others_tp = {gid for ot, s in tp_sets.items() if ot != t for gid in s}
+                unique_tp[t] = sorted(tp_sets[t] - others_tp)
+        track_summaries[track] = {
+            "tools": tools_sorted,
+            "gt_ids": all_track_ids,
+            "union_tp": union_tp,
+            "union_tpr": (len(union_tp) / len(all_track_ids)) if all_track_ids else 0.0,
+            "missed_by_all": missed_by_all,
+            "unique_tp": unique_tp,
+        }
 
     metrics_doc = {
         "schema": METRICS_SCHEMA,
@@ -752,6 +905,7 @@ def score_run(
         },
         "warnings": warnings,
         "tracks": tracks_metrics,
+        "track_summaries": track_summaries,
     }
 
     return ScoreResult(
@@ -760,11 +914,12 @@ def score_run(
         metrics=metrics_doc,
         extra_findings=tuple(all_extra),
         warnings=tuple(warnings),
+        pairwise=tuple(pairwise_rows),
     )
 
 
 def write_score_outputs(scores_dir: Path | str, result: ScoreResult) -> None:
-    """Write outcomes.csv, metrics.json, and extra_findings.csv."""
+    """Write outcomes.csv, metrics.json, pairwise.csv, and extra_findings.csv."""
     out_dir = Path(scores_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -776,8 +931,124 @@ def write_score_outputs(scores_dir: Path | str, result: ScoreResult) -> None:
 
     write_json(out_dir / "metrics.json", result.metrics)
 
+    with (out_dir / "pairwise.csv").open("w", encoding="utf-8", newline="") as fh:
+        writer = csv.DictWriter(fh, fieldnames=list(PAIRWISE_CSV_COLUMNS))
+        writer.writeheader()
+        for row in result.pairwise:
+            writer.writerow(row.to_csv_row())
+
     with (out_dir / "extra_findings.csv").open("w", encoding="utf-8", newline="") as fh:
         writer = csv.DictWriter(fh, fieldnames=list(EXTRA_FINDINGS_CSV_COLUMNS))
         writer.writeheader()
         for row in result.extra_findings:
             writer.writerow(row.to_csv_row())
+
+
+def compute_stability(results_dir: Path | str) -> dict[str, Any]:
+    """Compute cross-run Jaccard stability across runs sharing each purpose."""
+    root = Path(results_dir)
+    runs_by_purpose: dict[str, dict[str, dict[tuple[str, str], dict[str, Any]]]] = {}
+
+    if root.is_dir():
+        for child in sorted(root.iterdir()):
+            if not child.is_dir():
+                continue
+            run_json = child / "run.json"
+            outcomes_csv = child / "scores" / "outcomes.csv"
+            if not run_json.is_file() or not outcomes_csv.is_file():
+                continue
+            try:
+                meta = json.loads(run_json.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError) as exc:
+                raise ContractError(f"Failed to read {run_json}: {exc}") from exc
+            purpose = meta.get("purpose")
+            run_id = meta.get("run_id") or child.name
+            if not isinstance(purpose, str) or not purpose:
+                continue
+
+            per_run: dict[tuple[str, str], dict[str, Any]] = {}
+            with outcomes_csv.open("r", encoding="utf-8", newline="") as fh:
+                for row in csv.DictReader(fh):
+                    if row.get("in_gt") != "true" or row.get("na") == "true":
+                        continue
+                    key = (row["track"], row["tool"])
+                    bucket = per_run.setdefault(
+                        key,
+                        {"tp": set(), "fp": set(), "outcome_a": {}, "outcome_b": {}},
+                    )
+                    gid = row["gt_id"]
+                    oa = row.get("outcome_a", "")
+                    ob = row.get("outcome_b", "")
+                    bucket["outcome_a"][gid] = oa
+                    if oa == "TP":
+                        bucket["tp"].add(gid)
+                    if ob:
+                        bucket["outcome_b"][gid] = ob
+                    if ob == "FP":
+                        bucket["fp"].add(gid)
+
+            runs_by_purpose.setdefault(purpose, {})[run_id] = per_run
+
+    purposes_doc: dict[str, Any] = {}
+    for purpose in sorted(runs_by_purpose):
+        run_map = runs_by_purpose[purpose]
+        run_ids = sorted(run_map)
+        keys = sorted({k for per_run in run_map.values() for k in per_run})
+        tools_doc: dict[str, dict[str, Any]] = {}
+        for track, tool in keys:
+            participating = [rid for rid in run_ids if (track, tool) in run_map[rid]]
+            tp_sets = [run_map[rid][(track, tool)]["tp"] for rid in participating]
+            fp_sets = [run_map[rid][(track, tool)]["fp"] for rid in participating]
+
+            pairwise_list: list[dict[str, Any]] = []
+            for i in range(len(participating)):
+                for j in range(i + 1, len(participating)):
+                    pairwise_list.append(
+                        {
+                            "run_a": participating[i],
+                            "run_b": participating[j],
+                            "tp_jaccard": jaccard_index(tp_sets[i], tp_sets[j]),
+                            "fp_jaccard": jaccard_index(fp_sets[i], fp_sets[j]),
+                        }
+                    )
+
+            all_a_ids = sorted({gid for rid in participating for gid in run_map[rid][(track, tool)]["outcome_a"]})
+            changed_tp = [
+                gid
+                for gid in all_a_ids
+                if len({run_map[rid][(track, tool)]["outcome_a"].get(gid, "") for rid in participating}) > 1
+            ]
+            all_b_ids = sorted({gid for rid in participating for gid in run_map[rid][(track, tool)]["outcome_b"]})
+            changed_fp = [
+                gid
+                for gid in all_b_ids
+                if len({run_map[rid][(track, tool)]["outcome_b"].get(gid, "") for rid in participating}) > 1
+            ]
+
+            tp_j_vals = [p["tp_jaccard"] for p in pairwise_list]
+            fp_j_vals = [p["fp_jaccard"] for p in pairwise_list]
+            tools_doc.setdefault(track, {})[tool] = {
+                "runs": participating,
+                "pairwise": pairwise_list,
+                "min_tp_jaccard": min(tp_j_vals) if tp_j_vals else None,
+                "mean_tp_jaccard": (sum(tp_j_vals) / len(tp_j_vals)) if tp_j_vals else None,
+                "min_fp_jaccard": min(fp_j_vals) if fp_j_vals else None,
+                "mean_fp_jaccard": (sum(fp_j_vals) / len(fp_j_vals)) if fp_j_vals else None,
+                "changed_tp_ids": changed_tp,
+                "changed_fp_ids": changed_fp,
+            }
+        purposes_doc[purpose] = {"runs": run_ids, "tracks": tools_doc}
+
+    return {
+        "schema": STABILITY_SCHEMA,
+        "generated_at": utc_now_iso(),
+        "purposes": purposes_doc,
+    }
+
+
+def write_stability(results_dir: Path | str) -> dict[str, Any]:
+    """Compute and write results/summary/stability.json."""
+    doc = compute_stability(results_dir)
+    out_path = Path(results_dir) / "summary" / "stability.json"
+    write_json(out_path, doc)
+    return doc

@@ -434,7 +434,10 @@ class TestCLI(unittest.TestCase):
             self.assertEqual(len(rows), 1)
             self.assertEqual(rows[0]["outcome_a"], "TP")
             self.assertEqual(rows[0]["outcome_b"], "TN")
+            self.assertTrue((rdir / "scores" / "pairwise.csv").is_file())
+            self.assertTrue((repo / "results" / "summary" / "stability.json").is_file())
             self.assertTrue((rdir / "report" / "summary.md").is_file())
+            self.assertTrue((rdir / "report" / "report.html").is_file())
 
     def test_cleanup_leftovers_stops_run_with_exit_1(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

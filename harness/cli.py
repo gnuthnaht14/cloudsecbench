@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any, Callable, Sequence
 
 from benchmark.verify import VerifyReport, load_verify_report, run_verify, write_verify_report
-from harness import config, runs, terraform
+from harness import config, report as report_mod, runs, terraform
 from harness.adapters import REGISTRY
 from harness.adapters.base import (
     ScanContext,
@@ -39,6 +39,7 @@ from harness.scoring import (
     load_adjudications_csv,
     score_run,
     write_score_outputs,
+    write_stability,
 )
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -535,6 +536,7 @@ def cmd_score(*, run_id: str, deps: RuntimeDeps) -> int:
         adjudications=adjs,
     )
     write_score_outputs(rdir / "scores", res)
+    write_stability(deps.results_dir)
     runs.append_step(
         rdir,
         runs.StepRecord(
@@ -545,33 +547,13 @@ def cmd_score(*, run_id: str, deps: RuntimeDeps) -> int:
 
 
 def cmd_report(*, run_id: str, deps: RuntimeDeps) -> int:
-    import json
-
     rdir = runs.run_dir_for(deps.results_dir, run_id)
-    metrics_path = rdir / "scores" / "metrics.json"
-    if not metrics_path.is_file():
-        raise ContractError(f"Missing scores/metrics.json at {metrics_path}")
-    metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
-
     t0 = utc_now_iso()
-    lines = [
-        f"# CloudSecBench Run Report: {run_id}",
-        "",
-        "| Track | Tool | GT | Checkable | TP | FN | FP | TN | TPR | FPR | J |",
-        "|---|---|---|---|---|---|---|---|---|---|---|",
-    ]
-    for track, tools_map in sorted(metrics.get("tracks", {}).items()):
-        for tool_name, m in sorted(tools_map.items()):
-            lines.append(
-                f"| {track} | {tool_name} | {m['gt']} | {m['checkable']} | "
-                f"{m['tp']} | {m['fn']} | {m['fp']} | {m['tn']} | "
-                f"{m['tpr']:.3f} | {m['fpr']:.3f} | {m['youden_j']:.3f} |"
-            )
-
-    rep_dir = rdir / "report"
-    rep_dir.mkdir(parents=True, exist_ok=True)
-    (rep_dir / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    runs.append_step(rdir, runs.StepRecord(run_id, None, "report", None, t0, utc_now_iso(), "ok", ""))
+    report_mod.generate_run_report(rdir, results_dir=deps.results_dir)
+    runs.append_step(
+        rdir,
+        runs.StepRecord(run_id, None, "report", None, t0, utc_now_iso(), "ok", "summary.md,report.html"),
+    )
     return config.EXIT_OK
 
 

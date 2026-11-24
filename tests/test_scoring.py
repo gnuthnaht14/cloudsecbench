@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import csv
 import json
+import random
 import tempfile
 import unittest
 from pathlib import Path
@@ -12,7 +13,16 @@ from harness.adapters.base import FINDING_SCHEMA, TOOL_ERROR_SCHEMA, Finding, To
 from harness.config import ContractError
 from harness.gt import CapabilityMatrix, parse_ground_truth_doc
 from harness.resource_index import IndexEntry, ResourceIndex, ResourceRecord
-from harness.scoring import AdjudicationRow, ToolRunInputs, score_run, write_score_outputs
+from harness.scoring import (
+    AdjudicationRow,
+    ToolRunInputs,
+    compute_stability,
+    exact_mcnemar_p,
+    score_run,
+    wilson_ci95,
+    write_score_outputs,
+    write_stability,
+)
 
 RUN_ID = "r20261124-1"
 ACCOUNT_ID = "111111111111"
@@ -457,6 +467,136 @@ class TestScoring(unittest.TestCase):
         by_id_star = {r.gt_id: r for r in res_star.outcomes}
         self.assertEqual(by_id_star["sns.topic_world_policy"].miss_label, "tool_error")
         self.assertEqual(by_id_star["s3.website_enabled"].miss_label, "no_rule")
+
+    def test_score5_wilson_ci_and_exact_mcnemar_reference_values(self) -> None:
+        self.assertIsNone(wilson_ci95(0, 0))
+        self.assertEqual(wilson_ci95(5, 5), [0.565518, 1.0])
+        self.assertEqual(wilson_ci95(0, 10), [0.0, 0.277533])
+        self.assertEqual(wilson_ci95(25, 50), [0.366445, 0.633555])
+
+        self.assertEqual(exact_mcnemar_p(0, 0), 1.0)
+        self.assertAlmostEqual(exact_mcnemar_p(5, 0), 2 * (1 / 32), places=9)
+        self.assertAlmostEqual(exact_mcnemar_p(6, 0), 2 * (1 / 64), places=9)
+        self.assertAlmostEqual(exact_mcnemar_p(10, 2), exact_mcnemar_p(2, 10), places=12)
+        self.assertEqual(exact_mcnemar_p(3, 3), 1.0)
+
+    def test_score5_multi_tool_pairwise_macro_and_union(self) -> None:
+        ids = ["s3.s3_public", "kms.key_rotation_disabled", "sns.topic_world_policy", "s3.website_enabled"]
+        cap_scout = CapabilityMatrix(
+            schema_version=1,
+            tool="scoutsuite",
+            tool_version="5.14.0",
+            track="runtime",
+            built_from="test",
+            rules={
+                "scout_s3_pub": ("s3.s3_public",),
+                "scout_web": ("s3.website_enabled",),
+            },
+        )
+        prowler_a1 = [
+            _finding("A1", "rule_s3_public", arn="arn:aws:s3:::a-pub", raw_ref="p#1"),
+            _finding("A1", "rule_kms_rot", arn="arn:aws:kms:ap-southeast-2:111111111111:key/k-a", raw_ref="p#2"),
+        ]
+        scout_a1 = [
+            _finding("A1", "scout_s3_pub", tool="scoutsuite", arn="arn:aws:s3:::a-pub", raw_ref="s#1"),
+            _finding("A1", "scout_web", tool="scoutsuite", arn="arn:aws:s3:::a-web", raw_ref="s#2"),
+        ]
+        res = score_run(
+            run_id=RUN_ID,
+            account_id=ACCOUNT_ID,
+            region=REGION,
+            gt_entries=self.gt,
+            resource_indices=_make_indices(ids),
+            verify_reports=_make_verify(ids),
+            tool_inputs=[
+                ToolRunInputs("prowler", "runtime", _cap(), {"A1": prowler_a1, "B": []}, {}, []),
+                ToolRunInputs("scoutsuite", "runtime", cap_scout, {"A1": scout_a1, "B": []}, {}, []),
+            ],
+        )
+        self.assertEqual(len(res.pairwise), 1)
+        pw = res.pairwise[0]
+        self.assertEqual((pw.tool_a, pw.tool_b, pw.n, pw.only_a, pw.only_b), ("prowler", "scoutsuite", 4, 1, 1))
+        self.assertEqual(pw.p_value, 1.0)
+
+        prowler_m = res.metrics["tracks"]["runtime"]["prowler"]
+        self.assertEqual(prowler_m["tpr_ci95"], wilson_ci95(2, 4))
+        self.assertEqual(prowler_m["subset_cis_fsbp"]["tpr_ci95"], wilson_ci95(2, 3))
+        self.assertIn("macro_by_category", prowler_m)
+        self.assertEqual(prowler_m["macro_by_category"]["categories"], 2)
+
+        ts = res.metrics["track_summaries"]["runtime"]
+        self.assertEqual(ts["union_tp"], ["kms.key_rotation_disabled", "s3.s3_public", "s3.website_enabled"])
+        self.assertEqual(ts["missed_by_all"], ["sns.topic_world_policy"])
+        self.assertEqual(ts["unique_tp"]["prowler"], ["kms.key_rotation_disabled"])
+        self.assertEqual(ts["unique_tp"]["scoutsuite"], ["s3.website_enabled"])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            write_score_outputs(Path(tmp), res)
+            with (Path(tmp) / "pairwise.csv").open(encoding="utf-8") as fh:
+                pw_rows = list(csv.DictReader(fh))
+            self.assertEqual(len(pw_rows), 1)
+            self.assertEqual(pw_rows[0]["only_a"], "1")
+
+    def test_score5_random_fixtures_tpr_decomposition_invariant(self) -> None:
+        rng = random.Random(42)
+        all_ids = ["s3.s3_public", "kms.key_rotation_disabled", "sns.topic_world_policy", "iam.password_policy_minimum_length", "s3.website_enabled"]
+        indices = _make_indices(all_ids)
+        verify = _make_verify(all_ids)
+        rule_by_id = {
+            "s3.s3_public": ("rule_s3_public", "arn:aws:s3:::a-pub", None),
+            "kms.key_rotation_disabled": ("rule_kms_rot", "arn:aws:kms:ap-southeast-2:111111111111:key/k-a", None),
+            "sns.topic_world_policy": ("rule_sns_world", "arn:aws:sns:ap-southeast-2:111111111111:t-a", None),
+            "iam.password_policy_minimum_length": ("rule_iam_pw14", None, "111111111111"),
+        }
+        for i in range(50):
+            a1 = []
+            for gid, (rule_id, arn, rid) in rule_by_id.items():
+                if rng.random() < 0.6:
+                    a1.append(_finding("A1", rule_id, arn=arn, rid=rid, raw_ref=f"r{i}#{gid}"))
+            res = score_run(
+                run_id=RUN_ID,
+                account_id=ACCOUNT_ID,
+                region=REGION,
+                gt_entries=self.gt,
+                resource_indices=indices,
+                verify_reports=verify,
+                tool_inputs=[ToolRunInputs("prowler", "runtime", _cap(), {"A1": a1, "B": []}, {}, [])],
+            )
+            m = res.metrics["tracks"]["runtime"]["prowler"]
+            self.assertAlmostEqual(m["tpr"], m["coverage"] * m["recall_app"], places=12)
+
+    def test_score5_cross_run_jaccard_stability(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            results_dir = Path(tmp) / "results"
+            runs_spec = [
+                ("r20261201-1", [("s3.s3_public", "TP", "TN"), ("kms.key_rotation_disabled", "TP", "TN")]),
+                ("r20261201-2", [("s3.s3_public", "TP", "TN"), ("kms.key_rotation_disabled", "FN", "FP")]),
+                ("r20261201-3", [("s3.s3_public", "TP", "TN"), ("kms.key_rotation_disabled", "TP", "TN")]),
+            ]
+            for rid, rows in runs_spec:
+                rdir = results_dir / rid
+                (rdir / "scores").mkdir(parents=True)
+                (rdir / "run.json").write_text(
+                    json.dumps({"run_id": rid, "purpose": "main"}), encoding="utf-8"
+                )
+                with (rdir / "scores" / "outcomes.csv").open("w", encoding="utf-8", newline="") as fh:
+                    w = csv.DictWriter(fh, fieldnames=["run_id", "track", "tool", "gt_id", "in_gt", "na", "outcome_a", "outcome_b"])
+                    w.writeheader()
+                    for gid, oa, ob in rows:
+                        w.writerow({
+                            "run_id": rid, "track": "runtime", "tool": "prowler",
+                            "gt_id": gid, "in_gt": "true", "na": "false",
+                            "outcome_a": oa, "outcome_b": ob,
+                        })
+
+            doc = write_stability(results_dir)
+            self.assertTrue((results_dir / "summary" / "stability.json").is_file())
+            st = doc["purposes"]["main"]["tracks"]["runtime"]["prowler"]
+            self.assertAlmostEqual(st["min_tp_jaccard"], 0.5)
+            self.assertAlmostEqual(st["mean_tp_jaccard"], (0.5 + 1.0 + 0.5) / 3)
+            self.assertAlmostEqual(st["min_fp_jaccard"], 0.0)
+            self.assertEqual(st["changed_tp_ids"], ["kms.key_rotation_disabled"])
+            self.assertEqual(st["changed_fp_ids"], ["kms.key_rotation_disabled"])
 
 
 if __name__ == "__main__":
