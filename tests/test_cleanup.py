@@ -27,6 +27,7 @@ def _make_stubbed_session(
     fixed_bucket: str | None = None,
     password_policy_exists: bool = False,
     ebs_encrypted: bool = False,
+    ec2_setup: object = None,
 ) -> tuple[boto3.Session, list[Stubber]]:
     session = boto3.Session(region_name=region)
     clients: dict[str, object] = {}
@@ -123,6 +124,8 @@ def _make_stubbed_session(
     elb_s.add_response("describe_load_balancers", {"LoadBalancerDescriptions": []}, {})
 
     ec2_s = stub_for("ec2")
+    if callable(ec2_setup):
+        ec2_setup(ec2_s)
     ec2_s.add_response("get_ebs_encryption_by_default", {"EbsEncryptionByDefault": ebs_encrypted}, {})
 
     for s in stubbers:
@@ -224,6 +227,73 @@ class TestCleanup(unittest.TestCase):
         with self.assertRaises(ContractError) as ctx:
             CleanupReport.from_dict({"schema": "bad/1"})
         self.assertEqual(ctx.exception.exit_code, 2)
+
+    def test_stale_ec2_tags_excluded_while_active_ec2_kept(self) -> None:
+        stale_arns = [
+            "arn:aws:ec2:ap-southeast-2:111111111111:instance/i-terminated1",
+            "arn:aws:ec2:ap-southeast-2:111111111111:volume/vol-gone1",
+            "arn:aws:ec2:ap-southeast-2:111111111111:snapshot/snap-gone1",
+        ]
+
+        def setup_stale(ec2_s: Stubber) -> None:
+            ec2_s.add_response(
+                "describe_instances",
+                {"Reservations": [{"Instances": [{"InstanceId": "i-terminated1", "State": {"Name": "terminated"}}]}]},
+                {"InstanceIds": ["i-terminated1"]},
+            )
+            ec2_s.add_client_error("describe_volumes", service_error_code="InvalidVolume.NotFound")
+            ec2_s.add_client_error("describe_snapshots", service_error_code="InvalidSnapshot.NotFound")
+
+        session, stubbers = _make_stubbed_session(tagged_arns=stale_arns, ec2_setup=setup_stale)
+
+        report = check_leftovers(
+            session,
+            run_id="r20261124-1",
+            env="A1",
+            environ={
+                "CLOUDSECBENCH_ACCOUNT_ID": "111111111111",
+                "CLOUDSECBENCH_REGION": "ap-southeast-2",
+            },
+            checked_at="2026-11-24T09:00:00Z",
+        )
+        for s in stubbers:
+            s.assert_no_pending_responses()
+        self.assertTrue(report.is_empty)
+        self.assertEqual(len(report.tagged_leftovers), 0)
+
+        active_arns = [
+            "arn:aws:ec2:ap-southeast-2:111111111111:instance/i-running1",
+            "arn:aws:ec2:ap-southeast-2:111111111111:volume/vol-avail1",
+        ]
+
+        def setup_active(ec2_s: Stubber) -> None:
+            ec2_s.add_response(
+                "describe_instances",
+                {"Reservations": [{"Instances": [{"InstanceId": "i-running1", "State": {"Name": "running"}}]}]},
+                {"InstanceIds": ["i-running1"]},
+            )
+            ec2_s.add_response(
+                "describe_volumes",
+                {"Volumes": [{"VolumeId": "vol-avail1", "State": "available"}]},
+                {"VolumeIds": ["vol-avail1"]},
+            )
+
+        session2, stubbers2 = _make_stubbed_session(tagged_arns=active_arns, ec2_setup=setup_active)
+
+        report2 = check_leftovers(
+            session2,
+            run_id="r20261124-1",
+            env="A1",
+            environ={
+                "CLOUDSECBENCH_ACCOUNT_ID": "111111111111",
+                "CLOUDSECBENCH_REGION": "ap-southeast-2",
+            },
+            checked_at="2026-11-24T09:00:00Z",
+        )
+        for s in stubbers2:
+            s.assert_no_pending_responses()
+        self.assertFalse(report2.is_empty)
+        self.assertEqual(len(report2.tagged_leftovers), 2)
 
 
 if __name__ == "__main__":

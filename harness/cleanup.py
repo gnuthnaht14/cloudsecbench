@@ -391,6 +391,50 @@ def _check_account_state(session: Any, region: str) -> dict[str, Any]:
     }
 
 
+def _is_stale_ec2_tagged_resource(ec2_client: Any, arn: str) -> bool:
+    """Return True if an EC2 instance/volume/snapshot ARN is terminated or already deleted."""
+    parts = arn.split(":", 5)
+    if len(parts) < 6:
+        return False
+    res = parts[5]
+    if res.startswith("instance/"):
+        inst_id = res.split("/", 1)[1]
+        try:
+            resp = ec2_client.describe_instances(InstanceIds=[inst_id])
+        except ClientError as exc:
+            if exc.response.get("Error", {}).get("Code") == "InvalidInstanceID.NotFound":
+                return True
+            raise
+        instances = [
+            inst
+            for rsv in resp.get("Reservations", [])
+            for inst in rsv.get("Instances", [])
+        ]
+        return not instances or all(
+            (inst.get("State") or {}).get("Name") == "terminated" for inst in instances
+        )
+    if res.startswith("volume/"):
+        vol_id = res.split("/", 1)[1]
+        try:
+            resp = ec2_client.describe_volumes(VolumeIds=[vol_id])
+        except ClientError as exc:
+            if exc.response.get("Error", {}).get("Code") == "InvalidVolume.NotFound":
+                return True
+            raise
+        vols = resp.get("Volumes", [])
+        return not vols or all(v.get("State") == "deleted" for v in vols)
+    if res.startswith("snapshot/"):
+        snap_id = res.split("/", 1)[1]
+        try:
+            resp = ec2_client.describe_snapshots(SnapshotIds=[snap_id])
+        except ClientError as exc:
+            if exc.response.get("Error", {}).get("Code") == "InvalidSnapshot.NotFound":
+                return True
+            raise
+        return len(resp.get("Snapshots", [])) == 0
+    return False
+
+
 def check_leftovers(
     session: Any,
     *,
@@ -423,11 +467,20 @@ def check_leftovers(
 
     kms_pending = _check_kms_pending_deletion(session, verified_region, run_id)
     pending_kms_arns = {item.identifier for item in kms_pending}
-    tagged = [
+    raw_tagged = [
         item
         for item in _check_tagged_resources(session, verified_region, run_id)
         if item.identifier not in pending_kms_arns
     ]
+    ec2_client: Any | None = None
+    tagged: list[LeftoverItem] = []
+    for item in raw_tagged:
+        if item.service == "ec2":
+            if ec2_client is None:
+                ec2_client = session.client("ec2", region_name=verified_region)
+            if _is_stale_ec2_tagged_resource(ec2_client, item.identifier):
+                continue
+        tagged.append(item)
     fixed = _check_fixed_names(session, verified_region)
     account_state = _check_account_state(session, verified_region)
 
