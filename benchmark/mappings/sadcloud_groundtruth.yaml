@@ -68,7 +68,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A1
+  resource:
+    type: AWS::CloudTrail::Trail
+    tf_address: module.cloudtrail.aws_cloudtrail.main[0]
+  verify: cloudtrail.s3_data_logging_is_disabled
+  twin: aws_cloudtrail.account_safe_trail_twin[0]
   sheet:
     prowler: Check if S3 buckets have Object-level logging for write/read events is enabled in CloudTrail
 - id: cloudtrail.no_global_services_logging
@@ -140,7 +146,13 @@ findings:
   - 11
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A1
+  resource:
+    type: AWS::CloudTrail::Trail
+    tf_address: module.cloudtrail.aws_cloudtrail.main[0]
+  verify: cloudtrail.logging_is_disabled
+  twin: aws_cloudtrail.account_safe_trail_twin[0]
   note: Trail exists but logging is stopped.
   sheet:
     prowler: Ensure CloudTrail is enabled in all regions
@@ -179,7 +191,13 @@ findings:
   - 11
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A2
+  resource:
+    type: AWS::CloudTrail::Trail
+    tf_address: null
+  verify: cloudtrail.trail_is_not_configured
+  twin: aws_cloudtrail.account_safe_trail_twin[0]
   note: 'Account-level: conflicts with every other CloudTrail flag in the same run.'
   sheet:
     prowler: Ensure CloudTrail is enabled in all regions
@@ -199,7 +217,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A1
+  resource:
+    type: AWS::CloudWatch::MetricAlarm
+    tf_address: module.cloudwatch.aws_cloudwatch_metric_alarm.main[0]
+  verify: cloudwatch.alarm_has_no_actions
+  twin: aws_cloudwatch_metric_alarm.alarm_without_actions_twin[0]
   note: cloudwatch_alarm_actions_enabled PASSes here; only the alarm-state check fails.
 - id: config.config_recorder_not_configured
   module: modules/aws/config
@@ -215,7 +239,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A2
+  resource:
+    type: AWS::Config::ConfigurationRecorder
+    tf_address: module.config.aws_config_configuration_recorder.main[0]
+  verify: config.recorder_is_not_recording
+  twin: aws_config_configuration_recorder.config_recorder_twin[0]
   sheet:
     prowler: Ensure AWS Config is enabled in all regions.
     cis: Ensure AWS Config is enabled in all regions
@@ -233,7 +263,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A1
+  resource:
+    type: AWS::EC2::EbsEncryptionByDefault
+    tf_address: module.ebs.aws_ebs_encryption_by_default.main[0]
+  verify: ebs.default_encryption_is_disabled
+  twin: aws_ebs_encryption_by_default.ebs_default_encryption_disabled_twin[0]
   note: Account-level per region. Prowler only reports it when the region has volumes or with --scan-unused-services.
   sheet:
     prowler: Check if EBS Default Encryption is activated.
@@ -254,7 +290,13 @@ findings:
   - 8
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A1
+  resource:
+    type: AWS::EC2::Volume
+    tf_address: module.ebs.aws_ebs_volume.main[0]
+  verify: ebs.volume_is_unencrypted
+  twin: aws_ebs_volume.ebs_volume_unencrypted_twin[0]
   sheet:
     prowler: Ensure there are no EBS Volumes unencrypted.
     cis: Ensure EBS volume encryption is enabled in all regions
@@ -277,7 +319,13 @@ findings:
   - 8
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A1
+  resource:
+    type: AWS::EC2::Snapshot
+    tf_address: module.ebs.aws_ebs_snapshot.main_snapshot[0]
+  verify: ebs.snapshot_is_unencrypted
+  twin: aws_ebs_snapshot.ebs_snapshot_unencrypted_twin[0]
   note: Sheet reused the volume check; snapshots have their own check.
   sheet:
     prowler: Ensure there are no EBS Volumes unencrypted.
@@ -315,7 +363,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A1
+  resource:
+    type: AWS::EC2::Instance
+    tf_address: module.ec2.aws_instance.main[0]
+  verify: ec2.instance_has_public_ip
+  twin: aws_instance.instance_safe_twin[0]
   sheet:
     prowler: Check for EC2 Instances with Public IP.
 - id: ec2.instance_with_user_data_secrets
@@ -331,7 +385,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A1
+  resource:
+    type: AWS::EC2::Instance
+    tf_address: module.ec2.aws_instance.main[0]
+  verify: ec2.instance_has_user_data_secrets
+  twin: aws_instance.instance_safe_twin[0]
   note: Uses AWS's documented example key AKIAIOSFODNN7EXAMPLE.
   sheet:
     prowler: Find secrets in EC2 User Data.
@@ -349,7 +409,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A1
+  resource:
+    type: AWS::EC2::SecurityGroup
+    tf_address: module.ec2.aws_security_group.all_ports_to_all[0]
+  verify: ec2.sg_opens_all_ports_to_all
+  twin: aws_security_group.security_group_opens_all_ports_to_all_twin[0]
   note: 'SG is not attached: Prowler needs --scan-unused-services.'
   sheet:
     prowler: Ensure no security groups allow ingress from 0.0.0.0/0 or ::/0 to all ports.
@@ -368,7 +434,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A1
+  resource:
+    type: AWS::EC2::SecurityGroup
+    tf_address: module.ec2.aws_security_group.all_ports_to_self[0]
+  verify: ec2.sg_opens_all_ports_to_self
+  twin: aws_security_group.security_group_opens_all_ports_to_self_twin[0]
   note: The rule also contains 0.0.0.0/0, so it is caught as 'all ports to internet', not as 'self'. Benchmark construct
     issue.
 - id: ec2.security_group_opens_icmp_to_all
@@ -384,7 +456,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A1
+  resource:
+    type: AWS::EC2::SecurityGroup
+    tf_address: module.ec2.aws_security_group.icmp_to_all[0]
+  verify: ec2.sg_opens_icmp_to_all
+  twin: aws_security_group.security_group_opens_icmp_to_all_twin[0]
   note: 'UNVERIFIED: whether the any-port check treats ICMP as a port.'
 - id: ec2.security_group_opens_known_port_to_all
   module: modules/aws/ec2
@@ -432,7 +510,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A1
+  resource:
+    type: AWS::EC2::SecurityGroup
+    tf_address: module.ec2.aws_security_group.opens_plaintext_port[0]
+  verify: ec2.sg_opens_plaintext_port
+  twin: aws_security_group.security_group_opens_plaintext_port_twin[0]
   note: Ports 21 and 23.
   sheet:
     prowler: Ensure no EC2 instances/SG allow ingress … to Telnet/23; FTP/20/21
@@ -451,7 +535,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A1
+  resource:
+    type: AWS::EC2::SecurityGroup
+    tf_address: module.ec2.aws_security_group.opens_port_range[0]
+  verify: ec2.sg_opens_port_range
+  twin: aws_security_group.security_group_opens_port_range_twin[0]
   note: Range 21-25 from 0.0.0.0/0. Sheet pointed at the all-ports check, which does not fire for a range.
   sheet:
     prowler: Ensure no SG allow ingress from 0.0.0.0/0 or ::/0 to all ports
@@ -469,7 +559,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A1
+  resource:
+    type: AWS::EC2::SecurityGroup
+    tf_address: module.ec2.aws_security_group.opens_port_to_all[0]
+  verify: ec2.sg_opens_port_to_all
+  twin: aws_security_group.security_group_opens_port_to_all_twin[0]
   note: Port 21 from 0.0.0.0/0.
   sheet:
     prowler: Ensure no security groups allow ingress … to any port.
@@ -486,7 +582,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A1
+  resource:
+    type: AWS::EC2::SecurityGroup
+    tf_address: module.ec2.aws_security_group.whitelists_aws_ip_from_banned_region[0]
+  verify: ec2.sg_whitelists_public_cidr
+  twin: aws_security_group.security_group_whitelists_aws_ip_from_banned_region_twin[0]
   note: All traffic from 52.28.0.0/16. Prowler flags it as 'public IP to any port', not by region.
 - id: ec2.security_group_whitelists_aws
   module: modules/aws/ec2
@@ -501,7 +603,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A1
+  resource:
+    type: AWS::EC2::SecurityGroup
+    tf_address: module.ec2.aws_security_group.whitelists_aws[0]
+  verify: ec2.sg_whitelists_public_cidr
+  twin: aws_security_group.security_group_whitelists_aws_twin[0]
   note: All traffic from 52.14.0.0/16.
 - id: ec2.ec2_security_group_whitelists_unknown_cidrs
   module: modules/aws/ec2
@@ -516,7 +624,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A1
+  resource:
+    type: AWS::EC2::SecurityGroup
+    tf_address: module.ec2.aws_security_group.whitelists_unknown_cidrs[0]
+  verify: ec2.sg_whitelists_public_cidr
+  twin: aws_security_group.ec2_security_group_whitelists_unknown_cidrs_twin[0]
   note: All traffic from 8.8.8.8/32.
 - id: ec2.ec2_unused_security_group
   module: modules/aws/ec2
@@ -531,7 +645,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A1
+  resource:
+    type: AWS::EC2::SecurityGroup
+    tf_address: module.ec2.aws_security_group.unused_security_group[0]
+  verify: ec2.sg_is_unused
+  twin: aws_security_group.ec2_unused_security_group_twin[0]
   note: Every sadcloud SG is unused, so this check fires on all of them; score it only on this SG.
   sheet:
     prowler: Ensure there are no Security Groups not being used
@@ -547,7 +667,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A1
+  resource:
+    type: AWS::EC2::SecurityGroup
+    tf_address: module.ec2.aws_security_group.unneeded_security_group[0]
+  verify: ec2.sg_has_loopback_cidr
+  twin: aws_security_group.ec2_unneeded_security_group_twin[0]
   note: Ingress from 127.0.0.0/8 (pointless CIDR). Sheet reused the unused-SG check; no check for this.
   sheet:
     prowler: Ensure there are no Security Groups not being used
@@ -563,7 +689,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A1
+  resource:
+    type: AWS::EC2::SecurityGroup
+    tf_address: module.ec2.aws_security_group.unexpected_security_group[0]
+  verify: ec2.sg_has_zero_network_cidr
+  twin: aws_security_group.ec2_unexpected_security_group_twin[0]
   note: Ingress from 0.0.0.0/8.
 - id: ec2.ec2_overlapping_security_group
   module: modules/aws/ec2
@@ -578,7 +710,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A1
+  resource:
+    type: AWS::EC2::SecurityGroup
+    tf_address: module.ec2.aws_security_group.overlapping_security_group[0]
+  verify: ec2.sg_has_overlapping_cidrs
+  twin: aws_security_group.ec2_overlapping_security_group_twin[0]
   note: Overlapping 162.168.2.0/24 and /25 (public range). Overlap itself has no check; the public-IP check may
     fire.
 - id: ecr.ecr_scanning_disabled
@@ -594,7 +732,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A1
+  resource:
+    type: AWS::ECR::Repository
+    tf_address: module.ecr.aws_ecr_repository.main[0]
+  verify: ecr.scan_on_push_is_disabled
+  twin: aws_ecr_repository.ecr_scanning_disabled_twin[0]
 - id: ecr.ecr_repo_public
   module: modules/aws/ecr
   variable: ecr_repo_public
@@ -608,7 +752,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A1
+  resource:
+    type: AWS::ECR::Repository
+    tf_address: module.ecr.aws_ecr_repository.main[0]
+  verify: ecr.repository_policy_is_public
+  twin: aws_ecr_repository.ecr_repo_public_twin[0]
   note: Prowler/ScoutSuite rule checking ECR repository policies for public access (not in CIS 7.0 or FSBP).
 - id: eks.out_of_date
   module: modules/aws/eks
@@ -707,7 +857,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A1
+  resource:
+    type: AWS::ELB::LoadBalancer
+    tf_address: module.elb.aws_elb.main[0]
+  verify: elb.access_logs_are_disabled
+  twin: aws_elb.no_access_logs_twin[0]
   note: 'Module uses the removed list() function in the secure branch: building a secure twin will fail until fixed.'
 - id: elbv2.no_access_logs
   module: modules/aws/elbv2
@@ -762,7 +918,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A1
+  resource:
+    type: AWS::S3::Bucket
+    tf_address: module.glacier.aws_s3_bucket.glacier_bucket[0]
+  verify: s3.bucket_policy_is_public
+  twin: aws_s3_bucket.glacier_public_twin[0]
   note: 'Module creates an S3 bucket with a Glacier lifecycle rule, not a Glacier vault: glacier_vaults_policy_public_access
     does not apply. Free Plan check (Free Plan, ap-southeast-2): not blocked by Free Plan, but apply failed with S3 BlockPublicPolicy
     AccessDenied due to missing depends_on on aws_s3_bucket_public_access_block.glacier.'
@@ -788,7 +950,13 @@ findings:
   - 11
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A1
+  resource:
+    type: AWS::IAM::AccountPasswordPolicy
+    tf_address: module.iam.aws_iam_account_password_policy.main[0]
+  verify: iam.password_min_length_below_14
+  twin: aws_iam_account_password_policy.password_policy_twin[0]
   note: 'Secure branch sets 8, which still FAILs a 14-char check: ENV B must set 14.'
   sheet:
     prowler: Ensure IAM password policy requires minimum length of 14 or greater
@@ -808,7 +976,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A1
+  resource:
+    type: AWS::IAM::AccountPasswordPolicy
+    tf_address: module.iam.aws_iam_account_password_policy.main[0]
+  verify: iam.password_no_lowercase
+  twin: aws_iam_account_password_policy.password_policy_twin[0]
   note: All password flags share one account policy.
   sheet:
     prowler: Ensure IAM password policy require at least one lowercase letter
@@ -825,7 +999,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A1
+  resource:
+    type: AWS::IAM::AccountPasswordPolicy
+    tf_address: module.iam.aws_iam_account_password_policy.main[0]
+  verify: iam.password_no_numbers
+  twin: aws_iam_account_password_policy.password_policy_twin[0]
   sheet:
     prowler: Ensure IAM password policy require at least one number
 - id: iam.password_policy_no_uppercase_required
@@ -841,7 +1021,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A1
+  resource:
+    type: AWS::IAM::AccountPasswordPolicy
+    tf_address: module.iam.aws_iam_account_password_policy.main[0]
+  verify: iam.password_no_uppercase
+  twin: aws_iam_account_password_policy.password_policy_twin[0]
   sheet:
     prowler: Ensure IAM password policy requires at least one uppercase letter
 - id: iam.password_policy_no_symbol_required
@@ -857,7 +1043,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A1
+  resource:
+    type: AWS::IAM::AccountPasswordPolicy
+    tf_address: module.iam.aws_iam_account_password_policy.main[0]
+  verify: iam.password_no_symbols
+  twin: aws_iam_account_password_policy.password_policy_twin[0]
   sheet:
     prowler: Ensure IAM password policy require at least one symbol
 - id: iam.password_policy_reuse_enabled
@@ -882,7 +1074,13 @@ findings:
   - 11
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A1
+  resource:
+    type: AWS::IAM::AccountPasswordPolicy
+    tf_address: module.iam.aws_iam_account_password_policy.main[0]
+  verify: iam.password_reuse_below_24
+  twin: aws_iam_account_password_policy.password_policy_twin[0]
   note: 'Secure branch sets 5, which still FAILs a 24 check: ENV B must set 24.'
   sheet:
     prowler: 'Ensure IAM password policy prevents password reuse: 24 or greater'
@@ -902,7 +1100,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A1
+  resource:
+    type: AWS::IAM::AccountPasswordPolicy
+    tf_address: module.iam.aws_iam_account_password_policy.main[0]
+  verify: iam.password_max_age_over_90
+  twin: aws_iam_account_password_policy.password_policy_twin[0]
   sheet:
     prowler: Ensure IAM password policy expires passwords within 90 days or less
 - id: iam.managed_allows_passrole
@@ -987,7 +1191,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A1
+  resource:
+    type: AWS::IAM::Role
+    tf_address: module.iam.aws_iam_role.allow_all[0]
+  verify: iam.role_trust_allows_all
+  twin: aws_iam_role.assume_role_policy_allows_all_twin[0]
   note: Role trust policy with Principal AWS:*. Sheet's check (iam_no_custom_policy_permissive_role_assumption)
     inspects identity policies, not trust policies.
   sheet:
@@ -1005,7 +1215,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A2
+  resource:
+    type: AWS::IAM::Role
+    tf_address: module.iam.aws_iam_role.allow_all_and_no_mfa[0]
+  verify: iam.role_trust_missing_mfa
+  twin: aws_iam_role.assume_role_no_mfa_twin[0]
   note: Same public trust policy without MFA condition. Sheet's check (iam_user_mfa_enabled_console_access) is about
     users.
   sheet:
@@ -1028,7 +1244,13 @@ findings:
   - 11
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A1
+  resource:
+    type: AWS::IAM::Policy
+    tf_address: module.iam.aws_iam_policy.policy[0]
+  verify: iam.managed_policy_is_admin
+  twin: aws_iam_policy.admin_iam_policy_twin[0]
   note: Policy is not attached. CCM corrected from sheet's LOG-03/LOG-05 to IAM-05 (least privilege).
   sheet:
     prowler: Ensure IAM policies that allow full "*:*" administrative privileges are not created
@@ -1104,7 +1326,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A1
+  resource:
+    type: AWS::KMS::Key
+    tf_address: module.kms.aws_kms_key.exposed[0]
+  verify: kms.key_policy_is_exposed
+  twin: aws_kms_key.kms_key_exposed_twin[0]
   sheet:
     prowler: Check exposed KMS keys
 - id: lightsail.lightsail_in_use
@@ -1267,7 +1495,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A1
+  resource:
+    type: AWS::S3::Bucket
+    tf_address: module.s3.aws_s3_bucket.main[0]
+  verify: s3.allows_cleartext
+  twin: aws_s3_bucket.allow_cleartext_twin[0]
   sheet:
     prowler: Check if S3 buckets have secure transport policy.
     cis: Ensure S3 Bucket Policy is set to deny HTTP requests
@@ -1301,7 +1535,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A1
+  resource:
+    type: AWS::S3::Bucket
+    tf_address: module.s3.aws_s3_bucket.main[0]
+  verify: s3.logging_is_disabled
+  twin: aws_s3_bucket.no_logging_twin[0]
   sheet:
     prowler: Check if S3 buckets have server access logging enabled.
 - id: s3.no_versioning
@@ -1317,7 +1557,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A1
+  resource:
+    type: AWS::S3::Bucket
+    tf_address: module.s3.aws_s3_bucket.main[0]
+  verify: s3.versioning_is_disabled
+  twin: aws_s3_bucket.no_versioning_twin[0]
   sheet:
     prowler: Check if S3 buckets have object versioning enabled.
 - id: s3.website_enabled
@@ -1332,7 +1578,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A1
+  resource:
+    type: AWS::S3::Bucket
+    tf_address: module.s3.aws_s3_bucket.main[0]
+  verify: s3.website_is_enabled
+  twin: aws_s3_bucket.website_enabled_twin[0]
   note: Static website hosting; no Prowler check.
 - id: s3.s3_getobject_only
   module: modules/aws/s3
@@ -1347,7 +1599,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A1
+  resource:
+    type: AWS::S3::Bucket
+    tf_address: module.s3.aws_s3_bucket.getonly[0]
+  verify: s3.bucket_policy_is_public
+  twin: aws_s3_bucket.s3_getobject_only_twin[0]
   note: Bucket policy grants s3:GetObject to *.
   sheet:
     prowler: Ensure there are no S3 buckets open to Everyone or Any AWS user.
@@ -1408,7 +1666,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A1
+  resource:
+    type: AWS::SES::EmailIdentity
+    tf_address: module.ses.aws_ses_domain_identity.main[0]
+  verify: ses.identity_policy_is_world_accessible
+  twin: aws_ses_domain_identity.identity_world_policy_twin[0]
   note: Prowler/ScoutSuite rule checking SES identity policies for public access (not in CIS 7.0 or FSBP).
 - id: sns.topic_world_policy
   module: modules/aws/sns
@@ -1443,7 +1707,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: target
   env_a_variant: A1
+  resource:
+    type: AWS::SQS::Queue
+    tf_address: module.sqs.aws_sqs_queue.main[0]
+  verify: sqs.queue_policy_is_world_accessible
+  twin: aws_sqs_queue.queue_world_policy_twin[0]
 - id: sqs.sqs_server_side_encryption_disabled
   module: modules/aws/sqs
   variable: sqs_server_side_encryption_disabled
