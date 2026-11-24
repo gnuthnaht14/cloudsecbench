@@ -1,0 +1,173 @@
+schema_version: 1
+tool: prowler
+tool_version: 5.48.0
+track: runtime
+built_from: Prowler 5.48.0 check metadata (derived from ground-truth prowler rule lists)
+rules:
+  acm_certificates_transparency_logs_enabled:
+  - acm.certificate_transparency_disabled
+  cloudformation_stack_outputs_find_secrets:
+  - cloudformation.stack_with_secret_output
+  cloudtrail_log_file_validation_enabled:
+  - cloudtrail.no_log_file_validation
+  cloudtrail_multi_region_enabled:
+  - cloudtrail.no_logging
+  - cloudtrail.not_configured
+  cloudtrail_multi_region_enabled_logging_management_events:
+  - cloudtrail.no_global_services_logging
+  cloudtrail_s3_dataevents_read_enabled:
+  - cloudtrail.no_data_logging
+  cloudtrail_s3_dataevents_write_enabled:
+  - cloudtrail.no_data_logging
+  cloudwatch_alarm_actions_alarm_state_configured:
+  - cloudwatch.alarm_without_actions
+  config_recorder_all_regions_enabled:
+  - config.config_recorder_not_configured
+  ec2_ebs_default_encryption:
+  - ebs.ebs_default_encryption_disabled
+  ec2_ebs_snapshots_encrypted:
+  - ebs.ebs_snapshot_unencrypted
+  ec2_ebs_volume_encryption:
+  - ebs.ebs_volume_unencrypted
+  ec2_instance_public_ip:
+  - ec2.instance_with_public_ip
+  ec2_instance_secrets_user_data:
+  - ec2.instance_with_user_data_secrets
+  ec2_securitygroup_allow_ingress_from_internet_to_all_ports:
+  - ec2.security_group_opens_all_ports_to_all
+  - ec2.security_group_opens_all_ports_to_self
+  ec2_securitygroup_allow_ingress_from_internet_to_any_port:
+  - ec2.security_group_opens_icmp_to_all
+  - ec2.security_group_opens_port_range
+  - ec2.security_group_opens_port_to_all
+  ec2_securitygroup_allow_ingress_from_internet_to_any_port_from_ip:
+  - ec2.ec2_overlapping_security_group
+  - ec2.ec2_security_group_whitelists_unknown_cidrs
+  - ec2.security_group_whitelists_aws
+  - ec2.security_group_whitelists_aws_ip_from_banned_region
+  ec2_securitygroup_allow_ingress_from_internet_to_high_risk_tcp_ports:
+  - ec2.security_group_opens_known_port_to_all
+  ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_22:
+  - ec2.security_group_opens_known_port_to_all
+  ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_3389:
+  - ec2.security_group_opens_known_port_to_all
+  ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_ftp_20_21:
+  - ec2.security_group_opens_plaintext_port
+  - ec2.security_group_opens_port_range
+  - ec2.security_group_opens_port_to_all
+  ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_mongodb_27017_27018:
+  - ec2.security_group_opens_known_port_to_all
+  ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_mysql_3306:
+  - ec2.security_group_opens_known_port_to_all
+  ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_oracle_1521_2483:
+  - ec2.security_group_opens_known_port_to_all
+  ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_postgres_5432:
+  - ec2.security_group_opens_known_port_to_all
+  ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_sql_server_1433_1434:
+  - ec2.security_group_opens_known_port_to_all
+  ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_telnet_23:
+  - ec2.security_group_opens_plaintext_port
+  - ec2.security_group_opens_port_range
+  ec2_securitygroup_not_used:
+  - ec2.ec2_unused_security_group
+  ecr_repositories_not_publicly_accessible:
+  - ecr.ecr_repo_public
+  ecr_repositories_scan_images_on_push_enabled:
+  - ecr.ecr_scanning_disabled
+  eks_cluster_not_publicly_accessible:
+  - eks.globally_accessible
+  - eks.publicly_accessible
+  eks_cluster_uses_a_supported_version:
+  - eks.out_of_date
+  eks_control_plane_logging_all_types_enabled:
+  - eks.no_logs
+  elb_logging_enabled:
+  - elb.no_access_logs
+  elbv2_deletion_protection:
+  - elbv2.no_deletion_protection
+  elbv2_insecure_ssl_ciphers:
+  - elbv2.older_ssl_policy
+  elbv2_logging_enabled:
+  - elbv2.no_access_logs
+  iam_customer_attached_policy_no_administrative_privileges:
+  - iam.admin_not_indicated_policy
+  iam_customer_unattached_policy_no_administrative_privileges:
+  - iam.admin_iam_policy
+  iam_inline_policy_allows_privilege_escalation:
+  - iam.inline_group_policy
+  - iam.inline_role_policy
+  - iam.inline_user_policy
+  iam_inline_policy_no_administrative_privileges:
+  - iam.inline_group_policy
+  - iam.inline_role_policy
+  - iam.inline_user_policy
+  iam_password_policy_expires_passwords_within_90_days_or_less:
+  - iam.password_policy_expiration_threshold
+  iam_password_policy_lowercase:
+  - iam.password_policy_no_lowercase_required
+  iam_password_policy_minimum_length_14:
+  - iam.password_policy_minimum_length
+  iam_password_policy_number:
+  - iam.password_policy_no_numbers_required
+  iam_password_policy_reuse_24:
+  - iam.password_policy_reuse_enabled
+  iam_password_policy_symbol:
+  - iam.password_policy_no_symbol_required
+  iam_password_policy_uppercase:
+  - iam.password_policy_no_uppercase_required
+  iam_policy_allows_privilege_escalation:
+  - iam.managed_allows_passrole
+  kms_cmk_rotation_enabled:
+  - kms.key_rotation_disabled
+  kms_key_not_publicly_accessible:
+  - kms.kms_key_exposed
+  opensearch_service_domains_audit_logging_enabled:
+  - elasticsearch.elasticsearch_logging_disabled
+  opensearch_service_domains_cloudwatch_logging_enabled:
+  - elasticsearch.elasticsearch_logging_disabled
+  opensearch_service_domains_not_publicly_accessible:
+  - elasticsearch.elasticsearch_open_access
+  rds_instance_backup_enabled:
+  - rds.backup_disabled
+  rds_instance_minor_version_upgrade_enabled:
+  - rds.no_minor_upgrade
+  rds_instance_multi_az:
+  - rds.single_az
+  rds_instance_no_public_access:
+  - rds.rds_publicly_accessible
+  rds_instance_storage_encrypted:
+  - rds.storage_not_encrypted
+  redshift_cluster_audit_logging:
+  - redshift.parameter_group_logging_disabled
+  redshift_cluster_automatic_upgrades:
+  - redshift.cluster_no_version_upgrade
+  redshift_cluster_encrypted_at_rest:
+  - redshift.cluster_database_not_encrypted
+  redshift_cluster_in_transit_encryption_enabled:
+  - redshift.parameter_group_ssl_not_required
+  redshift_cluster_public_access:
+  - redshift.cluster_publicly_accessible
+  s3_bucket_default_encryption:
+  - s3.no_default_encryption
+  s3_bucket_level_public_access_block:
+  - s3.s3_public
+  s3_bucket_object_versioning:
+  - s3.no_versioning
+  s3_bucket_public_access:
+  - glacier.glacier_public
+  - s3.s3_getobject_only
+  - s3.s3_public
+  s3_bucket_secure_transport_policy:
+  - s3.allow_cleartext
+  s3_bucket_server_access_logging_enabled:
+  - s3.no_logging
+  ses_identity_dkim_enabled:
+  - ses.no_dkim_enabled
+  ses_identity_not_publicly_accessible:
+  - ses.identity_world_policy
+  sns_topics_not_publicly_accessible:
+  - sns.topic_world_policy
+  sqs_queues_not_publicly_accessible:
+  - sqs.queue_world_policy
+  sqs_queues_server_side_encryption_enabled:
+  - sqs.sqs_server_side_encryption_disabled

@@ -85,17 +85,32 @@ def cis_index(prowler_dir, version):
     return compliance_checks(prowler_dir, f"cis_{version}_aws.json")
 
 
-def wired_flags(root=None):
+WIRED_FLAG_RE = re.compile(
+    r'\s*(\w+)\s*=\s*contains\(\s*local\.enabled\s*,\s*"([^"]+)"\s*\)'
+    r'\s*\|\|\s*var\.all_\w+_findings\s*\|\|\s*var\.all_findings\b'
+)
+
+
+def _scan_wired_flags(root=None):
     base = root or ROOT
-    flags, module = set(), None
+    flags, mismatches, module = set(), [], None
     with open(os.path.join(base, "sadcloud", "main.tf"), encoding="utf-8") as f:
         for line in f:
             m = re.match(r'\s*module\s+"([^"]+)"', line)
             if m:
                 module = m.group(1)
-            m = re.match(r"\s*(\w+)\s*=\s*false\s*\|\|\s*var\.", line)
+            m = WIRED_FLAG_RE.match(line)
             if m and module != "network":
-                flags.add(f"{module}.{m.group(1)}")
+                var_name, arg_id = m.groups()
+                expected = f"{module}.{var_name}"
+                flags.add(expected)
+                if arg_id != expected:
+                    mismatches.append((expected, arg_id))
+    return flags, mismatches
+
+
+def wired_flags(root=None):
+    flags, _ = _scan_wired_flags(root)
     return flags
 
 
@@ -156,7 +171,11 @@ def validate(doc, *, root=None, prowler_dir=None, warnings=None):
         errors.append(f"sadcloud/main.tf not found under {base}")
         wired = set()
     else:
-        wired = wired_flags(base)
+        wired, wiring_mismatches = _scan_wired_flags(base)
+        for expected, actual in wiring_mismatches:
+            errors.append(
+                f"sadcloud/main.tf wiring mismatch for {expected}: contains(local.enabled, {actual!r})"
+            )
 
     dict_entries = []
     ids = []

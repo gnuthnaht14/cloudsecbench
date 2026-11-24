@@ -1,7 +1,7 @@
 resource "aws_ecr_repository" "main" {
   count = (var.ecr_scanning_disabled || var.ecr_repo_public) ? 1 : 0
 
-  name = var.name
+  name                 = var.name
   image_tag_mutability = "MUTABLE"
 
   image_scanning_configuration {

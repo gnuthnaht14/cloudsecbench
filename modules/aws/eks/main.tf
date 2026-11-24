@@ -1,6 +1,10 @@
+locals {
+  needs_eks = var.out_of_date || var.no_logs || var.publicly_accessible || var.globally_accessible
+}
+
 resource "aws_eks_cluster" "example" {
   name     = "example"
-  role_arn = aws_iam_role.main.arn
+  role_arn = aws_iam_role.main[0].arn
   # Kubernetes 1.28 left extended support on 2025-12-01, so AWS now rejects new
   # clusters on it. 1.35 is still in standard support but behind the latest
   # release, which keeps the "out of date" finding observable.
@@ -24,12 +28,12 @@ resource "aws_eks_cluster" "example" {
     aws_iam_role_policy_attachment.example-AmazonEKSClusterPolicy,
   ]
 
-  count = (var.out_of_date || var.no_logs || var.publicly_accessible || var.globally_accessible) ? 1 : 0
-
+  count = local.needs_eks ? 1 : 0
 }
 
 resource "aws_iam_role" "main" {
-  name = "eks-cluster-sadcloud-example"
+  count = local.needs_eks ? 1 : 0
+  name  = "eks-cluster-sadcloud-example"
 
   assume_role_policy = <<POLICY
 {
@@ -48,6 +52,7 @@ POLICY
 }
 
 resource "aws_iam_role_policy_attachment" "example-AmazonEKSClusterPolicy" {
+  count      = local.needs_eks ? 1 : 0
   policy_arn = "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy"
-  role       = aws_iam_role.main.name
+  role       = aws_iam_role.main[0].name
 }

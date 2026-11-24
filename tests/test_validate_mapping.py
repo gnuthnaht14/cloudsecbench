@@ -17,14 +17,14 @@ S3_MODULE = "modules/aws/s3"
 MAIN_TF = """\
 module "network" {
   source        = "../modules/aws/network"
-  needs_network = false || var.all_findings
+  needs_network = local.enabled_needs_network || var.all_findings
 }
 
 module "s3" {
   source = "../modules/aws/s3"
 
-  s3_public  = false || var.all_s3_findings || var.all_findings
-  no_logging = false || var.all_s3_findings || var.all_findings
+  s3_public  = contains(local.enabled, "s3.s3_public") || var.all_s3_findings || var.all_findings
+  no_logging = contains(local.enabled, "s3.no_logging") || var.all_s3_findings || var.all_findings
 }
 """
 
@@ -322,6 +322,19 @@ def test_cis_export(vm, monkeypatch, capsys, fake_repo):
     assert rows["s3.no_logging"]["cis_7.0"] == ""
     assert rows["s3.s3_public"]["prowler"] == "s3_bucket_public_access"
     assert rows["s3.s3_public"]["basis"] == "cis"
+
+
+def test_wired_flag_string_mismatch_is_reported(vm, monkeypatch, capsys, fake_repo):
+    (fake_repo / "sadcloud" / "main.tf").write_text(
+        'module "s3" {\n'
+        '  source = "../modules/aws/s3"\n'
+        '  s3_public  = contains(local.enabled, "s3.wrong_name") || var.all_s3_findings || var.all_findings\n'
+        '  no_logging = contains(local.enabled, "s3.no_logging") || var.all_s3_findings || var.all_findings\n'
+        '}\n'
+    )
+    rc, errors, _ = run(vm, monkeypatch, capsys, fake_repo, copy.deepcopy(VALID_ENTRIES))
+    assert rc == 1
+    assert any("wiring mismatch for s3.s3_public" in e for e in errors), errors
 
 
 def test_real_mapping_matches_repo(vm, monkeypatch, capsys):

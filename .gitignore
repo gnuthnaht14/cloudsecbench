@@ -33,3 +33,8 @@ noteFix.txt
 # Python bytecode
 __pycache__/
 *.pyc
+
+# Benchmark run raw outputs and Terraform plans
+results/*/baseline/raw/
+results/*/*/raw/
+results/*/*/plan.json

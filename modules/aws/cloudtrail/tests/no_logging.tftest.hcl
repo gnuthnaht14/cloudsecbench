@@ -50,28 +50,18 @@ run "defaults" {
   command = plan
 
   assert {
-    condition     = length(aws_cloudtrail.main) == 1
-    error_message = "Expected aws_cloudtrail.main to exist with default flags"
+    condition     = length(aws_cloudtrail.main) == 0
+    error_message = "Expected aws_cloudtrail.main not to exist when all flags are false (I-7)"
   }
 
   assert {
-    condition     = aws_cloudtrail.main[0].enable_logging == true
-    error_message = "Expected enable_logging to be true by default"
+    condition     = length(aws_s3_bucket.logging) == 0
+    error_message = "Expected logging S3 bucket not to exist when all flags are false (I-7)"
   }
 
   assert {
-    condition     = aws_cloudtrail.main[0].enable_log_file_validation == true
-    error_message = "Expected enable_log_file_validation to be true by default"
-  }
-
-  assert {
-    condition     = aws_cloudtrail.main[0].include_global_service_events == true
-    error_message = "Expected include_global_service_events to be true by default"
-  }
-
-  assert {
-    condition     = length(aws_cloudtrail.main[0].event_selector) == 1
-    error_message = "Expected event_selector to be configured by default"
+    condition     = length(aws_s3_bucket_policy.CloudTrailS3Bucket-Policy) == 0
+    error_message = "Expected logging bucket policy not to exist when all flags are false (I-7)"
   }
 
   assert {

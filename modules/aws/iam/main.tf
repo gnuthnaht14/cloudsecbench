@@ -122,7 +122,7 @@ EOF
 
 resource "aws_iam_role" "allow_all_and_no_mfa" {
 
-  count = (var.assume_role_policy_allows_all && var.assume_role_no_mfa) ? 1 : 0
+  count = var.assume_role_no_mfa ? 1 : 0
 
   assume_role_policy = <<EOF
 {

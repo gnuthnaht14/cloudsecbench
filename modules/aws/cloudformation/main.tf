@@ -46,7 +46,7 @@ EOF
 # Mục đích: Đợi 30 giây sau khi Role + Policy tạo xong để AWS kịp đồng bộ quyền
 resource "time_sleep" "wait_for_iam_propagation" {
   create_duration = "30s"
-  
+
   # Chỉ tạo bộ đếm giờ nếu biến stack_with_role = true
   count = var.stack_with_role ? 1 : 0
 

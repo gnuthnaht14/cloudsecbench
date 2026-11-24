@@ -1,7 +1,18 @@
 data "aws_caller_identity" "current" {}
 
+locals {
+  needs_trail = (
+    var.no_data_logging ||
+    var.no_global_services_logging ||
+    var.no_log_file_validation ||
+    var.no_logging ||
+    var.duplicated_global_services_logging
+  )
+  create_main = local.needs_trail && !var.not_configured
+}
+
 resource "aws_cloudtrail" "main" {
-  count      = var.not_configured ? 0 : 1
+  count      = local.create_main ? 1 : 0
   depends_on = [aws_s3_bucket_policy.CloudTrailS3Bucket-Policy]
 
   name           = var.name
@@ -32,14 +43,14 @@ resource "aws_s3_bucket" "logging" {
   bucket_prefix = var.name
   force_destroy = true
 
-  count = 1
+  count = local.create_main ? 1 : 0
 }
 
 resource "aws_s3_bucket_policy" "CloudTrailS3Bucket-Policy" {
   bucket     = aws_s3_bucket.logging[0].id
   depends_on = [aws_s3_bucket.logging[0]]
 
-  count = 1
+  count = local.create_main ? 1 : 0
 
   policy = <<POLICY
 {
@@ -71,5 +82,5 @@ resource "aws_cloudtrail" "duplicate" {
   s3_bucket_name                = aws_s3_bucket.logging[0].bucket
 
   # A trail needs a log bucket, so it can only exist when logging is enabled.
-  count = (var.duplicated_global_services_logging && !var.no_data_logging && !var.no_logging) ? 1 : 0
+  count = (var.duplicated_global_services_logging && !var.not_configured && !var.no_data_logging && !var.no_logging) ? 1 : 0
 }

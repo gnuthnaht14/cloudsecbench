@@ -8,7 +8,7 @@ variable "name" {
 
 variable "main_subnet_id" {
   description = "ID of main subnet"
-  default = "default_main_subnet_id"
+  default     = "default_main_subnet_id"
 }
 
 ############## Findings ##############

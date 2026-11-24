@@ -111,7 +111,13 @@ findings:
   - 11
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: mvp
   env_a_variant: A1
+  resource:
+    type: AWS::CloudTrail::Trail
+    tf_address: module.cloudtrail.aws_cloudtrail.main[0]
+  verify: cloudtrail.log_file_validation_is_disabled
+  twin: aws_cloudtrail.no_log_file_validation_twin[0]
   sheet:
     prowler: Ensure cloudtrail log file validation
     cis: Ensure CloudTrail log file validation is enabled
@@ -400,7 +406,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: mvp
   env_a_variant: A1
+  resource:
+    type: AWS::EC2::SecurityGroup
+    tf_address: module.ec2.aws_security_group.known_port_to_all[0]
+  verify: ec2.sg_opens_known_port_to_all
+  twin: aws_security_group.security_group_opens_known_port_to_all_twin[0]
   note: 'Ports 22, 25, 53/udp, 1433, 1521, 2049, 3306, 3389, 5432, 27017. Unattached SG: needs --scan-unused-services.'
   sheet:
     prowler: Ensure no security groups allow ingress … to SSH/22, RDP/3389, MySQL/3306, Postgres/5432, Oracle/1521/2483/2484,
@@ -1067,7 +1079,13 @@ findings:
   - 8
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: mvp
   env_a_variant: A1
+  resource:
+    type: AWS::KMS::Key
+    tf_address: module.kms.aws_kms_key.main[0]
+  verify: kms.key_rotation_is_disabled
+  twin: aws_kms_key.key_rotation_disabled_twin[0]
   sheet:
     prowler: Ensure rotation for customer created KMS CMKs is enabled.
     cis: Ensure rotation for customer-created symmetric CMKs is enabled
@@ -1348,7 +1366,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: mvp
   env_a_variant: A1
+  resource:
+    type: AWS::S3::Bucket
+    tf_address: module.s3.aws_s3_bucket.public[0]
+  verify: s3.bucket_policy_is_public
+  twin: aws_s3_bucket.s3_public_twin[0]
   note: Public via bucket policy, not ACL. Sheet also listed account-level BPA and policy write checks.
   sheet:
     prowler: Ensure there are no S3 buckets open to Everyone or Any AWS user. / Check S3 Bucket Level Public Access
@@ -1399,7 +1423,13 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: mvp
   env_a_variant: A1
+  resource:
+    type: AWS::SNS::Topic
+    tf_address: module.sns.aws_sns_topic.main[0]
+  verify: sns.topic_policy_is_world_accessible
+  twin: aws_sns_topic.topic_world_policy_twin[0]
 - id: sqs.queue_world_policy
   module: modules/aws/sqs
   variable: queue_world_policy

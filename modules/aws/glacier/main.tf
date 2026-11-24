@@ -24,8 +24,9 @@ resource "aws_s3_bucket_public_access_block" "glacier" {
 }
 
 resource "aws_s3_bucket_policy" "glacier_public_policy" {
-  bucket = aws_s3_bucket.glacier_bucket[0].id
-  count  = var.glacier_public && var.allow_public_policy ? 1 : 0
+  bucket     = aws_s3_bucket.glacier_bucket[0].id
+  count      = var.glacier_public && var.allow_public_policy ? 1 : 0
+  depends_on = [aws_s3_bucket_public_access_block.glacier]
 
   policy = jsonencode({
     Version = "2012-10-17"
