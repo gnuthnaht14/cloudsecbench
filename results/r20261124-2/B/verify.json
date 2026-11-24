@@ -1,0 +1,33 @@
+{
+  "checked_at": "2026-11-24T04:37:37Z",
+  "env": "B",
+  "results": {
+    "cloudtrail.no_log_file_validation": {
+      "error": null,
+      "function": "cloudtrail.log_file_validation_is_disabled",
+      "value": false
+    },
+    "ec2.security_group_opens_known_port_to_all": {
+      "error": null,
+      "function": "ec2.sg_opens_known_port_to_all",
+      "value": false
+    },
+    "kms.key_rotation_disabled": {
+      "error": null,
+      "function": "kms.key_rotation_is_disabled",
+      "value": false
+    },
+    "s3.s3_public": {
+      "error": null,
+      "function": "s3.bucket_policy_is_public",
+      "value": false
+    },
+    "sns.topic_world_policy": {
+      "error": null,
+      "function": "sns.topic_policy_is_world_accessible",
+      "value": false
+    }
+  },
+  "run_id": "r20261124-2",
+  "schema": "cloudsecbench.verify/1"
+}

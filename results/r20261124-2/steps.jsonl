@@ -1,0 +1,19 @@
+{"detail": "findings=182, errors=0, dropped_non_binary=6", "ended_at": "2026-11-24T04:18:39Z", "env": "baseline", "run_id": "r20261124-2", "started_at": "2026-11-24T04:13:11Z", "status": "ok", "step": "baseline", "tool": "prowler"}
+{"detail": "enabled=5", "ended_at": "2026-11-24T04:18:58Z", "env": "A1", "run_id": "r20261124-2", "started_at": "2026-11-24T04:18:44Z", "status": "ok", "step": "plan", "tool": null}
+{"detail": "", "ended_at": "2026-11-24T04:19:54Z", "env": "A1", "run_id": "r20261124-2", "started_at": "2026-11-24T04:18:58Z", "status": "ok", "step": "apply", "tool": null}
+{"detail": "entries=5", "ended_at": "2026-11-24T04:19:59Z", "env": "A1", "run_id": "r20261124-2", "started_at": "2026-11-24T04:19:54Z", "status": "ok", "step": "index", "tool": null}
+{"detail": "total=5, errors=0", "ended_at": "2026-11-24T04:20:06Z", "env": "A1", "run_id": "r20261124-2", "started_at": "2026-11-24T04:20:01Z", "status": "ok", "step": "verify", "tool": null}
+{"detail": "seconds=600", "ended_at": "2026-11-24T04:30:06Z", "env": "A1", "run_id": "r20261124-2", "started_at": "2026-11-24T04:20:06Z", "status": "ok", "step": "wait", "tool": null}
+{"detail": "findings=284, errors=0, dropped_non_binary=6", "ended_at": "2026-11-24T04:36:02Z", "env": "A1", "run_id": "r20261124-2", "started_at": "2026-11-24T04:30:09Z", "status": "ok", "step": "scan", "tool": "prowler"}
+{"detail": "", "ended_at": "2026-11-24T04:36:31Z", "env": "A1", "run_id": "r20261124-2", "started_at": "2026-11-24T04:36:06Z", "status": "ok", "step": "destroy", "tool": null}
+{"detail": "is_empty=True", "ended_at": "2026-11-24T04:36:50Z", "env": "A1", "run_id": "r20261124-2", "started_at": "2026-11-24T04:36:32Z", "status": "ok", "step": "cleanup", "tool": null}
+{"detail": "enabled=5", "ended_at": "2026-11-24T04:37:08Z", "env": "B", "run_id": "r20261124-2", "started_at": "2026-11-24T04:36:56Z", "status": "ok", "step": "plan", "tool": null}
+{"detail": "", "ended_at": "2026-11-24T04:37:28Z", "env": "B", "run_id": "r20261124-2", "started_at": "2026-11-24T04:37:08Z", "status": "ok", "step": "apply", "tool": null}
+{"detail": "entries=5", "ended_at": "2026-11-24T04:37:34Z", "env": "B", "run_id": "r20261124-2", "started_at": "2026-11-24T04:37:28Z", "status": "ok", "step": "index", "tool": null}
+{"detail": "total=5, errors=0", "ended_at": "2026-11-24T04:37:42Z", "env": "B", "run_id": "r20261124-2", "started_at": "2026-11-24T04:37:37Z", "status": "ok", "step": "verify", "tool": null}
+{"detail": "seconds=600", "ended_at": "2026-11-24T04:47:42Z", "env": "B", "run_id": "r20261124-2", "started_at": "2026-11-24T04:37:42Z", "status": "ok", "step": "wait", "tool": null}
+{"detail": "findings=284, errors=0, dropped_non_binary=6", "ended_at": "2026-11-24T04:53:20Z", "env": "B", "run_id": "r20261124-2", "started_at": "2026-11-24T04:47:45Z", "status": "ok", "step": "scan", "tool": "prowler"}
+{"detail": "", "ended_at": "2026-11-24T04:53:51Z", "env": "B", "run_id": "r20261124-2", "started_at": "2026-11-24T04:53:27Z", "status": "ok", "step": "destroy", "tool": null}
+{"detail": "is_empty=True", "ended_at": "2026-11-24T04:54:09Z", "env": "B", "run_id": "r20261124-2", "started_at": "2026-11-24T04:53:52Z", "status": "ok", "step": "cleanup", "tool": null}
+{"detail": "outcomes=5", "ended_at": "2026-11-24T04:54:10Z", "env": null, "run_id": "r20261124-2", "started_at": "2026-11-24T04:54:10Z", "status": "ok", "step": "score", "tool": null}
+{"detail": "", "ended_at": "2026-11-24T04:54:10Z", "env": null, "run_id": "r20261124-2", "started_at": "2026-11-24T04:54:10Z", "status": "ok", "step": "report", "tool": null}
