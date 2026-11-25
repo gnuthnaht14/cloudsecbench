@@ -1,0 +1,19 @@
+{"detail": "enabled=47", "ended_at": "2026-11-24T09:27:41Z", "env": "A1", "run_id": "r20261124-3", "started_at": "2026-11-24T09:27:26Z", "status": "ok", "step": "plan", "tool": null}
+{"detail": "", "ended_at": "2026-11-24T09:29:07Z", "env": "A1", "run_id": "r20261124-3", "started_at": "2026-11-24T09:27:41Z", "status": "ok", "step": "apply", "tool": null}
+{"detail": "entries=47", "ended_at": "2026-11-24T09:29:14Z", "env": "A1", "run_id": "r20261124-3", "started_at": "2026-11-24T09:29:07Z", "status": "ok", "step": "index", "tool": null}
+{"detail": "total=47, errors=0", "ended_at": "2026-11-24T09:32:29Z", "env": "A1", "run_id": "r20261124-3", "started_at": "2026-11-24T09:29:20Z", "status": "ok", "step": "verify", "tool": null}
+{"detail": "", "ended_at": "2026-11-24T09:34:11Z", "env": "A1", "run_id": "r20261124-3", "started_at": "2026-11-24T09:33:12Z", "status": "ok", "step": "destroy", "tool": null}
+{"detail": "is_empty=False", "ended_at": "2026-11-24T09:34:30Z", "env": "A1", "run_id": "r20261124-3", "started_at": "2026-11-24T09:34:14Z", "status": "failed", "step": "cleanup", "tool": null}
+{"detail": "is_empty=True", "ended_at": "2026-11-24T09:38:45Z", "env": "A1", "run_id": "r20261124-3", "started_at": "2026-11-24T09:38:28Z", "status": "ok", "step": "cleanup", "tool": null}
+{"detail": "enabled=3", "ended_at": "2026-11-24T09:39:25Z", "env": "A2", "run_id": "r20261124-3", "started_at": "2026-11-24T09:39:16Z", "status": "ok", "step": "plan", "tool": null}
+{"detail": "", "ended_at": "2026-11-24T09:39:32Z", "env": "A2", "run_id": "r20261124-3", "started_at": "2026-11-24T09:39:25Z", "status": "ok", "step": "apply", "tool": null}
+{"detail": "entries=3", "ended_at": "2026-11-24T09:39:35Z", "env": "A2", "run_id": "r20261124-3", "started_at": "2026-11-24T09:39:32Z", "status": "ok", "step": "index", "tool": null}
+{"detail": "total=3, errors=0", "ended_at": "2026-11-24T09:40:01Z", "env": "A2", "run_id": "r20261124-3", "started_at": "2026-11-24T09:39:38Z", "status": "ok", "step": "verify", "tool": null}
+{"detail": "", "ended_at": "2026-11-24T09:40:17Z", "env": "A2", "run_id": "r20261124-3", "started_at": "2026-11-24T09:40:05Z", "status": "ok", "step": "destroy", "tool": null}
+{"detail": "is_empty=True", "ended_at": "2026-11-24T09:40:36Z", "env": "A2", "run_id": "r20261124-3", "started_at": "2026-11-24T09:40:19Z", "status": "ok", "step": "cleanup", "tool": null}
+{"detail": "enabled=50", "ended_at": "2026-11-24T09:41:27Z", "env": "B", "run_id": "r20261124-3", "started_at": "2026-11-24T09:41:17Z", "status": "ok", "step": "plan", "tool": null}
+{"detail": "", "ended_at": "2026-11-24T09:43:24Z", "env": "B", "run_id": "r20261124-3", "started_at": "2026-11-24T09:41:27Z", "status": "ok", "step": "apply", "tool": null}
+{"detail": "entries=50", "ended_at": "2026-11-24T09:43:27Z", "env": "B", "run_id": "r20261124-3", "started_at": "2026-11-24T09:43:24Z", "status": "ok", "step": "index", "tool": null}
+{"detail": "total=50, errors=0", "ended_at": "2026-11-24T09:44:47Z", "env": "B", "run_id": "r20261124-3", "started_at": "2026-11-24T09:43:45Z", "status": "ok", "step": "verify", "tool": null}
+{"detail": "", "ended_at": "2026-11-24T09:46:10Z", "env": "B", "run_id": "r20261124-3", "started_at": "2026-11-24T09:45:18Z", "status": "ok", "step": "destroy", "tool": null}
+{"detail": "is_empty=True", "ended_at": "2026-11-24T09:46:34Z", "env": "B", "run_id": "r20261124-3", "started_at": "2026-11-24T09:46:12Z", "status": "ok", "step": "cleanup", "tool": null}

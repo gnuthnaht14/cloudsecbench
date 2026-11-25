@@ -26,6 +26,8 @@ findings:
   csa_top_threats_2024: []
   deploy_status: untested
   reproducible: unknown
+  corpus: excluded
+  corpus_reason: "Requires a real domain for ACM certificate issuance."
   note: Needs a real domain; disabled in terraform.tfvars.
 - id: cloudformation.stack_with_role
   module: modules/aws/cloudformation
@@ -39,6 +41,8 @@ findings:
   csa_top_threats_2024: []
   deploy_status: failed
   reproducible: unknown
+  corpus: excluded
+  corpus_reason: "Excluded from low-cost corpus: CloudFormation stack failed baseline deployment."
   note: Stack runs with a service role; no Prowler check for this.
 - id: cloudformation.stack_with_secret_output
   module: modules/aws/cloudformation
@@ -53,6 +57,8 @@ findings:
   csa_top_threats_2024: []
   deploy_status: failed
   reproducible: unknown
+  corpus: excluded
+  corpus_reason: "Excluded from low-cost corpus: CloudFormation stack failed baseline deployment."
   note: Prowler check for secrets in CloudFormation stack outputs (not in CIS 7.0 or FSBP).
 - id: cloudtrail.no_data_logging
   module: modules/aws/cloudtrail
@@ -94,6 +100,8 @@ findings:
   - 11
   deploy_status: reported_ok
   reproducible: unknown
+  corpus: excluded
+  corpus_reason: "Unverified module behavior: module never sets is_multi_region_trail, conflating global-service logging with multi-region checks."
   note: Module never sets is_multi_region_trail, so multi-region checks FAIL even in a secure twin.
   sheet:
     prowler: Ensure CloudTrail logging management events in all regions
@@ -345,6 +353,8 @@ findings:
   deploy_status: reported_ok
   reproducible: 'yes'
   env_a_variant: A1
+  corpus: excluded
+  corpus_reason: "Blocked on AWS Free Plan in ap-southeast-2: t2.micro fails with InvalidParameterCombination (not Free-Tier eligible)."
   note: 'Sheet pointed at ec2_instance_managed_by_ssm, which is unrelated. No instance-type allow-list check. Free Plan check (Free
     Plan, ap-southeast-2): blocked by InvalidParameterCombination (t2.micro is not eligible for Free Tier; t3.micro works
     for other EC2 instance entries).'
@@ -773,6 +783,8 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'no'
+  corpus: excluded
+  corpus_reason: "Non-reproducible on modern AWS: module pins EKS 1.35 (AWS blocks deprecated 1.28), above scanner out-of-date thresholds."
   note: Module pins 1.35; Prowler threshold is 1.28, so it PASSes. Pick a version below the threshold that AWS still
     accepts.
 - id: eks.no_logs
@@ -788,6 +800,8 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: excluded
+  corpus_reason: "Excluded from low-cost corpus: EKS managed cluster incurs high hourly cost."
   note: All 4 EKS flags share one cluster.
 - id: eks.publicly_accessible
   module: modules/aws/eks
@@ -802,6 +816,8 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: excluded
+  corpus_reason: "Excluded from low-cost corpus: EKS managed cluster incurs high hourly cost."
   note: Endpoint public but limited to 203.0.113.0/24; Prowler only FAILs on 0.0.0.0/0 (expected rule_missed).
 - id: eks.globally_accessible
   module: modules/aws/eks
@@ -816,6 +832,8 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'yes'
+  corpus: excluded
+  corpus_reason: "Excluded from low-cost corpus: EKS managed cluster incurs high hourly cost."
 - id: elasticsearch.elasticsearch_logging_disabled
   module: modules/aws/elasticsearch
   variable: elasticsearch_logging_disabled
@@ -830,6 +848,8 @@ findings:
   csa_top_threats_2024: []
   deploy_status: untested
   reproducible: unknown
+  corpus: excluded
+  corpus_reason: "Excluded from low-cost corpus: OpenSearch/Elasticsearch managed domain incurs high cost and is untested."
   note: 'Sheet note: not seen in ScoutSuite scans.'
 - id: elasticsearch.elasticsearch_open_access
   module: modules/aws/elasticsearch
@@ -844,6 +864,8 @@ findings:
   csa_top_threats_2024: []
   deploy_status: untested
   reproducible: unknown
+  corpus: excluded
+  corpus_reason: "Excluded from low-cost corpus: OpenSearch/Elasticsearch managed domain incurs high cost and is untested."
 - id: elb.no_access_logs
   module: modules/aws/elb
   variable: no_access_logs
@@ -878,6 +900,8 @@ findings:
   csa_top_threats_2024: []
   deploy_status: failed
   reproducible: unknown
+  corpus: excluded
+  corpus_reason: "Excluded from low-cost corpus: ELBv2 failed baseline deployment."
 - id: elbv2.no_deletion_protection
   module: modules/aws/elbv2
   variable: no_deletion_protection
@@ -891,6 +915,8 @@ findings:
   csa_top_threats_2024: []
   deploy_status: failed
   reproducible: unknown
+  corpus: excluded
+  corpus_reason: "Excluded from low-cost corpus: ELBv2 failed baseline deployment."
 - id: elbv2.older_ssl_policy
   module: modules/aws/elbv2
   variable: older_ssl_policy
@@ -904,6 +930,8 @@ findings:
   csa_top_threats_2024: []
   deploy_status: failed
   reproducible: unknown
+  corpus: excluded
+  corpus_reason: "Excluded from low-cost corpus: ELBv2 failed baseline deployment."
   note: Prowler/ScoutSuite rule checking ELBv2 TLS/SSL security policies (not in CIS 7.0 or FSBP).
 - id: glacier.glacier_public
   module: modules/aws/glacier
@@ -1122,6 +1150,8 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'no'
+  corpus: excluded
+  corpus_reason: "Not implemented in sadcloud: variable is wired but creates no IAM resource."
   note: 'Variable is declared and wired but no resource uses it: nothing is created.'
   sheet:
     prowler: Ensure no Customer Managed IAM policies allow privilege escalation
@@ -1139,6 +1169,8 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: unknown
+  corpus: excluded
+  corpus_reason: "Unverified module behavior: policy uses Allow + NotAction on *; unverified against standard admin checks."
   note: Policy uses Allow + NotAction on *; UNVERIFIED whether the admin check parses NotAction.
   sheet:
     prowler: Ensure IAM inline policies that allow full "*:*" administrative privileges are not associated to IAM
@@ -1157,6 +1189,8 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: unknown
+  corpus: excluded
+  corpus_reason: "Blocked on AWS Free Plan in ap-southeast-2: iam:CreateGroup denied by built-in SCP p-escmkwmv."
   note: 'Allow + NotAction on *. Free Plan check (Free Plan, ap-southeast-2): iam:CreateGroup blocked by explicit deny in built-in
     SCP p-escmkwmv.'
   sheet:
@@ -1176,6 +1210,8 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: unknown
+  corpus: excluded
+  corpus_reason: "Unverified module behavior: policy uses Allow + NotAction s3:DeleteBucket on * (near-admin heuristic)."
   note: Allow NotAction s3:DeleteBucket on * (near-admin).
   sheet:
     prowler: Ensure no IAM Inline policies allow actions that may lead into Privilege Escalation
@@ -1276,6 +1312,8 @@ findings:
   deploy_status: reported_ok
   reproducible: 'yes'
   env_a_variant: A1
+  corpus: excluded
+  corpus_reason: "Blocked on AWS Free Plan in ap-southeast-2: iam:CreateGroup denied by built-in SCP p-escmkwmv."
   note: 'Policy attached to a group whose name hides that it is admin. CCM corrected from sheet''s LOG-03/LOG-05 to
     IAM-05 (least privilege). Free Plan check (Free Plan, ap-southeast-2): iam:CreateGroup blocked by explicit deny in built-in
     SCP p-escmkwmv.'
@@ -1347,6 +1385,8 @@ findings:
   csa_top_threats_2024: []
   deploy_status: failed
   reproducible: unknown
+  corpus: excluded
+  corpus_reason: "Excluded from low-cost corpus: Lightsail failed baseline deployment."
   note: 'Candidate: lightsail_instance_public (Lightsail instances get a public IP).'
 - id: rds.no_minor_upgrade
   module: modules/aws/rds
@@ -1361,6 +1401,8 @@ findings:
   csa_top_threats_2024: []
   deploy_status: failed
   reproducible: unknown
+  corpus: excluded
+  corpus_reason: "Excluded from low-cost corpus: RDS managed instance incurs high cost and failed baseline deployment."
   note: All 5 RDS flags share one instance.
 - id: rds.backup_disabled
   module: modules/aws/rds
@@ -1375,6 +1417,8 @@ findings:
   csa_top_threats_2024: []
   deploy_status: failed
   reproducible: unknown
+  corpus: excluded
+  corpus_reason: "Excluded from low-cost corpus: RDS managed instance incurs high cost and failed baseline deployment."
 - id: rds.storage_not_encrypted
   module: modules/aws/rds
   variable: storage_not_encrypted
@@ -1388,6 +1432,8 @@ findings:
   csa_top_threats_2024: []
   deploy_status: failed
   reproducible: unknown
+  corpus: excluded
+  corpus_reason: "Excluded from low-cost corpus: RDS managed instance incurs high cost and failed baseline deployment."
 - id: rds.single_az
   module: modules/aws/rds
   variable: single_az
@@ -1401,6 +1447,8 @@ findings:
   csa_top_threats_2024: []
   deploy_status: failed
   reproducible: unknown
+  corpus: excluded
+  corpus_reason: "Excluded from low-cost corpus: RDS managed instance incurs high cost and failed baseline deployment."
 - id: rds.rds_publicly_accessible
   module: modules/aws/rds
   variable: rds_publicly_accessible
@@ -1414,6 +1462,8 @@ findings:
   csa_top_threats_2024: []
   deploy_status: failed
   reproducible: unknown
+  corpus: excluded
+  corpus_reason: "Excluded from low-cost corpus: RDS managed instance incurs high cost and failed baseline deployment."
 - id: redshift.parameter_group_ssl_not_required
   module: modules/aws/redshift
   variable: parameter_group_ssl_not_required
@@ -1427,6 +1477,8 @@ findings:
   csa_top_threats_2024: []
   deploy_status: failed
   reproducible: unknown
+  corpus: excluded
+  corpus_reason: "Excluded from low-cost corpus: Redshift ra3.xlplus cluster incurs high hourly cost and failed baseline deployment."
   note: All 5 Redshift flags share one cluster; very expensive.
 - id: redshift.parameter_group_logging_disabled
   module: modules/aws/redshift
@@ -1441,6 +1493,8 @@ findings:
   csa_top_threats_2024: []
   deploy_status: failed
   reproducible: unknown
+  corpus: excluded
+  corpus_reason: "Excluded from low-cost corpus: Redshift ra3.xlplus cluster incurs high hourly cost and failed baseline deployment."
   note: 'Parameter-group user activity logging vs cluster audit logging: partial match.'
 - id: redshift.cluster_publicly_accessible
   module: modules/aws/redshift
@@ -1455,6 +1509,8 @@ findings:
   csa_top_threats_2024: []
   deploy_status: failed
   reproducible: unknown
+  corpus: excluded
+  corpus_reason: "Excluded from low-cost corpus: Redshift ra3.xlplus cluster incurs high hourly cost and failed baseline deployment."
 - id: redshift.cluster_no_version_upgrade
   module: modules/aws/redshift
   variable: cluster_no_version_upgrade
@@ -1468,6 +1524,8 @@ findings:
   csa_top_threats_2024: []
   deploy_status: failed
   reproducible: unknown
+  corpus: excluded
+  corpus_reason: "Excluded from low-cost corpus: Redshift ra3.xlplus cluster incurs high hourly cost and failed baseline deployment."
 - id: redshift.cluster_database_not_encrypted
   module: modules/aws/redshift
   variable: cluster_database_not_encrypted
@@ -1481,6 +1539,8 @@ findings:
   csa_top_threats_2024: []
   deploy_status: failed
   reproducible: unknown
+  corpus: excluded
+  corpus_reason: "Excluded from low-cost corpus: Redshift ra3.xlplus cluster incurs high hourly cost and failed baseline deployment."
   note: Prowler/ScoutSuite rule checking Redshift cluster encryption at rest (not in CIS 7.0 or FSBP).
 - id: s3.allow_cleartext
   module: modules/aws/s3
@@ -1518,6 +1578,8 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'no'
+  corpus: excluded
+  corpus_reason: "Non-reproducible on modern AWS: S3 enforces SSE-S3 by default on all buckets since 2023."
   note: AWS applies SSE-S3 to every bucket since 2023. Sheet's check (s3_bucket_kms_encryption) FAILs on any SSE-S3
     bucket, including secure twins.
   sheet:
@@ -1652,6 +1714,8 @@ findings:
   deploy_status: reported_ok
   reproducible: 'yes'
   env_a_variant: A1
+  corpus: excluded
+  corpus_reason: "Requires a real domain to verify DKIM on the ENV B compliant twin (example.com fails DKIM checks)."
   note: 'example.com cannot verify DKIM, so the secure twin also FAILs: needs a real domain for ENV B.'
 - id: ses.identity_world_policy
   module: modules/aws/ses
@@ -1727,4 +1791,6 @@ findings:
   csa_top_threats_2024: []
   deploy_status: reported_ok
   reproducible: 'no'
+  corpus: excluded
+  corpus_reason: "Non-reproducible without module changes: AWS enables SSE-SQS by default on SQS queues."
   note: 'Queue still gets SSE-SQS by default. Fix: sqs_managed_sse_enabled = false when the flag is on.'
