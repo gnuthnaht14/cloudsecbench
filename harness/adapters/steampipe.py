@@ -27,7 +27,7 @@ PINNED_VERSION = "2.5.1"
 POLICY_FILE = "policies/scoutsuite.json"
 MOD_DIR = "$HOME/.local/cloudsecbench-tools/pp-aws-compliance"
 BENCHMARK = "aws_compliance.benchmark.all_controls"
-SUCCESS_EXIT_CODES = frozenset({0, 1})
+SUCCESS_EXIT_CODES = frozenset({0, 1, 2})
 
 _VERSION_RE = re.compile(r"(\d+\.\d+\.\d+)")
 _CONTROL_PREFIX = "aws_compliance.control."
@@ -108,7 +108,7 @@ def _build_command(ctx: ScanContext) -> list[str]:
         'export PATH="$HOME/.local/bin:$PATH"; '
         "mkdir -p ~/.steampipe/config; "
         f'printf \'connection "aws" {{\\n  plugin = "aws"\\n  regions = ["%s"]\\n}}\\n\' {quoted_region} > ~/.steampipe/config/aws.spc; '
-        "steampipe service start --force >/dev/null; "
+        "steampipe service stop >/dev/null 2>&1 || true; steampipe service start >/dev/null; "
         "trap 'steampipe service stop >/dev/null 2>&1 || true' EXIT; "
         f"cd {MOD_DIR} && "
         f"powerpipe benchmark run {BENCHMARK} --export={quoted_out} --output=none"
@@ -208,7 +208,13 @@ def run(
     log_path.write_text(log_text, encoding="utf-8")
 
     errors: tuple[ToolError, ...] = ()
-    if proc.returncode not in SUCCESS_EXIT_CODES:
+    export_missing = proc.returncode in (1, 2) and not (ctx.raw_dir / "powerpipe.json").is_file()
+    if proc.returncode not in SUCCESS_EXIT_CODES or export_missing:
+        msg = (
+            f"Steampipe/Powerpipe exited with code {proc.returncode} without writing powerpipe.json"
+            if export_missing
+            else f"Steampipe/Powerpipe exited with unexpected code {proc.returncode}"
+        )
         errors = (
             ToolError(
                 schema=TOOL_ERROR_SCHEMA,
@@ -218,7 +224,7 @@ def run(
                 kind="crash",
                 service="*",
                 region=ctx.region,
-                message=f"Steampipe/Powerpipe exited with unexpected code {proc.returncode}",
+                message=msg,
                 raw_ref="raw/steampipe/steampipe.log#1",
             ),
         )

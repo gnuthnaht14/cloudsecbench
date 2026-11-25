@@ -161,24 +161,51 @@ class TestSteampipeAdapter(unittest.TestCase):
             with self.assertRaises(StepFailedError):
                 steampipe.run(ctx, version_fn=lambda: "2.0.0")
 
+            res1_missing = steampipe.run(
+                ctx,
+                version_fn=lambda: "2.5.1",
+                env_override={},
+                runner=lambda cmd, **kw: subprocess.CompletedProcess(cmd, 1, stdout="", stderr="unknown flag"),
+            )
+            self.assertEqual(res1_missing.exit_code, 1)
+            self.assertEqual(len(res1_missing.errors), 1)
+            self.assertEqual(res1_missing.errors[0].kind, "crash")
+
+            def _exit_1_with_export(cmd, **kw):
+                (raw_dir / "powerpipe.json").write_text("{}", encoding="utf-8")
+                return subprocess.CompletedProcess(cmd, 1, stdout="alarm", stderr="")
+
             res1 = steampipe.run(
                 ctx,
                 version_fn=lambda: "2.5.1",
                 env_override={},
-                runner=lambda cmd, **kw: subprocess.CompletedProcess(cmd, 1, stdout="alarm", stderr=""),
+                runner=_exit_1_with_export,
             )
             self.assertEqual(res1.exit_code, 1)
             self.assertEqual(res1.errors, ())
 
-            res2 = steampipe.run(
+            def _exit_2_with_export(cmd, **kw):
+                (raw_dir / "powerpipe.json").write_text("{}", encoding="utf-8")
+                return subprocess.CompletedProcess(cmd, 2, stdout="error", stderr="")
+
+            res2_ok = steampipe.run(
                 ctx,
                 version_fn=lambda: "2.5.1",
                 env_override={},
-                runner=lambda cmd, **kw: subprocess.CompletedProcess(cmd, 2, stdout="", stderr="boom"),
+                runner=_exit_2_with_export,
             )
-            self.assertEqual(res2.exit_code, 2)
-            self.assertEqual(len(res2.errors), 1)
-            self.assertEqual(res2.errors[0].kind, "crash")
+            self.assertEqual(res2_ok.exit_code, 2)
+            self.assertEqual(res2_ok.errors, ())
+
+            res3 = steampipe.run(
+                ctx,
+                version_fn=lambda: "2.5.1",
+                env_override={},
+                runner=lambda cmd, **kw: subprocess.CompletedProcess(cmd, 3, stdout="", stderr="boom"),
+            )
+            self.assertEqual(res3.exit_code, 3)
+            self.assertEqual(len(res3.errors), 1)
+            self.assertEqual(res3.errors[0].kind, "crash")
 
             def _timeout(cmd, **kw):
                 raise subprocess.TimeoutExpired(cmd=cmd, timeout=10)
