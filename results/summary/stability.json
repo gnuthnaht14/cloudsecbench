@@ -1,0 +1,110 @@
+{
+  "generated_at": "2026-11-25T14:22:06Z",
+  "purposes": {
+    "m1": {
+      "runs": [
+        "r20261124-2"
+      ],
+      "tracks": {
+        "runtime": {
+          "prowler": {
+            "changed_fp_ids": [],
+            "changed_tp_ids": [],
+            "mean_fp_jaccard": null,
+            "mean_tp_jaccard": null,
+            "min_fp_jaccard": null,
+            "min_tp_jaccard": null,
+            "pairwise": [],
+            "runs": [
+              "r20261124-2"
+            ]
+          }
+        }
+      }
+    },
+    "main": {
+      "runs": [
+        "r20261125-1"
+      ],
+      "tracks": {
+        "iac": {
+          "checkov": {
+            "changed_fp_ids": [],
+            "changed_tp_ids": [],
+            "mean_fp_jaccard": null,
+            "mean_tp_jaccard": null,
+            "min_fp_jaccard": null,
+            "min_tp_jaccard": null,
+            "pairwise": [],
+            "runs": [
+              "r20261125-1"
+            ]
+          },
+          "trivy": {
+            "changed_fp_ids": [],
+            "changed_tp_ids": [],
+            "mean_fp_jaccard": null,
+            "mean_tp_jaccard": null,
+            "min_fp_jaccard": null,
+            "min_tp_jaccard": null,
+            "pairwise": [],
+            "runs": [
+              "r20261125-1"
+            ]
+          }
+        },
+        "runtime": {
+          "cloudsploit": {
+            "changed_fp_ids": [],
+            "changed_tp_ids": [],
+            "mean_fp_jaccard": null,
+            "mean_tp_jaccard": null,
+            "min_fp_jaccard": null,
+            "min_tp_jaccard": null,
+            "pairwise": [],
+            "runs": [
+              "r20261125-1"
+            ]
+          },
+          "prowler": {
+            "changed_fp_ids": [],
+            "changed_tp_ids": [],
+            "mean_fp_jaccard": null,
+            "mean_tp_jaccard": null,
+            "min_fp_jaccard": null,
+            "min_tp_jaccard": null,
+            "pairwise": [],
+            "runs": [
+              "r20261125-1"
+            ]
+          },
+          "scoutsuite": {
+            "changed_fp_ids": [],
+            "changed_tp_ids": [],
+            "mean_fp_jaccard": null,
+            "mean_tp_jaccard": null,
+            "min_fp_jaccard": null,
+            "min_tp_jaccard": null,
+            "pairwise": [],
+            "runs": [
+              "r20261125-1"
+            ]
+          },
+          "steampipe": {
+            "changed_fp_ids": [],
+            "changed_tp_ids": [],
+            "mean_fp_jaccard": null,
+            "mean_tp_jaccard": null,
+            "min_fp_jaccard": null,
+            "min_tp_jaccard": null,
+            "pairwise": [],
+            "runs": [
+              "r20261125-1"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "schema": "cloudsecbench.stability/1"
+}

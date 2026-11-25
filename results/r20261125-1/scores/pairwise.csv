@@ -1,0 +1,8 @@
+track,tool_a,tool_b,n,only_a,only_b,p_value
+iac,checkov,trivy,49,6,1,0.125
+runtime,cloudsploit,prowler,50,1,15,0.000518798828125
+runtime,cloudsploit,scoutsuite,50,5,8,0.5810546875
+runtime,cloudsploit,steampipe,50,29,0,3.72529029846e-09
+runtime,prowler,scoutsuite,50,14,3,0.0127258300781
+runtime,prowler,steampipe,50,43,0,2.27373675443e-13
+runtime,scoutsuite,steampipe,50,32,0,4.65661287308e-10
