@@ -1,0 +1,117 @@
+schema_version: 1
+tool: checkov
+tool_version: 3.4.11
+track: iac
+built_from: Checkov 3.4.11 terraform_plan checks
+rules:
+  CKV2_AWS_40:
+  - iam.admin_iam_policy
+  CKV2_AWS_6:
+  - s3.s3_public
+  - glacier.glacier_public
+  CKV_AWS_10:
+  - iam.password_policy_minimum_length
+  CKV_AWS_106:
+  - ebs.ebs_default_encryption_disabled
+  CKV_AWS_11:
+  - iam.password_policy_no_lowercase_required
+  CKV_AWS_12:
+  - iam.password_policy_no_numbers_required
+  CKV_AWS_13:
+  - iam.password_policy_reuse_enabled
+  CKV_AWS_14:
+  - iam.password_policy_no_symbol_required
+  CKV_AWS_15:
+  - iam.password_policy_no_uppercase_required
+  CKV_AWS_163:
+  - ecr.ecr_scanning_disabled
+  CKV_AWS_168:
+  - sqs.queue_world_policy
+  CKV_AWS_169:
+  - sns.topic_world_policy
+  CKV_AWS_18:
+  - s3.no_logging
+  CKV_AWS_189:
+  - ebs.ebs_volume_unencrypted
+  CKV_AWS_21:
+  - s3.no_versioning
+  CKV_AWS_24:
+  - ec2.security_group_opens_all_ports_to_all
+  - ec2.security_group_opens_known_port_to_all
+  - ec2.security_group_opens_port_range
+  CKV_AWS_25:
+  - ec2.security_group_opens_all_ports_to_all
+  - ec2.security_group_opens_known_port_to_all
+  - ec2.security_group_opens_port_range
+  CKV_AWS_251:
+  - cloudtrail.no_logging
+  CKV_AWS_260:
+  - ec2.security_group_opens_all_ports_to_all
+  - ec2.security_group_opens_plaintext_port
+  CKV_AWS_277:
+  - ec2.security_group_opens_all_ports_to_all
+  CKV_AWS_286:
+  - iam.admin_iam_policy
+  CKV_AWS_287:
+  - iam.admin_iam_policy
+  CKV_AWS_288:
+  - iam.admin_iam_policy
+  CKV_AWS_289:
+  - iam.admin_iam_policy
+  CKV_AWS_290:
+  - iam.admin_iam_policy
+  CKV_AWS_3:
+  - ebs.ebs_volume_unencrypted
+  CKV_AWS_319:
+  - cloudwatch.alarm_without_actions
+  CKV_AWS_32:
+  - ecr.ecr_repo_public
+  CKV_AWS_33:
+  - kms.kms_key_exposed
+  CKV_AWS_355:
+  - iam.admin_iam_policy
+  CKV_AWS_36:
+  - cloudtrail.no_log_file_validation
+  CKV_AWS_375:
+  - s3.s3_public
+  - glacier.glacier_public
+  CKV_AWS_379:
+  - s3.allow_cleartext
+  CKV_AWS_387:
+  - sqs.queue_world_policy
+  CKV_AWS_46:
+  - ec2.instance_with_user_data_secrets
+  CKV_AWS_53:
+  - s3.s3_public
+  - glacier.glacier_public
+  CKV_AWS_54:
+  - s3.s3_public
+  - glacier.glacier_public
+  CKV_AWS_55:
+  - s3.s3_public
+  - glacier.glacier_public
+  CKV_AWS_56:
+  - s3.s3_public
+  - glacier.glacier_public
+  CKV_AWS_60:
+  - iam.assume_role_policy_allows_all
+  CKV_AWS_62:
+  - iam.admin_iam_policy
+  CKV_AWS_63:
+  - iam.admin_iam_policy
+  CKV_AWS_67:
+  - cloudtrail.no_logging
+  CKV_AWS_7:
+  - kms.key_rotation_disabled
+  CKV_AWS_70:
+  - s3.s3_getobject_only
+  - s3.s3_public
+  - glacier.glacier_public
+  CKV_AWS_72:
+  - sqs.queue_world_policy
+  CKV_AWS_88:
+  - ec2.instance_with_public_ip
+  CKV_AWS_9:
+  - iam.password_policy_expiration_threshold
+  CKV_AWS_92:
+  - elb.no_access_logs
