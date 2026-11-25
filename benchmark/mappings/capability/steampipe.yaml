@@ -1,0 +1,122 @@
+schema_version: 1
+tool: steampipe
+tool_version: 2.5.1
+track: runtime
+built_from: Steampipe v2.5.1 + Powerpipe v1.6.0 + steampipe-mod-aws-compliance v1.14.0
+rules:
+  cloudtrail_multi_region_trail_enabled:
+  - cloudtrail.no_logging
+  - cloudtrail.not_configured
+  cloudtrail_s3_data_events_enabled:
+  - cloudtrail.no_data_logging
+  cloudtrail_s3_object_read_events_audit_enabled:
+  - cloudtrail.no_data_logging
+  cloudtrail_s3_object_write_events_audit_enabled:
+  - cloudtrail.no_data_logging
+  cloudtrail_trail_enabled:
+  - cloudtrail.no_logging
+  - cloudtrail.not_configured
+  cloudtrail_trail_enabled_account:
+  - cloudtrail.not_configured
+  cloudtrail_trail_validation_enabled:
+  - cloudtrail.no_log_file_validation
+  cloudwatch_alarm_action_enabled:
+  - cloudwatch.alarm_without_actions
+  cloudwatch_alarm_action_enabled_check:
+  - cloudwatch.alarm_without_actions
+  config_enabled_all_regions:
+  - config.config_recorder_not_configured
+  ebs_attached_volume_encryption_enabled:
+  - ebs.ebs_volume_unencrypted
+  ebs_encryption_by_default_enabled:
+  - ebs.ebs_default_encryption_disabled
+  ebs_snapshot_encryption_enabled:
+  - ebs.ebs_snapshot_unencrypted
+  ebs_volume_encryption_at_rest_enabled:
+  - ebs.ebs_volume_unencrypted
+  ec2_ebs_default_encryption_enabled:
+  - ebs.ebs_default_encryption_disabled
+  ec2_instance_not_publicly_accessible:
+  - ec2.instance_with_public_ip
+  ec2_instance_user_data_no_secrets:
+  - ec2.instance_with_user_data_secrets
+  ecr_repository_image_scan_on_push_enabled:
+  - ecr.ecr_scanning_disabled
+  ecr_repository_prohibit_public_access:
+  - ecr.ecr_repo_public
+  elb_application_classic_lb_logging_enabled:
+  - elb.no_access_logs
+  iam_account_password_policy_min_length_14:
+  - iam.password_policy_minimum_length
+  iam_account_password_policy_one_lowercase_letter:
+  - iam.password_policy_no_lowercase_required
+  iam_account_password_policy_one_number:
+  - iam.password_policy_no_numbers_required
+  iam_account_password_policy_one_symbol:
+  - iam.password_policy_no_symbol_required
+  iam_account_password_policy_one_uppercase_letter:
+  - iam.password_policy_no_uppercase_required
+  iam_account_password_policy_reuse_24:
+  - iam.password_policy_reuse_enabled
+  iam_password_policy_expire_90:
+  - iam.password_policy_expiration_threshold
+  iam_policy_all_attached_no_star_star:
+  - iam.admin_iam_policy
+  iam_policy_custom_attached_no_star_star:
+  - iam.admin_iam_policy
+  iam_policy_no_star_star:
+  - iam.admin_iam_policy
+  iam_role_no_administrator_access_policy_attached:
+  - iam.admin_iam_policy
+  kms_cmk_policy_prohibit_public_access:
+  - kms.kms_key_exposed
+  kms_cmk_rotation_enabled:
+  - kms.key_rotation_disabled
+  s3_bucket_enforces_ssl:
+  - s3.allow_cleartext
+  s3_bucket_logging_enabled:
+  - s3.no_logging
+  s3_bucket_policy_restrict_public_access:
+  - s3.s3_getobject_only
+  - s3.s3_public
+  - glacier.glacier_public
+  s3_bucket_restrict_public_read_access:
+  - s3.s3_getobject_only
+  - s3.s3_public
+  - glacier.glacier_public
+  s3_bucket_restrict_public_write_access:
+  - s3.s3_public
+  - glacier.glacier_public
+  s3_bucket_static_website_hosting_disabled:
+  - s3.website_enabled
+  s3_bucket_versioning_enabled:
+  - s3.no_versioning
+  sns_topic_policy_prohibit_public_access:
+  - sns.topic_world_policy
+  sns_topic_policy_prohibit_publishing_access:
+  - sns.topic_world_policy
+  sns_topic_policy_prohibit_subscription_access:
+  - sns.topic_world_policy
+  sqs_queue_policy_prohibit_public_access:
+  - sqs.queue_world_policy
+  vpc_security_group_allows_ingress_to_mongodb_ports:
+  - ec2.security_group_opens_known_port_to_all
+  vpc_security_group_allows_ingress_to_oracle_ports:
+  - ec2.security_group_opens_known_port_to_all
+  vpc_security_group_remote_administration:
+  - ec2.security_group_opens_known_port_to_all
+  vpc_security_group_remote_administration_ipv4:
+  - ec2.security_group_opens_known_port_to_all
+  vpc_security_group_restrict_ingress_common_ports_all:
+  - ec2.security_group_opens_known_port_to_all
+  vpc_security_group_restrict_ingress_rdp_all:
+  - ec2.security_group_opens_known_port_to_all
+  vpc_security_group_restrict_ingress_ssh_all:
+  - ec2.security_group_opens_known_port_to_all
+  vpc_security_group_restrict_ingress_tcp_udp_all:
+  - ec2.security_group_opens_all_ports_to_all
+  - ec2.security_group_opens_port_to_all
+  vpc_security_group_restricted_common_ports:
+  - ec2.security_group_opens_known_port_to_all
+  vpc_security_group_unused:
+  - ec2.ec2_unused_security_group
