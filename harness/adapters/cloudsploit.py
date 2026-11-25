@@ -120,12 +120,25 @@ def _merge_wslenv(existing: str | None) -> str:
     return ":".join(parts)
 
 
+_AWS_SDK_SHIM_JS = (
+    'const AWS=require(process.cwd()+"/node_modules/aws-sdk");'
+    'if(typeof AWS.CodeStar!=="function"){'
+    'AWS.CodeStar=function(){return new Proxy({},{get:function(){return function(){'
+    'var cb=arguments[arguments.length-1];'
+    'if(typeof cb==="function"){var e=new Error("AWS.CodeStar unavailable in aws-sdk");e.code="ServiceUnavailable";cb(e);}'
+    '};}});};}'
+)
+
+
 def _build_command(ctx: ScanContext) -> list[str]:
     wsl_out = _to_wsl_path(ctx.raw_dir / "cloudsploit.json")
     quoted_out = shlex.quote(wsl_out)
+    shim_path = "/tmp/cloudsecbench_cloudsploit_shim.js"
     script = (
+        'export PATH="$HOME/.local/node/bin:$HOME/.local/bin:$PATH"; '
         f"cd {CLOUDSPLOIT_DIR} && "
-        f"node index.js --console=none --json={quoted_out}"
+        f"printf '%s\\n' {shlex.quote(_AWS_SDK_SHIM_JS)} > {shim_path} && "
+        f"node -r {shim_path} index.js --console=none --json={quoted_out}"
     )
     return ["wsl", "bash", "-lc", script]
 

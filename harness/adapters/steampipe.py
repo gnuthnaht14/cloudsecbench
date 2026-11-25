@@ -51,7 +51,7 @@ def installed_version(*, runner: Callable[..., Any] = subprocess.run) -> str:
     """Return the installed Steampipe version string from WSL2 or raise StepFailedError."""
     try:
         proc = runner(
-            ["wsl", "bash", "-lc", "export PATH=$HOME/.local/bin:$PATH; steampipe --version"],
+            ["wsl", "bash", "-lc", 'export PATH="$HOME/.local/bin:$PATH"; steampipe --version'],
             capture_output=True,
             text=True,
             check=False,
@@ -105,7 +105,7 @@ def _build_command(ctx: ScanContext) -> list[str]:
     quoted_out = shlex.quote(wsl_out)
     script = (
         "set -e; "
-        "export PATH=$HOME/.local/bin:$PATH; "
+        'export PATH="$HOME/.local/bin:$PATH"; '
         "mkdir -p ~/.steampipe/config; "
         f'printf \'connection "aws" {{\\n  plugin = "aws"\\n  regions = ["%s"]\\n}}\\n\' {quoted_region} > ~/.steampipe/config/aws.spc; '
         "steampipe service start --force >/dev/null; "
