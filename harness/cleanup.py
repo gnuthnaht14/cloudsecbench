@@ -392,7 +392,7 @@ def _check_account_state(session: Any, region: str) -> dict[str, Any]:
 
 
 def _is_stale_ec2_tagged_resource(ec2_client: Any, arn: str) -> bool:
-    """Return True if an EC2 instance/volume/snapshot ARN is terminated or already deleted."""
+    """Return True if an EC2 compute/storage/network resource ARN is terminated or deleted."""
     parts = arn.split(":", 5)
     if len(parts) < 6:
         return False
@@ -432,6 +432,21 @@ def _is_stale_ec2_tagged_resource(ec2_client: Any, arn: str) -> bool:
                 return True
             raise
         return len(resp.get("Snapshots", [])) == 0
+    ec2_net_checks = {
+        "subnet": ("describe_subnets", "SubnetIds", "InvalidSubnetID.NotFound", "Subnets"),
+        "security-group": ("describe_security_groups", "GroupIds", "InvalidGroup.NotFound", "SecurityGroups"),
+        "vpc": ("describe_vpcs", "VpcIds", "InvalidVpcID.NotFound", "Vpcs"),
+    }
+    res_type, _, res_id = res.partition("/")
+    if res_type in ec2_net_checks and res_id:
+        method, kwarg, not_found_code, resp_key = ec2_net_checks[res_type]
+        try:
+            resp = getattr(ec2_client, method)(**{kwarg: [res_id]})
+        except ClientError as exc:
+            if exc.response.get("Error", {}).get("Code") == not_found_code:
+                return True
+            raise
+        return len(resp.get(resp_key, [])) == 0
     return False
 
 

@@ -295,6 +295,61 @@ class TestCleanup(unittest.TestCase):
         self.assertFalse(report2.is_empty)
         self.assertEqual(len(report2.tagged_leftovers), 2)
 
+    def test_stale_ec2_network_tags_excluded_while_active_kept(self) -> None:
+        stale_arns = [
+            "arn:aws:ec2:ap-southeast-2:111111111111:subnet/subnet-gone1",
+            "arn:aws:ec2:ap-southeast-2:111111111111:security-group/sg-gone1",
+            "arn:aws:ec2:ap-southeast-2:111111111111:vpc/vpc-gone1",
+        ]
+
+        def setup_stale(ec2_s: Stubber) -> None:
+            ec2_s.add_client_error("describe_subnets", service_error_code="InvalidSubnetID.NotFound")
+            ec2_s.add_client_error("describe_security_groups", service_error_code="InvalidGroup.NotFound")
+            ec2_s.add_client_error("describe_vpcs", service_error_code="InvalidVpcID.NotFound")
+
+        session, stubbers = _make_stubbed_session(tagged_arns=stale_arns, ec2_setup=setup_stale)
+        report = check_leftovers(
+            session,
+            run_id="r20261124-1",
+            env="A1",
+            environ={
+                "CLOUDSECBENCH_ACCOUNT_ID": "111111111111",
+                "CLOUDSECBENCH_REGION": "ap-southeast-2",
+            },
+            checked_at="2026-11-25T16:32:03Z",
+        )
+        for s in stubbers:
+            s.assert_no_pending_responses()
+        self.assertTrue(report.is_empty)
+        self.assertEqual(len(report.tagged_leftovers), 0)
+
+        active_arns = [
+            "arn:aws:ec2:ap-southeast-2:111111111111:subnet/subnet-live1",
+        ]
+
+        def setup_active(ec2_s: Stubber) -> None:
+            ec2_s.add_response(
+                "describe_subnets",
+                {"Subnets": [{"SubnetId": "subnet-live1"}]},
+                {"SubnetIds": ["subnet-live1"]},
+            )
+
+        session2, stubbers2 = _make_stubbed_session(tagged_arns=active_arns, ec2_setup=setup_active)
+        report2 = check_leftovers(
+            session2,
+            run_id="r20261124-1",
+            env="A1",
+            environ={
+                "CLOUDSECBENCH_ACCOUNT_ID": "111111111111",
+                "CLOUDSECBENCH_REGION": "ap-southeast-2",
+            },
+            checked_at="2026-11-25T16:32:03Z",
+        )
+        for s in stubbers2:
+            s.assert_no_pending_responses()
+        self.assertFalse(report2.is_empty)
+        self.assertEqual(len(report2.tagged_leftovers), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
