@@ -1,0 +1,372 @@
+{
+  "schema": "cloudsecbench.case_study/1",
+  "scenario": "threat-11-scenario-log-wiper",
+  "account_id": "908136806753",
+  "region": "ap-southeast-2",
+  "generated_at": "2026-11-26T04:58:28.749Z",
+  "preattack_iac": {
+    "checkov": {
+      "duration_sec": 22.49,
+      "run_errors": 0,
+      "norm_errors": 0,
+      "dropped_non_binary": 0,
+      "total_fail_findings": 19,
+      "unique_fail_rules": [
+        "CKV2_AWS_10",
+        "CKV2_AWS_6",
+        "CKV2_AWS_61",
+        "CKV2_AWS_62",
+        "CKV_AWS_144",
+        "CKV_AWS_145",
+        "CKV_AWS_18",
+        "CKV_AWS_21",
+        "CKV_AWS_252",
+        "CKV_AWS_273",
+        "CKV_AWS_35",
+        "CKV_AWS_40"
+      ],
+      "findings": [
+        {
+          "rule_id": "CKV_AWS_252",
+          "tf_address": "aws_cloudtrail.main_audit_trail",
+          "raw_ref": "raw/checkov/results_json.json#0.failed_checks[0]"
+        },
+        {
+          "rule_id": "CKV_AWS_35",
+          "tf_address": "aws_cloudtrail.main_audit_trail",
+          "raw_ref": "raw/checkov/results_json.json#0.failed_checks[1]"
+        },
+        {
+          "rule_id": "CKV_AWS_273",
+          "tf_address": "aws_iam_user.apt_compromised_user",
+          "raw_ref": "raw/checkov/results_json.json#0.failed_checks[2]"
+        },
+        {
+          "rule_id": "CKV_AWS_40",
+          "tf_address": "aws_iam_user_policy.vulnerable_policy",
+          "raw_ref": "raw/checkov/results_json.json#0.failed_checks[3]"
+        },
+        {
+          "rule_id": "CKV2_AWS_10",
+          "tf_address": "aws_cloudtrail.main_audit_trail",
+          "raw_ref": "raw/checkov/results_json.json#0.failed_checks[4]"
+        },
+        {
+          "rule_id": "CKV2_AWS_62",
+          "tf_address": "aws_s3_bucket.cloudtrail_logs",
+          "raw_ref": "raw/checkov/results_json.json#0.failed_checks[5]"
+        },
+        {
+          "rule_id": "CKV2_AWS_62",
+          "tf_address": "aws_s3_bucket.sensitive_data_bucket",
+          "raw_ref": "raw/checkov/results_json.json#0.failed_checks[6]"
+        },
+        {
+          "rule_id": "CKV2_AWS_6",
+          "tf_address": "aws_s3_bucket.cloudtrail_logs",
+          "raw_ref": "raw/checkov/results_json.json#0.failed_checks[7]"
+        },
+        {
+          "rule_id": "CKV2_AWS_6",
+          "tf_address": "aws_s3_bucket.sensitive_data_bucket",
+          "raw_ref": "raw/checkov/results_json.json#0.failed_checks[8]"
+        },
+        {
+          "rule_id": "CKV_AWS_18",
+          "tf_address": "aws_s3_bucket.cloudtrail_logs",
+          "raw_ref": "raw/checkov/results_json.json#0.failed_checks[9]"
+        },
+        {
+          "rule_id": "CKV_AWS_18",
+          "tf_address": "aws_s3_bucket.sensitive_data_bucket",
+          "raw_ref": "raw/checkov/results_json.json#0.failed_checks[10]"
+        },
+        {
+          "rule_id": "CKV2_AWS_61",
+          "tf_address": "aws_s3_bucket.cloudtrail_logs",
+          "raw_ref": "raw/checkov/results_json.json#0.failed_checks[11]"
+        },
+        {
+          "rule_id": "CKV2_AWS_61",
+          "tf_address": "aws_s3_bucket.sensitive_data_bucket",
+          "raw_ref": "raw/checkov/results_json.json#0.failed_checks[12]"
+        },
+        {
+          "rule_id": "CKV_AWS_145",
+          "tf_address": "aws_s3_bucket.cloudtrail_logs",
+          "raw_ref": "raw/checkov/results_json.json#0.failed_checks[13]"
+        },
+        {
+          "rule_id": "CKV_AWS_145",
+          "tf_address": "aws_s3_bucket.sensitive_data_bucket",
+          "raw_ref": "raw/checkov/results_json.json#0.failed_checks[14]"
+        },
+        {
+          "rule_id": "CKV_AWS_21",
+          "tf_address": "aws_s3_bucket.cloudtrail_logs",
+          "raw_ref": "raw/checkov/results_json.json#0.failed_checks[15]"
+        },
+        {
+          "rule_id": "CKV_AWS_21",
+          "tf_address": "aws_s3_bucket.sensitive_data_bucket",
+          "raw_ref": "raw/checkov/results_json.json#0.failed_checks[16]"
+        },
+        {
+          "rule_id": "CKV_AWS_144",
+          "tf_address": "aws_s3_bucket.cloudtrail_logs",
+          "raw_ref": "raw/checkov/results_json.json#0.failed_checks[17]"
+        },
+        {
+          "rule_id": "CKV_AWS_144",
+          "tf_address": "aws_s3_bucket.sensitive_data_bucket",
+          "raw_ref": "raw/checkov/results_json.json#0.failed_checks[18]"
+        }
+      ]
+    },
+    "trivy": {
+      "duration_sec": 1.71,
+      "run_errors": 0,
+      "norm_errors": 0,
+      "dropped_non_binary": 57,
+      "total_fail_findings": 18,
+      "unique_fail_rules": [
+        "AWS-0015",
+        "AWS-0086",
+        "AWS-0087",
+        "AWS-0089",
+        "AWS-0090",
+        "AWS-0091",
+        "AWS-0093",
+        "AWS-0094",
+        "AWS-0132",
+        "AWS-0162"
+      ],
+      "findings": [
+        {
+          "rule_id": "AWS-0015",
+          "tf_address": "aws_cloudtrail.main_audit_trail",
+          "raw_ref": "raw/trivy/trivy.json#Results[1].Misconfigurations[0]"
+        },
+        {
+          "rule_id": "AWS-0086",
+          "tf_address": "aws_s3_bucket.cloudtrail_logs",
+          "raw_ref": "raw/trivy/trivy.json#Results[1].Misconfigurations[1]"
+        },
+        {
+          "rule_id": "AWS-0086",
+          "tf_address": "aws_s3_bucket.sensitive_data_bucket",
+          "raw_ref": "raw/trivy/trivy.json#Results[1].Misconfigurations[2]"
+        },
+        {
+          "rule_id": "AWS-0087",
+          "tf_address": "aws_s3_bucket.cloudtrail_logs",
+          "raw_ref": "raw/trivy/trivy.json#Results[1].Misconfigurations[3]"
+        },
+        {
+          "rule_id": "AWS-0087",
+          "tf_address": "aws_s3_bucket.sensitive_data_bucket",
+          "raw_ref": "raw/trivy/trivy.json#Results[1].Misconfigurations[4]"
+        },
+        {
+          "rule_id": "AWS-0089",
+          "tf_address": "aws_s3_bucket.cloudtrail_logs",
+          "raw_ref": "raw/trivy/trivy.json#Results[1].Misconfigurations[5]"
+        },
+        {
+          "rule_id": "AWS-0089",
+          "tf_address": "aws_s3_bucket.sensitive_data_bucket",
+          "raw_ref": "raw/trivy/trivy.json#Results[1].Misconfigurations[6]"
+        },
+        {
+          "rule_id": "AWS-0090",
+          "tf_address": "aws_s3_bucket.cloudtrail_logs",
+          "raw_ref": "raw/trivy/trivy.json#Results[1].Misconfigurations[7]"
+        },
+        {
+          "rule_id": "AWS-0090",
+          "tf_address": "aws_s3_bucket.sensitive_data_bucket",
+          "raw_ref": "raw/trivy/trivy.json#Results[1].Misconfigurations[8]"
+        },
+        {
+          "rule_id": "AWS-0091",
+          "tf_address": "aws_s3_bucket.cloudtrail_logs",
+          "raw_ref": "raw/trivy/trivy.json#Results[1].Misconfigurations[9]"
+        },
+        {
+          "rule_id": "AWS-0091",
+          "tf_address": "aws_s3_bucket.sensitive_data_bucket",
+          "raw_ref": "raw/trivy/trivy.json#Results[1].Misconfigurations[10]"
+        },
+        {
+          "rule_id": "AWS-0093",
+          "tf_address": "aws_s3_bucket.cloudtrail_logs",
+          "raw_ref": "raw/trivy/trivy.json#Results[1].Misconfigurations[11]"
+        },
+        {
+          "rule_id": "AWS-0093",
+          "tf_address": "aws_s3_bucket.sensitive_data_bucket",
+          "raw_ref": "raw/trivy/trivy.json#Results[1].Misconfigurations[12]"
+        },
+        {
+          "rule_id": "AWS-0094",
+          "tf_address": "aws_s3_bucket.cloudtrail_logs",
+          "raw_ref": "raw/trivy/trivy.json#Results[1].Misconfigurations[13]"
+        },
+        {
+          "rule_id": "AWS-0094",
+          "tf_address": "aws_s3_bucket.sensitive_data_bucket",
+          "raw_ref": "raw/trivy/trivy.json#Results[1].Misconfigurations[14]"
+        },
+        {
+          "rule_id": "AWS-0132",
+          "tf_address": "aws_s3_bucket.cloudtrail_logs",
+          "raw_ref": "raw/trivy/trivy.json#Results[1].Misconfigurations[15]"
+        },
+        {
+          "rule_id": "AWS-0132",
+          "tf_address": "aws_s3_bucket.sensitive_data_bucket",
+          "raw_ref": "raw/trivy/trivy.json#Results[1].Misconfigurations[16]"
+        },
+        {
+          "rule_id": "AWS-0162",
+          "tf_address": "aws_cloudtrail.main_audit_trail",
+          "raw_ref": "raw/trivy/trivy.json#Results[1].Misconfigurations[17]"
+        }
+      ]
+    }
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "t0_start": "2026-11-26T04:49:27.204Z",
+      "t1_end": "2026-11-26T04:49:31.442Z",
+      "sim_exit_code": 0,
+      "sim_stdout": [
+        "!! --execute set: this will make REAL AWS API calls, including stopping/deleting CloudTrail. Use only in a throwaway lab account.",
+        "",
+        "[+] Starting Threat 11 behaviour simulation",
+        "[1] Simulating data access / enumeration",
+        "    -> [EXEC ] would download s3://sadcloud-apt-data-20261126044858778000000002/financial_records_2026.csv",
+        "[1] Enumeration simulated. Expected signal: burst of S3 Get/List from an unusual principal.",
+        "[2] Simulating an impact artifact (benign marker object)",
+        "    -> [EXEC ] put object s3://sadcloud-apt-data-20261126044858778000000002/LAB_SIMULATION_MARKER.txt",
+        "[2] Marker step done. Expected signal: unexpected PutObject to a sensitive data bucket.",
+        "[3] Simulating anti-forensics against CloudTrail",
+        "    -> [EXEC ] StopLogging on trail 'org-wide-audit-trail'",
+        "    -> [EXEC ] DeleteTrail 'org-wide-audit-trail'",
+        "[3] Tampering simulated. Expected signal: CloudTrail StopLogging / DeleteTrail -> this MUST page the on-call.",
+        "[+] Simulation complete. Review your alerting pipeline for the expected signals above."
+      ],
+      "eventbridge_sqs": {},
+      "cloudtrail_lookup": {
+        "StopLogging": {
+          "event_id": "157e9ddc-6e77-43a8-9b6e-61269f71ab24",
+          "event_time": "2026-11-26T04:49:30.000Z",
+          "lookup_observed_at": "2026-11-26T04:51:41.702Z",
+          "mttd_from_event_time_sec": 131.703,
+          "mttd_from_t0_sec": 134.499
+        },
+        "DeleteTrail": {
+          "event_id": "0647dd99-6ca4-4420-97e5-464ca65eeb8f",
+          "event_time": "2026-11-26T04:49:31.000Z",
+          "lookup_observed_at": "2026-11-26T04:51:41.971Z",
+          "mttd_from_event_time_sec": 130.972,
+          "mttd_from_t0_sec": 134.768
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "t0_start": "2026-11-26T04:52:50.266Z",
+      "t1_end": "2026-11-26T04:52:54.775Z",
+      "sim_exit_code": 0,
+      "sim_stdout": [
+        "!! --execute set: this will make REAL AWS API calls, including stopping/deleting CloudTrail. Use only in a throwaway lab account.",
+        "",
+        "[+] Starting Threat 11 behaviour simulation",
+        "[1] Simulating data access / enumeration",
+        "    -> [EXEC ] would download s3://sadcloud-apt-data-20261126045220502600000002/financial_records_2026.csv",
+        "[1] Enumeration simulated. Expected signal: burst of S3 Get/List from an unusual principal.",
+        "[2] Simulating an impact artifact (benign marker object)",
+        "    -> [EXEC ] put object s3://sadcloud-apt-data-20261126045220502600000002/LAB_SIMULATION_MARKER.txt",
+        "[2] Marker step done. Expected signal: unexpected PutObject to a sensitive data bucket.",
+        "[3] Simulating anti-forensics against CloudTrail",
+        "    -> [EXEC ] StopLogging on trail 'org-wide-audit-trail'",
+        "    -> [EXEC ] DeleteTrail 'org-wide-audit-trail'",
+        "[3] Tampering simulated. Expected signal: CloudTrail StopLogging / DeleteTrail -> this MUST page the on-call.",
+        "[+] Simulation complete. Review your alerting pipeline for the expected signals above."
+      ],
+      "eventbridge_sqs": {},
+      "cloudtrail_lookup": {
+        "StopLogging": {
+          "event_id": "64b51de5-7bf7-4fe3-ade6-2c4a25fe201c",
+          "event_time": "2026-11-26T04:52:54.000Z",
+          "lookup_observed_at": "2026-11-26T04:55:11.849Z",
+          "mttd_from_event_time_sec": 137.849,
+          "mttd_from_t0_sec": 141.583
+        },
+        "DeleteTrail": {
+          "event_id": "b03fd08c-ae8b-4425-b791-374f75a076fa",
+          "event_time": "2026-11-26T04:52:54.000Z",
+          "lookup_observed_at": "2026-11-26T04:55:12.124Z",
+          "mttd_from_event_time_sec": 138.125,
+          "mttd_from_t0_sec": 141.859
+        }
+      }
+    },
+    {
+      "trial": 3,
+      "t0_start": "2026-11-26T04:56:19.843Z",
+      "t1_end": "2026-11-26T04:56:24.076Z",
+      "sim_exit_code": 0,
+      "sim_stdout": [
+        "!! --execute set: this will make REAL AWS API calls, including stopping/deleting CloudTrail. Use only in a throwaway lab account.",
+        "",
+        "[+] Starting Threat 11 behaviour simulation",
+        "[1] Simulating data access / enumeration",
+        "    -> [EXEC ] would download s3://sadcloud-apt-data-20261126045550569500000002/financial_records_2026.csv",
+        "[1] Enumeration simulated. Expected signal: burst of S3 Get/List from an unusual principal.",
+        "[2] Simulating an impact artifact (benign marker object)",
+        "    -> [EXEC ] put object s3://sadcloud-apt-data-20261126045550569500000002/LAB_SIMULATION_MARKER.txt",
+        "[2] Marker step done. Expected signal: unexpected PutObject to a sensitive data bucket.",
+        "[3] Simulating anti-forensics against CloudTrail",
+        "    -> [EXEC ] StopLogging on trail 'org-wide-audit-trail'",
+        "    -> [EXEC ] DeleteTrail 'org-wide-audit-trail'",
+        "[3] Tampering simulated. Expected signal: CloudTrail StopLogging / DeleteTrail -> this MUST page the on-call.",
+        "[+] Simulation complete. Review your alerting pipeline for the expected signals above."
+      ],
+      "eventbridge_sqs": {},
+      "cloudtrail_lookup": {
+        "StopLogging": {
+          "event_id": "3da703ce-4d65-4d18-81b3-d9924d96a7e9",
+          "event_time": "2026-11-26T04:56:23.000Z",
+          "lookup_observed_at": "2026-11-26T04:58:02.278Z",
+          "mttd_from_event_time_sec": 99.279,
+          "mttd_from_t0_sec": 102.435
+        },
+        "DeleteTrail": {
+          "event_id": "23ceb813-3de2-4ac6-891f-101db61ef127",
+          "event_time": "2026-11-26T04:56:23.000Z",
+          "lookup_observed_at": "2026-11-26T04:58:02.564Z",
+          "mttd_from_event_time_sec": 99.565,
+          "mttd_from_t0_sec": 102.721
+        }
+      }
+    }
+  ],
+  "summary_mttd_sec": {
+    "eventbridge_stop_logging_mean": null,
+    "eventbridge_delete_trail_mean": null,
+    "cloudtrail_lookup_stop_logging_mean": 122.944,
+    "cloudtrail_lookup_delete_trail_mean": 122.887,
+    "guardduty_note": "Blocked by Free Plan SCP p-escmkwmv (guardduty:ListDetectors explicit deny)"
+  },
+  "cleanup": {
+    "trail_remaining": [],
+    "iam_user_remaining": false,
+    "s3_apt_buckets_remaining": [],
+    "eventbridge_rule_remaining": false,
+    "sqs_queue_remaining": false,
+    "clean": true
+  }
+}
