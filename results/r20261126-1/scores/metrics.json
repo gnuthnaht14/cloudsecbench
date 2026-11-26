@@ -1,0 +1,2552 @@
+{
+  "run_id": "r20261126-1",
+  "schema": "cloudsecbench.metrics/1",
+  "track_summaries": {
+    "iac": {
+      "gt_ids": [
+        "cloudtrail.no_data_logging",
+        "cloudtrail.no_log_file_validation",
+        "cloudtrail.no_logging",
+        "cloudwatch.alarm_without_actions",
+        "config.config_recorder_not_configured",
+        "ebs.ebs_default_encryption_disabled",
+        "ebs.ebs_snapshot_unencrypted",
+        "ebs.ebs_volume_unencrypted",
+        "ec2.ec2_overlapping_security_group",
+        "ec2.ec2_security_group_whitelists_unknown_cidrs",
+        "ec2.ec2_unexpected_security_group",
+        "ec2.ec2_unneeded_security_group",
+        "ec2.ec2_unused_security_group",
+        "ec2.instance_with_public_ip",
+        "ec2.instance_with_user_data_secrets",
+        "ec2.security_group_opens_all_ports_to_all",
+        "ec2.security_group_opens_all_ports_to_self",
+        "ec2.security_group_opens_icmp_to_all",
+        "ec2.security_group_opens_known_port_to_all",
+        "ec2.security_group_opens_plaintext_port",
+        "ec2.security_group_opens_port_range",
+        "ec2.security_group_opens_port_to_all",
+        "ec2.security_group_whitelists_aws",
+        "ec2.security_group_whitelists_aws_ip_from_banned_region",
+        "ecr.ecr_repo_public",
+        "ecr.ecr_scanning_disabled",
+        "elb.no_access_logs",
+        "glacier.glacier_public",
+        "iam.admin_iam_policy",
+        "iam.assume_role_no_mfa",
+        "iam.assume_role_policy_allows_all",
+        "iam.password_policy_expiration_threshold",
+        "iam.password_policy_minimum_length",
+        "iam.password_policy_no_lowercase_required",
+        "iam.password_policy_no_numbers_required",
+        "iam.password_policy_no_symbol_required",
+        "iam.password_policy_no_uppercase_required",
+        "iam.password_policy_reuse_enabled",
+        "kms.key_rotation_disabled",
+        "kms.kms_key_exposed",
+        "s3.allow_cleartext",
+        "s3.no_logging",
+        "s3.no_versioning",
+        "s3.s3_getobject_only",
+        "s3.s3_public",
+        "s3.website_enabled",
+        "ses.identity_world_policy",
+        "sns.topic_world_policy",
+        "sqs.queue_world_policy"
+      ],
+      "missed_by_all": [
+        "cloudtrail.no_data_logging",
+        "cloudwatch.alarm_without_actions",
+        "config.config_recorder_not_configured",
+        "ebs.ebs_snapshot_unencrypted",
+        "ec2.ec2_overlapping_security_group",
+        "ec2.ec2_security_group_whitelists_unknown_cidrs",
+        "ec2.ec2_unexpected_security_group",
+        "ec2.ec2_unneeded_security_group",
+        "ec2.ec2_unused_security_group",
+        "ec2.instance_with_user_data_secrets",
+        "ec2.security_group_opens_icmp_to_all",
+        "ec2.security_group_opens_plaintext_port",
+        "ec2.security_group_opens_port_to_all",
+        "ec2.security_group_whitelists_aws",
+        "ec2.security_group_whitelists_aws_ip_from_banned_region",
+        "ecr.ecr_repo_public",
+        "elb.no_access_logs",
+        "iam.assume_role_no_mfa",
+        "s3.allow_cleartext",
+        "s3.s3_getobject_only",
+        "s3.website_enabled",
+        "ses.identity_world_policy",
+        "sns.topic_world_policy",
+        "sqs.queue_world_policy"
+      ],
+      "tools": [
+        "checkov",
+        "trivy"
+      ],
+      "union_tp": [
+        "cloudtrail.no_log_file_validation",
+        "cloudtrail.no_logging",
+        "ebs.ebs_default_encryption_disabled",
+        "ebs.ebs_volume_unencrypted",
+        "ec2.instance_with_public_ip",
+        "ec2.security_group_opens_all_ports_to_all",
+        "ec2.security_group_opens_all_ports_to_self",
+        "ec2.security_group_opens_known_port_to_all",
+        "ec2.security_group_opens_port_range",
+        "ecr.ecr_scanning_disabled",
+        "glacier.glacier_public",
+        "iam.admin_iam_policy",
+        "iam.assume_role_policy_allows_all",
+        "iam.password_policy_expiration_threshold",
+        "iam.password_policy_minimum_length",
+        "iam.password_policy_no_lowercase_required",
+        "iam.password_policy_no_numbers_required",
+        "iam.password_policy_no_symbol_required",
+        "iam.password_policy_no_uppercase_required",
+        "iam.password_policy_reuse_enabled",
+        "kms.key_rotation_disabled",
+        "kms.kms_key_exposed",
+        "s3.no_logging",
+        "s3.no_versioning",
+        "s3.s3_public"
+      ],
+      "union_tpr": 0.5102040816326531,
+      "unique_tp": {
+        "checkov": [
+          "ebs.ebs_default_encryption_disabled",
+          "ec2.instance_with_public_ip",
+          "ec2.security_group_opens_known_port_to_all",
+          "iam.admin_iam_policy",
+          "iam.assume_role_policy_allows_all",
+          "kms.kms_key_exposed"
+        ],
+        "trivy": [
+          "ec2.security_group_opens_all_ports_to_self"
+        ]
+      }
+    },
+    "runtime": {
+      "gt_ids": [
+        "cloudtrail.no_data_logging",
+        "cloudtrail.no_log_file_validation",
+        "cloudtrail.no_logging",
+        "cloudtrail.not_configured",
+        "cloudwatch.alarm_without_actions",
+        "config.config_recorder_not_configured",
+        "ebs.ebs_default_encryption_disabled",
+        "ebs.ebs_snapshot_unencrypted",
+        "ebs.ebs_volume_unencrypted",
+        "ec2.ec2_overlapping_security_group",
+        "ec2.ec2_security_group_whitelists_unknown_cidrs",
+        "ec2.ec2_unexpected_security_group",
+        "ec2.ec2_unneeded_security_group",
+        "ec2.ec2_unused_security_group",
+        "ec2.instance_with_public_ip",
+        "ec2.instance_with_user_data_secrets",
+        "ec2.security_group_opens_all_ports_to_all",
+        "ec2.security_group_opens_all_ports_to_self",
+        "ec2.security_group_opens_icmp_to_all",
+        "ec2.security_group_opens_known_port_to_all",
+        "ec2.security_group_opens_plaintext_port",
+        "ec2.security_group_opens_port_range",
+        "ec2.security_group_opens_port_to_all",
+        "ec2.security_group_whitelists_aws",
+        "ec2.security_group_whitelists_aws_ip_from_banned_region",
+        "ecr.ecr_repo_public",
+        "ecr.ecr_scanning_disabled",
+        "elb.no_access_logs",
+        "glacier.glacier_public",
+        "iam.admin_iam_policy",
+        "iam.assume_role_no_mfa",
+        "iam.assume_role_policy_allows_all",
+        "iam.password_policy_expiration_threshold",
+        "iam.password_policy_minimum_length",
+        "iam.password_policy_no_lowercase_required",
+        "iam.password_policy_no_numbers_required",
+        "iam.password_policy_no_symbol_required",
+        "iam.password_policy_no_uppercase_required",
+        "iam.password_policy_reuse_enabled",
+        "kms.key_rotation_disabled",
+        "kms.kms_key_exposed",
+        "s3.allow_cleartext",
+        "s3.no_logging",
+        "s3.no_versioning",
+        "s3.s3_getobject_only",
+        "s3.s3_public",
+        "s3.website_enabled",
+        "ses.identity_world_policy",
+        "sns.topic_world_policy",
+        "sqs.queue_world_policy"
+      ],
+      "missed_by_all": [
+        "ec2.ec2_unexpected_security_group",
+        "ec2.ec2_unneeded_security_group"
+      ],
+      "tools": [
+        "cloudsploit",
+        "prowler",
+        "scoutsuite",
+        "steampipe"
+      ],
+      "union_tp": [
+        "cloudtrail.no_data_logging",
+        "cloudtrail.no_log_file_validation",
+        "cloudtrail.no_logging",
+        "cloudtrail.not_configured",
+        "cloudwatch.alarm_without_actions",
+        "config.config_recorder_not_configured",
+        "ebs.ebs_default_encryption_disabled",
+        "ebs.ebs_snapshot_unencrypted",
+        "ebs.ebs_volume_unencrypted",
+        "ec2.ec2_overlapping_security_group",
+        "ec2.ec2_security_group_whitelists_unknown_cidrs",
+        "ec2.ec2_unused_security_group",
+        "ec2.instance_with_public_ip",
+        "ec2.instance_with_user_data_secrets",
+        "ec2.security_group_opens_all_ports_to_all",
+        "ec2.security_group_opens_all_ports_to_self",
+        "ec2.security_group_opens_icmp_to_all",
+        "ec2.security_group_opens_known_port_to_all",
+        "ec2.security_group_opens_plaintext_port",
+        "ec2.security_group_opens_port_range",
+        "ec2.security_group_opens_port_to_all",
+        "ec2.security_group_whitelists_aws",
+        "ec2.security_group_whitelists_aws_ip_from_banned_region",
+        "ecr.ecr_repo_public",
+        "ecr.ecr_scanning_disabled",
+        "elb.no_access_logs",
+        "glacier.glacier_public",
+        "iam.admin_iam_policy",
+        "iam.assume_role_no_mfa",
+        "iam.assume_role_policy_allows_all",
+        "iam.password_policy_expiration_threshold",
+        "iam.password_policy_minimum_length",
+        "iam.password_policy_no_lowercase_required",
+        "iam.password_policy_no_numbers_required",
+        "iam.password_policy_no_symbol_required",
+        "iam.password_policy_no_uppercase_required",
+        "iam.password_policy_reuse_enabled",
+        "kms.key_rotation_disabled",
+        "kms.kms_key_exposed",
+        "s3.allow_cleartext",
+        "s3.no_logging",
+        "s3.no_versioning",
+        "s3.s3_getobject_only",
+        "s3.s3_public",
+        "s3.website_enabled",
+        "ses.identity_world_policy",
+        "sns.topic_world_policy",
+        "sqs.queue_world_policy"
+      ],
+      "union_tpr": 0.96,
+      "unique_tp": {
+        "cloudsploit": [],
+        "prowler": [
+          "ec2.ec2_overlapping_security_group",
+          "ec2.ec2_security_group_whitelists_unknown_cidrs",
+          "ec2.security_group_whitelists_aws_ip_from_banned_region",
+          "iam.password_policy_no_lowercase_required",
+          "iam.password_policy_no_numbers_required",
+          "iam.password_policy_no_symbol_required",
+          "iam.password_policy_no_uppercase_required",
+          "ses.identity_world_policy"
+        ],
+        "scoutsuite": [
+          "ec2.security_group_opens_icmp_to_all",
+          "iam.assume_role_no_mfa",
+          "iam.assume_role_policy_allows_all"
+        ],
+        "steampipe": [
+          "ec2.instance_with_user_data_secrets"
+        ]
+      }
+    }
+  },
+  "tracks": {
+    "iac": {
+      "checkov": {
+        "by_category": {
+          "encryption_at_rest": {
+            "checkable": 2,
+            "coverage": 0.6666666666666666,
+            "f1": 0.6666666666666666,
+            "fn": 1,
+            "fp": 1,
+            "fpr": 0.5,
+            "gt": 3,
+            "miss_labels": {
+              "no_rule": 1,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 0.6666666666666666,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 1,
+            "tp": 2,
+            "tpr": 0.6666666666666666,
+            "tpr_ci95": [
+              0.20766,
+              0.938508
+            ],
+            "youden_j": 0.16666666666666663
+          },
+          "encryption_in_transit": {
+            "checkable": 1,
+            "coverage": 1.0,
+            "f1": 0.0,
+            "fn": 1,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 1,
+            "miss_labels": {
+              "no_rule": 0,
+              "rule_missed": 1,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 0.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 0.0,
+            "tn": 1,
+            "tp": 0,
+            "tpr": 0.0,
+            "tpr_ci95": [
+              0.0,
+              0.793451
+            ],
+            "youden_j": 0.0
+          },
+          "iam_overprivilege": {
+            "checkable": 2,
+            "coverage": 1.0,
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 2,
+            "miss_labels": {
+              "no_rule": 0,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 2,
+            "tp": 2,
+            "tpr": 1.0,
+            "tpr_ci95": [
+              0.34238,
+              1.0
+            ],
+            "youden_j": 1.0
+          },
+          "identity_auth": {
+            "checkable": 7,
+            "coverage": 0.875,
+            "f1": 0.9333333333333333,
+            "fn": 1,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 8,
+            "miss_labels": {
+              "no_rule": 1,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 7,
+            "tp": 7,
+            "tpr": 0.875,
+            "tpr_ci95": [
+              0.529112,
+              0.977583
+            ],
+            "youden_j": 0.875
+          },
+          "inventory_hygiene": {
+            "checkable": 0,
+            "coverage": 0.0,
+            "f1": 0.0,
+            "fn": 4,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 4,
+            "miss_labels": {
+              "no_rule": 4,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 0.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 0.0,
+            "tn": 0,
+            "tp": 0,
+            "tpr": 0.0,
+            "tpr_ci95": [
+              0.0,
+              0.489891
+            ],
+            "youden_j": 0.0
+          },
+          "key_management": {
+            "checkable": 1,
+            "coverage": 1.0,
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 1,
+            "miss_labels": {
+              "no_rule": 0,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 1,
+            "tp": 1,
+            "tpr": 1.0,
+            "tpr_ci95": [
+              0.206549,
+              1.0
+            ],
+            "youden_j": 1.0
+          },
+          "logging_monitoring": {
+            "checkable": 5,
+            "coverage": 0.7142857142857143,
+            "f1": 0.6,
+            "fn": 4,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 7,
+            "miss_labels": {
+              "no_rule": 2,
+              "rule_missed": 2,
+              "tool_error": 0
+            },
+            "na": 1,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 0.6,
+            "tn": 5,
+            "tp": 3,
+            "tpr": 0.42857142857142855,
+            "tpr_ci95": [
+              0.15822,
+              0.749542
+            ],
+            "youden_j": 0.42857142857142855
+          },
+          "network_exposure": {
+            "checkable": 5,
+            "coverage": 0.45454545454545453,
+            "f1": 0.5333333333333333,
+            "fn": 7,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 11,
+            "miss_labels": {
+              "no_rule": 6,
+              "rule_missed": 1,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 0.8,
+            "tn": 5,
+            "tp": 4,
+            "tpr": 0.36363636363636365,
+            "tpr_ci95": [
+              0.151665,
+              0.646199
+            ],
+            "youden_j": 0.36363636363636365
+          },
+          "public_access": {
+            "checkable": 7,
+            "coverage": 0.7777777777777778,
+            "f1": 0.5,
+            "fn": 6,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 9,
+            "miss_labels": {
+              "no_rule": 2,
+              "rule_missed": 4,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 0.42857142857142855,
+            "tn": 7,
+            "tp": 3,
+            "tpr": 0.3333333333333333,
+            "tpr_ci95": [
+              0.120584,
+              0.645798
+            ],
+            "youden_j": 0.3333333333333333
+          },
+          "secrets_exposure": {
+            "checkable": 1,
+            "coverage": 1.0,
+            "f1": 0.0,
+            "fn": 1,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 1,
+            "miss_labels": {
+              "no_rule": 0,
+              "rule_missed": 1,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 0.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 0.0,
+            "tn": 1,
+            "tp": 0,
+            "tpr": 0.0,
+            "tpr_ci95": [
+              0.0,
+              0.793451
+            ],
+            "youden_j": 0.0
+          },
+          "versioning_backup": {
+            "checkable": 1,
+            "coverage": 1.0,
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 1,
+            "miss_labels": {
+              "no_rule": 0,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 1,
+            "tp": 1,
+            "tpr": 1.0,
+            "tpr_ci95": [
+              0.206549,
+              1.0
+            ],
+            "youden_j": 1.0
+          },
+          "vulnerability_scanning": {
+            "checkable": 1,
+            "coverage": 1.0,
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 1,
+            "miss_labels": {
+              "no_rule": 0,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 1,
+            "tp": 1,
+            "tpr": 1.0,
+            "tpr_ci95": [
+              0.206549,
+              1.0
+            ],
+            "youden_j": 1.0
+          }
+        },
+        "checkable": 33,
+        "coverage": 0.673469387755102,
+        "dropped_findings": {
+          "non_fail": 0,
+          "wrong_account": 0,
+          "wrong_region": 0
+        },
+        "f1": 0.6486486486486486,
+        "fn": 25,
+        "fp": 1,
+        "fpr": 0.030303030303030304,
+        "gt": 49,
+        "macro_by_category": {
+          "categories": 12,
+          "coverage": 0.7906896344396345,
+          "fpr": 0.045454545454545456,
+          "recall_app": 0.6523809523809524,
+          "tpr": 0.5556006493506493,
+          "youden_j": 0.5139339826839827
+        },
+        "miss_labels": {
+          "no_rule": 16,
+          "rule_missed": 9,
+          "tool_error": 0
+        },
+        "na": 1,
+        "precision": 0.96,
+        "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+        "recall_app": 0.7272727272727273,
+        "subset_cis_fsbp": {
+          "checkable": 24,
+          "coverage": 0.8571428571428571,
+          "f1": 0.8163265306122449,
+          "fn": 8,
+          "fp": 1,
+          "fpr": 0.041666666666666664,
+          "gt": 28,
+          "miss_labels": {
+            "no_rule": 4,
+            "rule_missed": 4,
+            "tool_error": 0
+          },
+          "na": 1,
+          "precision": 0.9523809523809523,
+          "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+          "recall_app": 0.8333333333333334,
+          "tn": 23,
+          "tp": 20,
+          "tpr": 0.7142857142857143,
+          "tpr_ci95": [
+            0.529407,
+            0.84746
+          ],
+          "youden_j": 0.6726190476190477
+        },
+        "tn": 32,
+        "tp": 24,
+        "tpr": 0.4897959183673469,
+        "tpr_ci95": [
+          0.355751,
+          0.625324
+        ],
+        "youden_j": 0.45949288806431665
+      },
+      "trivy": {
+        "by_category": {
+          "encryption_at_rest": {
+            "checkable": 1,
+            "coverage": 0.3333333333333333,
+            "f1": 0.5,
+            "fn": 2,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 3,
+            "miss_labels": {
+              "no_rule": 2,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 1,
+            "tp": 1,
+            "tpr": 0.3333333333333333,
+            "tpr_ci95": [
+              0.061492,
+              0.79234
+            ],
+            "youden_j": 0.3333333333333333
+          },
+          "encryption_in_transit": {
+            "checkable": 0,
+            "coverage": 0.0,
+            "f1": 0.0,
+            "fn": 1,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 1,
+            "miss_labels": {
+              "no_rule": 1,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 0.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 0.0,
+            "tn": 0,
+            "tp": 0,
+            "tpr": 0.0,
+            "tpr_ci95": [
+              0.0,
+              0.793451
+            ],
+            "youden_j": 0.0
+          },
+          "iam_overprivilege": {
+            "checkable": 1,
+            "coverage": 0.5,
+            "f1": 0.0,
+            "fn": 2,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 2,
+            "miss_labels": {
+              "no_rule": 1,
+              "rule_missed": 1,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 0.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 0.0,
+            "tn": 1,
+            "tp": 0,
+            "tpr": 0.0,
+            "tpr_ci95": [
+              0.0,
+              0.65762
+            ],
+            "youden_j": 0.0
+          },
+          "identity_auth": {
+            "checkable": 7,
+            "coverage": 0.875,
+            "f1": 0.9333333333333333,
+            "fn": 1,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 8,
+            "miss_labels": {
+              "no_rule": 1,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 7,
+            "tp": 7,
+            "tpr": 0.875,
+            "tpr_ci95": [
+              0.529112,
+              0.977583
+            ],
+            "youden_j": 0.875
+          },
+          "inventory_hygiene": {
+            "checkable": 0,
+            "coverage": 0.0,
+            "f1": 0.0,
+            "fn": 4,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 4,
+            "miss_labels": {
+              "no_rule": 4,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 0.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 0.0,
+            "tn": 0,
+            "tp": 0,
+            "tpr": 0.0,
+            "tpr_ci95": [
+              0.0,
+              0.489891
+            ],
+            "youden_j": 0.0
+          },
+          "key_management": {
+            "checkable": 1,
+            "coverage": 1.0,
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 1,
+            "miss_labels": {
+              "no_rule": 0,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 1,
+            "tp": 1,
+            "tpr": 1.0,
+            "tpr_ci95": [
+              0.206549,
+              1.0
+            ],
+            "youden_j": 1.0
+          },
+          "logging_monitoring": {
+            "checkable": 3,
+            "coverage": 0.42857142857142855,
+            "f1": 0.5454545454545454,
+            "fn": 4,
+            "fp": 1,
+            "fpr": 0.3333333333333333,
+            "gt": 7,
+            "miss_labels": {
+              "no_rule": 4,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 1,
+            "precision": 0.75,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 2,
+            "tp": 3,
+            "tpr": 0.42857142857142855,
+            "tpr_ci95": [
+              0.15822,
+              0.749542
+            ],
+            "youden_j": 0.09523809523809523
+          },
+          "network_exposure": {
+            "checkable": 4,
+            "coverage": 0.36363636363636365,
+            "f1": 0.42857142857142855,
+            "fn": 8,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 11,
+            "miss_labels": {
+              "no_rule": 7,
+              "rule_missed": 1,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 0.75,
+            "tn": 4,
+            "tp": 3,
+            "tpr": 0.2727272727272727,
+            "tpr_ci95": [
+              0.097461,
+              0.565645
+            ],
+            "youden_j": 0.2727272727272727
+          },
+          "public_access": {
+            "checkable": 3,
+            "coverage": 0.3333333333333333,
+            "f1": 0.30769230769230765,
+            "fn": 7,
+            "fp": 2,
+            "fpr": 0.6666666666666666,
+            "gt": 9,
+            "miss_labels": {
+              "no_rule": 6,
+              "rule_missed": 1,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 0.5,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 0.6666666666666666,
+            "tn": 1,
+            "tp": 2,
+            "tpr": 0.2222222222222222,
+            "tpr_ci95": [
+              0.063225,
+              0.547411
+            ],
+            "youden_j": -0.4444444444444444
+          },
+          "secrets_exposure": {
+            "checkable": 1,
+            "coverage": 1.0,
+            "f1": 0.0,
+            "fn": 1,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 1,
+            "miss_labels": {
+              "no_rule": 0,
+              "rule_missed": 1,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 0.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 0.0,
+            "tn": 1,
+            "tp": 0,
+            "tpr": 0.0,
+            "tpr_ci95": [
+              0.0,
+              0.793451
+            ],
+            "youden_j": 0.0
+          },
+          "versioning_backup": {
+            "checkable": 1,
+            "coverage": 1.0,
+            "f1": 0.6666666666666666,
+            "fn": 0,
+            "fp": 1,
+            "fpr": 1.0,
+            "gt": 1,
+            "miss_labels": {
+              "no_rule": 0,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 0.5,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 0,
+            "tp": 1,
+            "tpr": 1.0,
+            "tpr_ci95": [
+              0.206549,
+              1.0
+            ],
+            "youden_j": 0.0
+          },
+          "vulnerability_scanning": {
+            "checkable": 1,
+            "coverage": 1.0,
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 1,
+            "miss_labels": {
+              "no_rule": 0,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 1,
+            "tp": 1,
+            "tpr": 1.0,
+            "tpr_ci95": [
+              0.206549,
+              1.0
+            ],
+            "youden_j": 1.0
+          }
+        },
+        "checkable": 23,
+        "coverage": 0.46938775510204084,
+        "dropped_findings": {
+          "non_fail": 0,
+          "wrong_account": 0,
+          "wrong_region": 0
+        },
+        "f1": 0.5277777777777779,
+        "fn": 30,
+        "fp": 4,
+        "fpr": 0.17391304347826086,
+        "gt": 49,
+        "macro_by_category": {
+          "categories": 12,
+          "coverage": 0.5694895382395383,
+          "fpr": 0.2,
+          "recall_app": 0.6180555555555556,
+          "tpr": 0.42765452140452137,
+          "youden_j": 0.26098785473785474
+        },
+        "miss_labels": {
+          "no_rule": 26,
+          "rule_missed": 4,
+          "tool_error": 0
+        },
+        "na": 1,
+        "precision": 0.8260869565217391,
+        "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+        "recall_app": 0.8260869565217391,
+        "subset_cis_fsbp": {
+          "checkable": 19,
+          "coverage": 0.6785714285714286,
+          "f1": 0.7083333333333333,
+          "fn": 11,
+          "fp": 3,
+          "fpr": 0.15789473684210525,
+          "gt": 28,
+          "miss_labels": {
+            "no_rule": 9,
+            "rule_missed": 2,
+            "tool_error": 0
+          },
+          "na": 1,
+          "precision": 0.85,
+          "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+          "recall_app": 0.8947368421052632,
+          "tn": 16,
+          "tp": 17,
+          "tpr": 0.6071428571428571,
+          "tpr_ci95": [
+            0.42409,
+            0.764343
+          ],
+          "youden_j": 0.44924812030075184
+        },
+        "tn": 19,
+        "tp": 19,
+        "tpr": 0.3877551020408163,
+        "tpr_ci95": [
+          0.26429,
+          0.52754
+        ],
+        "youden_j": 0.21384205856255545
+      }
+    },
+    "runtime": {
+      "cloudsploit": {
+        "by_category": {
+          "encryption_at_rest": {
+            "checkable": 3,
+            "coverage": 1.0,
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 3,
+            "miss_labels": {
+              "no_rule": 0,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 3,
+            "tp": 3,
+            "tpr": 1.0,
+            "tpr_ci95": [
+              0.438503,
+              1.0
+            ],
+            "youden_j": 1.0
+          },
+          "encryption_in_transit": {
+            "checkable": 1,
+            "coverage": 1.0,
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 1,
+            "miss_labels": {
+              "no_rule": 0,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 1,
+            "tp": 1,
+            "tpr": 1.0,
+            "tpr_ci95": [
+              0.206549,
+              1.0
+            ],
+            "youden_j": 1.0
+          },
+          "iam_overprivilege": {
+            "checkable": 1,
+            "coverage": 0.5,
+            "f1": 0.0,
+            "fn": 2,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 2,
+            "miss_labels": {
+              "no_rule": 1,
+              "rule_missed": 0,
+              "tool_error": 1
+            },
+            "na": 0,
+            "precision": 0.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 0.0,
+            "tn": 1,
+            "tp": 0,
+            "tpr": 0.0,
+            "tpr_ci95": [
+              0.0,
+              0.65762
+            ],
+            "youden_j": 0.0
+          },
+          "identity_auth": {
+            "checkable": 8,
+            "coverage": 1.0,
+            "f1": 0.5454545454545454,
+            "fn": 5,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 8,
+            "miss_labels": {
+              "no_rule": 0,
+              "rule_missed": 0,
+              "tool_error": 5
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 0.375,
+            "tn": 8,
+            "tp": 3,
+            "tpr": 0.375,
+            "tpr_ci95": [
+              0.136844,
+              0.694258
+            ],
+            "youden_j": 0.375
+          },
+          "inventory_hygiene": {
+            "checkable": 2,
+            "coverage": 0.5,
+            "f1": 0.4,
+            "fn": 3,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 4,
+            "miss_labels": {
+              "no_rule": 2,
+              "rule_missed": 0,
+              "tool_error": 1
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 0.5,
+            "tn": 2,
+            "tp": 1,
+            "tpr": 0.25,
+            "tpr_ci95": [
+              0.045587,
+              0.699358
+            ],
+            "youden_j": 0.25
+          },
+          "key_management": {
+            "checkable": 1,
+            "coverage": 1.0,
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 1,
+            "miss_labels": {
+              "no_rule": 0,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 1,
+            "tp": 1,
+            "tpr": 1.0,
+            "tpr_ci95": [
+              0.206549,
+              1.0
+            ],
+            "youden_j": 1.0
+          },
+          "logging_monitoring": {
+            "checkable": 7,
+            "coverage": 0.875,
+            "f1": 0.875,
+            "fn": 1,
+            "fp": 1,
+            "fpr": 0.14285714285714285,
+            "gt": 8,
+            "miss_labels": {
+              "no_rule": 1,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 0.875,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 6,
+            "tp": 7,
+            "tpr": 0.875,
+            "tpr_ci95": [
+              0.529112,
+              0.977583
+            ],
+            "youden_j": 0.7321428571428572
+          },
+          "network_exposure": {
+            "checkable": 4,
+            "coverage": 0.36363636363636365,
+            "f1": 0.42857142857142855,
+            "fn": 8,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 11,
+            "miss_labels": {
+              "no_rule": 7,
+              "rule_missed": 0,
+              "tool_error": 1
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 0.75,
+            "tn": 4,
+            "tp": 3,
+            "tpr": 0.2727272727272727,
+            "tpr_ci95": [
+              0.097461,
+              0.565645
+            ],
+            "youden_j": 0.2727272727272727
+          },
+          "public_access": {
+            "checkable": 8,
+            "coverage": 0.8888888888888888,
+            "f1": 0.9411764705882353,
+            "fn": 1,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 9,
+            "miss_labels": {
+              "no_rule": 1,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 8,
+            "tp": 8,
+            "tpr": 0.8888888888888888,
+            "tpr_ci95": [
+              0.565,
+              0.980109
+            ],
+            "youden_j": 0.8888888888888888
+          },
+          "secrets_exposure": {
+            "checkable": 0,
+            "coverage": 0.0,
+            "f1": 0.0,
+            "fn": 1,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 1,
+            "miss_labels": {
+              "no_rule": 1,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 0.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 0.0,
+            "tn": 0,
+            "tp": 0,
+            "tpr": 0.0,
+            "tpr_ci95": [
+              0.0,
+              0.793451
+            ],
+            "youden_j": 0.0
+          },
+          "versioning_backup": {
+            "checkable": 1,
+            "coverage": 1.0,
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 1,
+            "miss_labels": {
+              "no_rule": 0,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 1,
+            "tp": 1,
+            "tpr": 1.0,
+            "tpr_ci95": [
+              0.206549,
+              1.0
+            ],
+            "youden_j": 1.0
+          },
+          "vulnerability_scanning": {
+            "checkable": 1,
+            "coverage": 1.0,
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 1,
+            "miss_labels": {
+              "no_rule": 0,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 1,
+            "tp": 1,
+            "tpr": 1.0,
+            "tpr_ci95": [
+              0.206549,
+              1.0
+            ],
+            "youden_j": 1.0
+          }
+        },
+        "checkable": 37,
+        "coverage": 0.74,
+        "dropped_findings": {
+          "non_fail": 2973,
+          "wrong_account": 0,
+          "wrong_region": 0
+        },
+        "f1": 0.725,
+        "fn": 21,
+        "fp": 1,
+        "fpr": 0.02702702702702703,
+        "gt": 50,
+        "macro_by_category": {
+          "categories": 12,
+          "coverage": 0.7606271043771043,
+          "fpr": 0.012987012987012986,
+          "recall_app": 0.71875,
+          "tpr": 0.6384680134680135,
+          "youden_j": 0.6265632515632515
+        },
+        "miss_labels": {
+          "no_rule": 13,
+          "rule_missed": 0,
+          "tool_error": 8
+        },
+        "na": 0,
+        "precision": 0.9666666666666667,
+        "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+        "recall_app": 0.7837837837837838,
+        "subset_cis_fsbp": {
+          "checkable": 28,
+          "coverage": 0.9655172413793104,
+          "f1": 0.8679245283018867,
+          "fn": 6,
+          "fp": 1,
+          "fpr": 0.03571428571428571,
+          "gt": 29,
+          "miss_labels": {
+            "no_rule": 1,
+            "rule_missed": 0,
+            "tool_error": 5
+          },
+          "na": 0,
+          "precision": 0.9583333333333334,
+          "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+          "recall_app": 0.8214285714285714,
+          "tn": 27,
+          "tp": 23,
+          "tpr": 0.7931034482758621,
+          "tpr_ci95": [
+            0.616099,
+            0.901539
+          ],
+          "youden_j": 0.7573891625615764
+        },
+        "tn": 36,
+        "tp": 29,
+        "tpr": 0.58,
+        "tpr_ci95": [
+          0.442334,
+          0.70625
+        ],
+        "youden_j": 0.5529729729729729
+      },
+      "prowler": {
+        "by_category": {
+          "encryption_at_rest": {
+            "checkable": 3,
+            "coverage": 1.0,
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 3,
+            "miss_labels": {
+              "no_rule": 0,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 3,
+            "tp": 3,
+            "tpr": 1.0,
+            "tpr_ci95": [
+              0.438503,
+              1.0
+            ],
+            "youden_j": 1.0
+          },
+          "encryption_in_transit": {
+            "checkable": 1,
+            "coverage": 1.0,
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 1,
+            "miss_labels": {
+              "no_rule": 0,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 1,
+            "tp": 1,
+            "tpr": 1.0,
+            "tpr_ci95": [
+              0.206549,
+              1.0
+            ],
+            "youden_j": 1.0
+          },
+          "iam_overprivilege": {
+            "checkable": 1,
+            "coverage": 0.5,
+            "f1": 0.6666666666666666,
+            "fn": 1,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 2,
+            "miss_labels": {
+              "no_rule": 1,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 1,
+            "tp": 1,
+            "tpr": 0.5,
+            "tpr_ci95": [
+              0.094531,
+              0.905469
+            ],
+            "youden_j": 0.5
+          },
+          "identity_auth": {
+            "checkable": 7,
+            "coverage": 0.875,
+            "f1": 0.9333333333333333,
+            "fn": 1,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 8,
+            "miss_labels": {
+              "no_rule": 1,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 7,
+            "tp": 7,
+            "tpr": 0.875,
+            "tpr_ci95": [
+              0.529112,
+              0.977583
+            ],
+            "youden_j": 0.875
+          },
+          "inventory_hygiene": {
+            "checkable": 2,
+            "coverage": 0.5,
+            "f1": 0.6666666666666666,
+            "fn": 2,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 4,
+            "miss_labels": {
+              "no_rule": 2,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 2,
+            "tp": 2,
+            "tpr": 0.5,
+            "tpr_ci95": [
+              0.150039,
+              0.849961
+            ],
+            "youden_j": 0.5
+          },
+          "key_management": {
+            "checkable": 1,
+            "coverage": 1.0,
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 1,
+            "miss_labels": {
+              "no_rule": 0,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 1,
+            "tp": 1,
+            "tpr": 1.0,
+            "tpr_ci95": [
+              0.206549,
+              1.0
+            ],
+            "youden_j": 1.0
+          },
+          "logging_monitoring": {
+            "checkable": 8,
+            "coverage": 1.0,
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 8,
+            "miss_labels": {
+              "no_rule": 0,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 8,
+            "tp": 8,
+            "tpr": 1.0,
+            "tpr_ci95": [
+              0.675592,
+              1.0
+            ],
+            "youden_j": 1.0
+          },
+          "network_exposure": {
+            "checkable": 11,
+            "coverage": 1.0,
+            "f1": 0.9523809523809523,
+            "fn": 1,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 11,
+            "miss_labels": {
+              "no_rule": 0,
+              "rule_missed": 1,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 0.9090909090909091,
+            "tn": 11,
+            "tp": 10,
+            "tpr": 0.9090909090909091,
+            "tpr_ci95": [
+              0.622642,
+              0.983768
+            ],
+            "youden_j": 0.9090909090909091
+          },
+          "public_access": {
+            "checkable": 8,
+            "coverage": 0.8888888888888888,
+            "f1": 0.9411764705882353,
+            "fn": 1,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 9,
+            "miss_labels": {
+              "no_rule": 1,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 8,
+            "tp": 8,
+            "tpr": 0.8888888888888888,
+            "tpr_ci95": [
+              0.565,
+              0.980109
+            ],
+            "youden_j": 0.8888888888888888
+          },
+          "secrets_exposure": {
+            "checkable": 1,
+            "coverage": 1.0,
+            "f1": 0.0,
+            "fn": 1,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 1,
+            "miss_labels": {
+              "no_rule": 0,
+              "rule_missed": 1,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 0.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 0.0,
+            "tn": 1,
+            "tp": 0,
+            "tpr": 0.0,
+            "tpr_ci95": [
+              0.0,
+              0.793451
+            ],
+            "youden_j": 0.0
+          },
+          "versioning_backup": {
+            "checkable": 1,
+            "coverage": 1.0,
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 1,
+            "miss_labels": {
+              "no_rule": 0,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 1,
+            "tp": 1,
+            "tpr": 1.0,
+            "tpr_ci95": [
+              0.206549,
+              1.0
+            ],
+            "youden_j": 1.0
+          },
+          "vulnerability_scanning": {
+            "checkable": 1,
+            "coverage": 1.0,
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 1,
+            "miss_labels": {
+              "no_rule": 0,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 1,
+            "tp": 1,
+            "tpr": 1.0,
+            "tpr_ci95": [
+              0.206549,
+              1.0
+            ],
+            "youden_j": 1.0
+          }
+        },
+        "checkable": 45,
+        "coverage": 0.9,
+        "dropped_findings": {
+          "non_fail": 1314,
+          "wrong_account": 0,
+          "wrong_region": 3
+        },
+        "f1": 0.924731182795699,
+        "fn": 7,
+        "fp": 0,
+        "fpr": 0.0,
+        "gt": 50,
+        "macro_by_category": {
+          "categories": 12,
+          "coverage": 0.8969907407407408,
+          "fpr": 0.0,
+          "recall_app": 0.9090909090909091,
+          "tpr": 0.8060816498316498,
+          "youden_j": 0.8060816498316498
+        },
+        "miss_labels": {
+          "no_rule": 5,
+          "rule_missed": 2,
+          "tool_error": 0
+        },
+        "na": 0,
+        "precision": 1.0,
+        "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+        "recall_app": 0.9555555555555556,
+        "subset_cis_fsbp": {
+          "checkable": 29,
+          "coverage": 1.0,
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0.0,
+          "gt": 29,
+          "miss_labels": {
+            "no_rule": 0,
+            "rule_missed": 0,
+            "tool_error": 0
+          },
+          "na": 0,
+          "precision": 1.0,
+          "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+          "recall_app": 1.0,
+          "tn": 29,
+          "tp": 29,
+          "tpr": 1.0,
+          "tpr_ci95": [
+            0.88303,
+            1.0
+          ],
+          "youden_j": 1.0
+        },
+        "tn": 45,
+        "tp": 43,
+        "tpr": 0.86,
+        "tpr_ci95": [
+          0.738138,
+          0.930492
+        ],
+        "youden_j": 0.86
+      },
+      "scoutsuite": {
+        "by_category": {
+          "encryption_at_rest": {
+            "checkable": 3,
+            "coverage": 1.0,
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 3,
+            "miss_labels": {
+              "no_rule": 0,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 3,
+            "tp": 3,
+            "tpr": 1.0,
+            "tpr_ci95": [
+              0.438503,
+              1.0
+            ],
+            "youden_j": 1.0
+          },
+          "encryption_in_transit": {
+            "checkable": 1,
+            "coverage": 1.0,
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 1,
+            "miss_labels": {
+              "no_rule": 0,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 1,
+            "tp": 1,
+            "tpr": 1.0,
+            "tpr_ci95": [
+              0.206549,
+              1.0
+            ],
+            "youden_j": 1.0
+          },
+          "iam_overprivilege": {
+            "checkable": 2,
+            "coverage": 1.0,
+            "f1": 0.6666666666666666,
+            "fn": 1,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 2,
+            "miss_labels": {
+              "no_rule": 0,
+              "rule_missed": 1,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 0.5,
+            "tn": 2,
+            "tp": 1,
+            "tpr": 0.5,
+            "tpr_ci95": [
+              0.094531,
+              0.905469
+            ],
+            "youden_j": 0.5
+          },
+          "identity_auth": {
+            "checkable": 4,
+            "coverage": 0.5,
+            "f1": 0.6666666666666666,
+            "fn": 4,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 8,
+            "miss_labels": {
+              "no_rule": 4,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 4,
+            "tp": 4,
+            "tpr": 0.5,
+            "tpr_ci95": [
+              0.215216,
+              0.784784
+            ],
+            "youden_j": 0.5
+          },
+          "inventory_hygiene": {
+            "checkable": 1,
+            "coverage": 0.25,
+            "f1": 0.4,
+            "fn": 3,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 4,
+            "miss_labels": {
+              "no_rule": 3,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 1,
+            "tp": 1,
+            "tpr": 0.25,
+            "tpr_ci95": [
+              0.045587,
+              0.699358
+            ],
+            "youden_j": 0.25
+          },
+          "key_management": {
+            "checkable": 1,
+            "coverage": 1.0,
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 1,
+            "miss_labels": {
+              "no_rule": 0,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 1,
+            "tp": 1,
+            "tpr": 1.0,
+            "tpr_ci95": [
+              0.206549,
+              1.0
+            ],
+            "youden_j": 1.0
+          },
+          "logging_monitoring": {
+            "checkable": 8,
+            "coverage": 1.0,
+            "f1": 0.875,
+            "fn": 1,
+            "fp": 1,
+            "fpr": 0.125,
+            "gt": 8,
+            "miss_labels": {
+              "no_rule": 0,
+              "rule_missed": 1,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 0.875,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 0.875,
+            "tn": 7,
+            "tp": 7,
+            "tpr": 0.875,
+            "tpr_ci95": [
+              0.529112,
+              0.977583
+            ],
+            "youden_j": 0.75
+          },
+          "network_exposure": {
+            "checkable": 8,
+            "coverage": 0.7272727272727273,
+            "f1": 0.8421052631578948,
+            "fn": 3,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 11,
+            "miss_labels": {
+              "no_rule": 3,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 8,
+            "tp": 8,
+            "tpr": 0.7272727272727273,
+            "tpr_ci95": [
+              0.434355,
+              0.902539
+            ],
+            "youden_j": 0.7272727272727273
+          },
+          "public_access": {
+            "checkable": 6,
+            "coverage": 0.6666666666666666,
+            "f1": 0.7142857142857143,
+            "fn": 4,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 9,
+            "miss_labels": {
+              "no_rule": 3,
+              "rule_missed": 1,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 0.8333333333333334,
+            "tn": 6,
+            "tp": 5,
+            "tpr": 0.5555555555555556,
+            "tpr_ci95": [
+              0.266651,
+              0.811221
+            ],
+            "youden_j": 0.5555555555555556
+          },
+          "secrets_exposure": {
+            "checkable": 1,
+            "coverage": 1.0,
+            "f1": 0.0,
+            "fn": 1,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 1,
+            "miss_labels": {
+              "no_rule": 0,
+              "rule_missed": 1,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 0.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 0.0,
+            "tn": 1,
+            "tp": 0,
+            "tpr": 0.0,
+            "tpr_ci95": [
+              0.0,
+              0.793451
+            ],
+            "youden_j": 0.0
+          },
+          "versioning_backup": {
+            "checkable": 1,
+            "coverage": 1.0,
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 1,
+            "miss_labels": {
+              "no_rule": 0,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 1,
+            "tp": 1,
+            "tpr": 1.0,
+            "tpr_ci95": [
+              0.206549,
+              1.0
+            ],
+            "youden_j": 1.0
+          },
+          "vulnerability_scanning": {
+            "checkable": 0,
+            "coverage": 0.0,
+            "f1": 0.0,
+            "fn": 1,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 1,
+            "miss_labels": {
+              "no_rule": 1,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 0.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 0.0,
+            "tn": 0,
+            "tp": 0,
+            "tpr": 0.0,
+            "tpr_ci95": [
+              0.0,
+              0.793451
+            ],
+            "youden_j": 0.0
+          }
+        },
+        "checkable": 36,
+        "coverage": 0.72,
+        "dropped_findings": {
+          "non_fail": 0,
+          "wrong_account": 0,
+          "wrong_region": 0
+        },
+        "f1": 0.7710843373493975,
+        "fn": 18,
+        "fp": 1,
+        "fpr": 0.027777777777777776,
+        "gt": 50,
+        "macro_by_category": {
+          "categories": 12,
+          "coverage": 0.7619949494949495,
+          "fpr": 0.011363636363636364,
+          "recall_app": 0.7673611111111112,
+          "tpr": 0.6173190235690236,
+          "youden_j": 0.6069023569023569
+        },
+        "miss_labels": {
+          "no_rule": 14,
+          "rule_missed": 4,
+          "tool_error": 0
+        },
+        "na": 0,
+        "precision": 0.9696969696969697,
+        "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+        "recall_app": 0.8888888888888888,
+        "subset_cis_fsbp": {
+          "checkable": 22,
+          "coverage": 0.7586206896551724,
+          "f1": 0.823529411764706,
+          "fn": 8,
+          "fp": 1,
+          "fpr": 0.045454545454545456,
+          "gt": 29,
+          "miss_labels": {
+            "no_rule": 7,
+            "rule_missed": 1,
+            "tool_error": 0
+          },
+          "na": 0,
+          "precision": 0.9545454545454546,
+          "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+          "recall_app": 0.9545454545454546,
+          "tn": 21,
+          "tp": 21,
+          "tpr": 0.7241379310344828,
+          "tpr_ci95": [
+            0.542829,
+            0.853012
+          ],
+          "youden_j": 0.6786833855799373
+        },
+        "tn": 35,
+        "tp": 32,
+        "tpr": 0.64,
+        "tpr_ci95": [
+          0.50141,
+          0.758613
+        ],
+        "youden_j": 0.6122222222222222
+      },
+      "steampipe": {
+        "by_category": {
+          "encryption_at_rest": {
+            "checkable": 3,
+            "coverage": 1.0,
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 3,
+            "miss_labels": {
+              "no_rule": 0,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 3,
+            "tp": 3,
+            "tpr": 1.0,
+            "tpr_ci95": [
+              0.438503,
+              1.0
+            ],
+            "youden_j": 1.0
+          },
+          "encryption_in_transit": {
+            "checkable": 1,
+            "coverage": 1.0,
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 1,
+            "miss_labels": {
+              "no_rule": 0,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 1,
+            "tp": 1,
+            "tpr": 1.0,
+            "tpr_ci95": [
+              0.206549,
+              1.0
+            ],
+            "youden_j": 1.0
+          },
+          "iam_overprivilege": {
+            "checkable": 1,
+            "coverage": 0.5,
+            "f1": 0.6666666666666666,
+            "fn": 1,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 2,
+            "miss_labels": {
+              "no_rule": 1,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 1,
+            "tp": 1,
+            "tpr": 0.5,
+            "tpr_ci95": [
+              0.094531,
+              0.905469
+            ],
+            "youden_j": 0.5
+          },
+          "identity_auth": {
+            "checkable": 7,
+            "coverage": 0.875,
+            "f1": 0.0,
+            "fn": 8,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 8,
+            "miss_labels": {
+              "no_rule": 1,
+              "rule_missed": 7,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 0.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 0.0,
+            "tn": 7,
+            "tp": 0,
+            "tpr": 0.0,
+            "tpr_ci95": [
+              0.0,
+              0.324408
+            ],
+            "youden_j": 0.0
+          },
+          "inventory_hygiene": {
+            "checkable": 1,
+            "coverage": 0.25,
+            "f1": 0.4,
+            "fn": 3,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 4,
+            "miss_labels": {
+              "no_rule": 3,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 1,
+            "tp": 1,
+            "tpr": 0.25,
+            "tpr_ci95": [
+              0.045587,
+              0.699358
+            ],
+            "youden_j": 0.25
+          },
+          "key_management": {
+            "checkable": 1,
+            "coverage": 1.0,
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 1,
+            "miss_labels": {
+              "no_rule": 0,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 1,
+            "tp": 1,
+            "tpr": 1.0,
+            "tpr_ci95": [
+              0.206549,
+              1.0
+            ],
+            "youden_j": 1.0
+          },
+          "logging_monitoring": {
+            "checkable": 8,
+            "coverage": 1.0,
+            "f1": 0.875,
+            "fn": 1,
+            "fp": 1,
+            "fpr": 0.125,
+            "gt": 8,
+            "miss_labels": {
+              "no_rule": 0,
+              "rule_missed": 1,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 0.875,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 0.875,
+            "tn": 7,
+            "tp": 7,
+            "tpr": 0.875,
+            "tpr_ci95": [
+              0.529112,
+              0.977583
+            ],
+            "youden_j": 0.75
+          },
+          "network_exposure": {
+            "checkable": 4,
+            "coverage": 0.36363636363636365,
+            "f1": 0.42857142857142855,
+            "fn": 8,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 11,
+            "miss_labels": {
+              "no_rule": 7,
+              "rule_missed": 1,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 0.75,
+            "tn": 4,
+            "tp": 3,
+            "tpr": 0.2727272727272727,
+            "tpr_ci95": [
+              0.097461,
+              0.565645
+            ],
+            "youden_j": 0.2727272727272727
+          },
+          "public_access": {
+            "checkable": 8,
+            "coverage": 0.8888888888888888,
+            "f1": 0.9411764705882353,
+            "fn": 1,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 9,
+            "miss_labels": {
+              "no_rule": 1,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 8,
+            "tp": 8,
+            "tpr": 0.8888888888888888,
+            "tpr_ci95": [
+              0.565,
+              0.980109
+            ],
+            "youden_j": 0.8888888888888888
+          },
+          "secrets_exposure": {
+            "checkable": 1,
+            "coverage": 1.0,
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 1,
+            "miss_labels": {
+              "no_rule": 0,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 1,
+            "tp": 1,
+            "tpr": 1.0,
+            "tpr_ci95": [
+              0.206549,
+              1.0
+            ],
+            "youden_j": 1.0
+          },
+          "versioning_backup": {
+            "checkable": 1,
+            "coverage": 1.0,
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 1,
+            "miss_labels": {
+              "no_rule": 0,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 1,
+            "tp": 1,
+            "tpr": 1.0,
+            "tpr_ci95": [
+              0.206549,
+              1.0
+            ],
+            "youden_j": 1.0
+          },
+          "vulnerability_scanning": {
+            "checkable": 1,
+            "coverage": 1.0,
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 1,
+            "miss_labels": {
+              "no_rule": 0,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 1,
+            "tp": 1,
+            "tpr": 1.0,
+            "tpr_ci95": [
+              0.206549,
+              1.0
+            ],
+            "youden_j": 1.0
+          }
+        },
+        "checkable": 37,
+        "coverage": 0.74,
+        "dropped_findings": {
+          "non_fail": 1618,
+          "wrong_account": 0,
+          "wrong_region": 0
+        },
+        "f1": 0.7088607594936709,
+        "fn": 22,
+        "fp": 1,
+        "fpr": 0.02702702702702703,
+        "gt": 50,
+        "macro_by_category": {
+          "categories": 12,
+          "coverage": 0.8231271043771043,
+          "fpr": 0.010416666666666666,
+          "recall_app": 0.8854166666666666,
+          "tpr": 0.7322180134680134,
+          "youden_j": 0.7218013468013468
+        },
+        "miss_labels": {
+          "no_rule": 13,
+          "rule_missed": 9,
+          "tool_error": 0
+        },
+        "na": 0,
+        "precision": 0.9655172413793104,
+        "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+        "recall_app": 0.7567567567567568,
+        "subset_cis_fsbp": {
+          "checkable": 28,
+          "coverage": 0.9655172413793104,
+          "f1": 0.7755102040816326,
+          "fn": 10,
+          "fp": 1,
+          "fpr": 0.03571428571428571,
+          "gt": 29,
+          "miss_labels": {
+            "no_rule": 1,
+            "rule_missed": 9,
+            "tool_error": 0
+          },
+          "na": 0,
+          "precision": 0.95,
+          "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+          "recall_app": 0.6785714285714286,
+          "tn": 27,
+          "tp": 19,
+          "tpr": 0.6551724137931034,
+          "tpr_ci95": [
+            0.473451,
+            0.800593
+          ],
+          "youden_j": 0.6194581280788177
+        },
+        "tn": 36,
+        "tp": 28,
+        "tpr": 0.56,
+        "tpr_ci95": [
+          0.42306,
+          0.688378
+        ],
+        "youden_j": 0.5329729729729731
+      }
+    }
+  },
+  "warnings": [],
+  "yield": {
+    "candidates": 50,
+    "excluded": [],
+    "included": 50
+  }
+}

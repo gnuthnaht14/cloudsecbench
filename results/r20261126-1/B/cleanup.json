@@ -1,0 +1,45 @@
+{
+  "account_id": "908136806753",
+  "account_state": {
+    "ebs_default_encryption_enabled": false,
+    "password_policy_present": false
+  },
+  "checked_at": "2026-11-25T19:53:13Z",
+  "env": "B",
+  "fixed_name_leftovers": [],
+  "is_empty": true,
+  "kms_pending_deletion": [
+    {
+      "detail": "tag cloudsecbench:run=r20261126-1",
+      "identifier": "arn:aws:kms:ap-southeast-2:908136806753:key/5a872489-02b1-4e4d-bb59-173d48c9d53f",
+      "resource_type": "key",
+      "service": "kms",
+      "source": "kms_pending_deletion"
+    },
+    {
+      "detail": "tag cloudsecbench:run=r20261126-1",
+      "identifier": "arn:aws:kms:ap-southeast-2:908136806753:key/7bd53574-7816-44f1-87e3-1fd0c765a285",
+      "resource_type": "key",
+      "service": "kms",
+      "source": "kms_pending_deletion"
+    },
+    {
+      "detail": "tag cloudsecbench:run=r20261126-1",
+      "identifier": "arn:aws:kms:ap-southeast-2:908136806753:key/95c8e3ec-fb6b-467a-a394-eb9a548e6a50",
+      "resource_type": "key",
+      "service": "kms",
+      "source": "kms_pending_deletion"
+    },
+    {
+      "detail": "tag cloudsecbench:run=r20261126-1",
+      "identifier": "arn:aws:kms:ap-southeast-2:908136806753:key/96be85ce-cc1f-4f78-976f-9d7d03c7c801",
+      "resource_type": "key",
+      "service": "kms",
+      "source": "kms_pending_deletion"
+    }
+  ],
+  "region": "ap-southeast-2",
+  "run_id": "r20261126-1",
+  "schema": "cloudsecbench.cleanup/1",
+  "tagged_leftovers": []
+}
