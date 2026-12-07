@@ -1,7 +1,7 @@
 resource "aws_sqs_queue" "main" {
   name = var.name
 
-  kms_master_key_id  = var.sqs_server_side_encryption_disabled ? null : "alias/aws/sqs"
+  kms_master_key_id                 = var.sqs_server_side_encryption_disabled ? null : "alias/aws/sqs"
   kms_data_key_reuse_period_seconds = var.sqs_server_side_encryption_disabled ? null : 300
 
   count = (var.queue_world_policy || var.sqs_server_side_encryption_disabled) ? 1 : 0

@@ -1,0 +1,63 @@
+schema_version: 1
+tool: trivy
+tool_version: 0.76.2
+track: iac
+built_from: Trivy 0.76.2 embedded Terraform plan misconfiguration checks
+rules:
+  AWS-0014:
+  - cloudtrail.no_logging
+  AWS-0016:
+  - cloudtrail.no_log_file_validation
+  AWS-0026:
+  - ebs.ebs_volume_unencrypted
+  AWS-0029:
+  - ec2.instance_with_user_data_secrets
+  AWS-0030:
+  - ecr.ecr_scanning_disabled
+  AWS-0056:
+  - iam.password_policy_reuse_enabled
+  AWS-0057:
+  - iam.admin_iam_policy
+  AWS-0058:
+  - iam.password_policy_no_lowercase_required
+  AWS-0059:
+  - iam.password_policy_no_numbers_required
+  AWS-0060:
+  - iam.password_policy_no_symbol_required
+  AWS-0061:
+  - iam.password_policy_no_uppercase_required
+  AWS-0062:
+  - iam.password_policy_expiration_threshold
+  AWS-0063:
+  - iam.password_policy_minimum_length
+  AWS-0065:
+  - kms.key_rotation_disabled
+  AWS-0086:
+  - s3.s3_public
+  - glacier.glacier_public
+  AWS-0087:
+  - s3.s3_public
+  - glacier.glacier_public
+  AWS-0089:
+  - s3.no_logging
+  AWS-0090:
+  - s3.no_versioning
+  AWS-0091:
+  - s3.s3_public
+  - glacier.glacier_public
+  AWS-0092:
+  - s3.s3_public
+  - glacier.glacier_public
+  AWS-0093:
+  - s3.s3_public
+  - glacier.glacier_public
+  AWS-0094:
+  - s3.s3_public
+  - glacier.glacier_public
+  AWS-0097:
+  - sqs.queue_world_policy
+  AWS-0107:
+  - ec2.security_group_opens_all_ports_to_all
+  - ec2.security_group_opens_all_ports_to_self
+  - ec2.security_group_opens_known_port_to_all
+  - ec2.security_group_opens_port_range

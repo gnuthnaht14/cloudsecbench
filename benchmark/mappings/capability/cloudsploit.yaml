@@ -1,0 +1,100 @@
+schema_version: 1
+tool: cloudsploit
+tool_version: cf9cd42d
+track: runtime
+built_from: CloudSploit cf9cd42d AWS plugins
+rules:
+  bucketAllUsersAcl:
+  - s3.s3_public
+  - glacier.glacier_public
+  bucketAllUsersPolicy:
+  - s3.s3_getobject_only
+  - s3.s3_public
+  - glacier.glacier_public
+  bucketLogging:
+  - s3.no_logging
+  bucketSecureTransportEnabled:
+  - s3.allow_cleartext
+  bucketVersioning:
+  - s3.no_versioning
+  bucketWebsiteEnabled:
+  - s3.website_enabled
+  cloudtrailDataEvents:
+  - cloudtrail.no_data_logging
+  cloudtrailEnabled:
+  - cloudtrail.no_logging
+  - cloudtrail.not_configured
+  cloudtrailFileValidation:
+  - cloudtrail.no_log_file_validation
+  configServiceEnabled:
+  - config.config_recorder_not_configured
+  crossAccountMfaExtIdAccess:
+  - iam.assume_role_no_mfa
+  ebsDefaultEncryptionEnabled:
+  - ebs.ebs_default_encryption_disabled
+  ebsEncryptedSnapshots:
+  - ebs.ebs_snapshot_unencrypted
+  ebsEncryptionEnabled:
+  - ebs.ebs_volume_unencrypted
+  ecrImageVulnerability:
+  - ecr.ecr_scanning_disabled
+  ecrRepositoryPolicy:
+  - ecr.ecr_repo_public
+  elbLoggingEnabled:
+  - elb.no_access_logs
+  kmsKeyPolicy:
+  - kms.kms_key_exposed
+  kmsKeyRotation:
+  - kms.key_rotation_disabled
+  maxPasswordAge:
+  - iam.password_policy_expiration_threshold
+  minPasswordLength:
+  - iam.password_policy_minimum_length
+  openAllPortsProtocols:
+  - ec2.security_group_opens_all_ports_to_all
+  openDNS:
+  - ec2.security_group_opens_known_port_to_all
+  openFTP:
+  - ec2.security_group_opens_plaintext_port
+  openHTTP:
+  - ec2.security_group_opens_plaintext_port
+  openMongoDB:
+  - ec2.security_group_opens_known_port_to_all
+  openMySQL:
+  - ec2.security_group_opens_known_port_to_all
+  openOracle:
+  - ec2.security_group_opens_known_port_to_all
+  openPostgreSQL:
+  - ec2.security_group_opens_known_port_to_all
+  openRDP:
+  - ec2.security_group_opens_known_port_to_all
+  openSMTP:
+  - ec2.security_group_opens_known_port_to_all
+  openSSH:
+  - ec2.security_group_opens_known_port_to_all
+  openTelnet:
+  - ec2.security_group_opens_plaintext_port
+  overlappingSecurityGroups:
+  - ec2.ec2_overlapping_security_group
+  passwordExpiration:
+  - iam.password_policy_expiration_threshold
+  passwordRequiresLowercase:
+  - iam.password_policy_no_lowercase_required
+  passwordRequiresNumbers:
+  - iam.password_policy_no_numbers_required
+  passwordRequiresSymbols:
+  - iam.password_policy_no_symbol_required
+  passwordRequiresUppercase:
+  - iam.password_policy_no_uppercase_required
+  passwordReusePrevention:
+  - iam.password_policy_reuse_enabled
+  publicIpAddress:
+  - ec2.instance_with_public_ip
+  sqsPublicAccess:
+  - sqs.queue_world_policy
+  topicPolicies:
+  - sns.topic_world_policy
+  trustedCrossAccountRoles:
+  - iam.assume_role_policy_allows_all
+  unusedSecurityGroups:
+  - ec2.ec2_unused_security_group

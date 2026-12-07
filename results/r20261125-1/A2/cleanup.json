@@ -1,0 +1,31 @@
+{
+  "account_id": "908136806753",
+  "account_state": {
+    "ebs_default_encryption_enabled": false,
+    "password_policy_present": false
+  },
+  "checked_at": "2026-11-25T13:51:47Z",
+  "env": "A2",
+  "fixed_name_leftovers": [],
+  "is_empty": true,
+  "kms_pending_deletion": [
+    {
+      "detail": "tag cloudsecbench:run=r20261125-1",
+      "identifier": "arn:aws:kms:ap-southeast-2:908136806753:key/114474ff-687d-4729-96dc-42d06993e007",
+      "resource_type": "key",
+      "service": "kms",
+      "source": "kms_pending_deletion"
+    },
+    {
+      "detail": "tag cloudsecbench:run=r20261125-1",
+      "identifier": "arn:aws:kms:ap-southeast-2:908136806753:key/8817b42b-85df-4ab0-8626-bfc97eb1739c",
+      "resource_type": "key",
+      "service": "kms",
+      "source": "kms_pending_deletion"
+    }
+  ],
+  "region": "ap-southeast-2",
+  "run_id": "r20261125-1",
+  "schema": "cloudsecbench.cleanup/1",
+  "tagged_leftovers": []
+}

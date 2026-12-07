@@ -1,0 +1,6 @@
+run_id,track,tool,gt_id,scope,category,basis,in_gt,excluded_reason,na,checkable,outcome_a,outcome_b,miss_label,evidence_a,evidence_b
+r20261124-2,runtime,prowler,cloudtrail.no_log_file_validation,resource,logging_monitoring,cis,true,,false,true,TP,TN,,raw/prowler/prowler.ocsf.json#27,
+r20261124-2,runtime,prowler,ec2.security_group_opens_known_port_to_all,resource,network_exposure,cis,true,,false,true,TP,TN,,raw/prowler/prowler.ocsf.json#107;raw/prowler/prowler.ocsf.json#111;raw/prowler/prowler.ocsf.json#115;raw/prowler/prowler.ocsf.json#119;raw/prowler/prowler.ocsf.json#127;raw/prowler/prowler.ocsf.json#75;raw/prowler/prowler.ocsf.json#79;raw/prowler/prowler.ocsf.json#83,
+r20261124-2,runtime,prowler,kms.key_rotation_disabled,resource,key_management,cis,true,,false,true,TP,TN,,raw/prowler/prowler.ocsf.json#221,
+r20261124-2,runtime,prowler,s3.s3_public,resource,public_access,cis,true,,false,true,TP,TN,,raw/prowler/prowler.ocsf.json#247;raw/prowler/prowler.ocsf.json#259,
+r20261124-2,runtime,prowler,sns.topic_world_policy,resource,public_access,cis,true,,false,true,TP,TN,,raw/prowler/prowler.ocsf.json#272,

@@ -1,0 +1,159 @@
+{
+  "run_id": "r20261124-2",
+  "schema": "cloudsecbench.metrics/1",
+  "tracks": {
+    "runtime": {
+      "prowler": {
+        "by_category": {
+          "key_management": {
+            "checkable": 1,
+            "coverage": 1.0,
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 1,
+            "miss_labels": {
+              "no_rule": 0,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 1,
+            "tp": 1,
+            "tpr": 1.0,
+            "tpr_ci95": null,
+            "youden_j": 1.0
+          },
+          "logging_monitoring": {
+            "checkable": 1,
+            "coverage": 1.0,
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 1,
+            "miss_labels": {
+              "no_rule": 0,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 1,
+            "tp": 1,
+            "tpr": 1.0,
+            "tpr_ci95": null,
+            "youden_j": 1.0
+          },
+          "network_exposure": {
+            "checkable": 1,
+            "coverage": 1.0,
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 1,
+            "miss_labels": {
+              "no_rule": 0,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 1,
+            "tp": 1,
+            "tpr": 1.0,
+            "tpr_ci95": null,
+            "youden_j": 1.0
+          },
+          "public_access": {
+            "checkable": 2,
+            "coverage": 1.0,
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "fpr": 0.0,
+            "gt": 2,
+            "miss_labels": {
+              "no_rule": 0,
+              "rule_missed": 0,
+              "tool_error": 0
+            },
+            "na": 0,
+            "precision": 1.0,
+            "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+            "recall_app": 1.0,
+            "tn": 2,
+            "tp": 2,
+            "tpr": 1.0,
+            "tpr_ci95": null,
+            "youden_j": 1.0
+          }
+        },
+        "checkable": 5,
+        "coverage": 1.0,
+        "dropped_findings": {
+          "non_fail": 340,
+          "wrong_account": 0,
+          "wrong_region": 2
+        },
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "fpr": 0.0,
+        "gt": 5,
+        "miss_labels": {
+          "no_rule": 0,
+          "rule_missed": 0,
+          "tool_error": 0
+        },
+        "na": 0,
+        "precision": 1.0,
+        "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+        "recall_app": 1.0,
+        "subset_cis_fsbp": {
+          "checkable": 5,
+          "coverage": 1.0,
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0.0,
+          "gt": 5,
+          "miss_labels": {
+            "no_rule": 0,
+            "rule_missed": 0,
+            "tool_error": 0
+          },
+          "na": 0,
+          "precision": 1.0,
+          "precision_f1_note": "Computed against synthetic ENV A:ENV B ratio; interpret together with TPR/FPR/J.",
+          "recall_app": 1.0,
+          "tn": 5,
+          "tp": 5,
+          "tpr": 1.0,
+          "tpr_ci95": null,
+          "youden_j": 1.0
+        },
+        "tn": 5,
+        "tp": 5,
+        "tpr": 1.0,
+        "tpr_ci95": null,
+        "youden_j": 1.0
+      }
+    }
+  },
+  "warnings": [],
+  "yield": {
+    "candidates": 5,
+    "excluded": [],
+    "included": 5
+  }
+}

@@ -1,0 +1,27 @@
+{"detail": "findings=3929, errors=7, dropped_non_binary=38", "ended_at": "2026-11-26T02:47:23Z", "env": "baseline", "run_id": "r20261126-2", "started_at": "2026-11-26T02:45:58Z", "status": "ok", "step": "baseline", "tool": "steampipe"}
+{"detail": "enabled=47", "ended_at": "2026-11-26T02:47:43Z", "env": "A1", "run_id": "r20261126-2", "started_at": "2026-11-26T02:47:28Z", "status": "ok", "step": "plan", "tool": null}
+{"detail": "", "ended_at": "2026-11-26T02:49:00Z", "env": "A1", "run_id": "r20261126-2", "started_at": "2026-11-26T02:47:43Z", "status": "ok", "step": "apply", "tool": null}
+{"detail": "entries=47", "ended_at": "2026-11-26T02:49:05Z", "env": "A1", "run_id": "r20261126-2", "started_at": "2026-11-26T02:49:00Z", "status": "ok", "step": "index", "tool": null}
+{"detail": "total=47, errors=0", "ended_at": "2026-11-26T02:49:57Z", "env": "A1", "run_id": "r20261126-2", "started_at": "2026-11-26T02:49:10Z", "status": "ok", "step": "verify", "tool": null}
+{"detail": "seconds=600", "ended_at": "2026-11-26T02:59:57Z", "env": "A1", "run_id": "r20261126-2", "started_at": "2026-11-26T02:49:57Z", "status": "ok", "step": "wait", "tool": null}
+{"detail": "findings=4472, errors=8, dropped_non_binary=44", "ended_at": "2026-11-26T03:05:21Z", "env": "A1", "run_id": "r20261126-2", "started_at": "2026-11-26T03:00:01Z", "status": "ok", "step": "scan", "tool": "steampipe"}
+{"detail": "", "ended_at": "2026-11-26T03:06:19Z", "env": "A1", "run_id": "r20261126-2", "started_at": "2026-11-26T03:05:26Z", "status": "ok", "step": "destroy", "tool": null}
+{"detail": "is_empty=True", "ended_at": "2026-11-26T03:07:02Z", "env": "A1", "run_id": "r20261126-2", "started_at": "2026-11-26T03:06:20Z", "status": "ok", "step": "cleanup", "tool": null}
+{"detail": "enabled=3", "ended_at": "2026-11-26T03:07:21Z", "env": "A2", "run_id": "r20261126-2", "started_at": "2026-11-26T03:07:09Z", "status": "ok", "step": "plan", "tool": null}
+{"detail": "", "ended_at": "2026-11-26T03:07:30Z", "env": "A2", "run_id": "r20261126-2", "started_at": "2026-11-26T03:07:21Z", "status": "ok", "step": "apply", "tool": null}
+{"detail": "entries=3", "ended_at": "2026-11-26T03:07:35Z", "env": "A2", "run_id": "r20261126-2", "started_at": "2026-11-26T03:07:30Z", "status": "ok", "step": "index", "tool": null}
+{"detail": "total=3, errors=0", "ended_at": "2026-11-26T03:07:40Z", "env": "A2", "run_id": "r20261126-2", "started_at": "2026-11-26T03:07:37Z", "status": "ok", "step": "verify", "tool": null}
+{"detail": "seconds=600", "ended_at": "2026-11-26T03:17:40Z", "env": "A2", "run_id": "r20261126-2", "started_at": "2026-11-26T03:07:40Z", "status": "ok", "step": "wait", "tool": null}
+{"detail": "findings=3988, errors=7, dropped_non_binary=45", "ended_at": "2026-11-26T03:23:14Z", "env": "A2", "run_id": "r20261126-2", "started_at": "2026-11-26T03:17:44Z", "status": "ok", "step": "scan", "tool": "steampipe"}
+{"detail": "", "ended_at": "2026-11-26T03:23:36Z", "env": "A2", "run_id": "r20261126-2", "started_at": "2026-11-26T03:23:20Z", "status": "ok", "step": "destroy", "tool": null}
+{"detail": "is_empty=True", "ended_at": "2026-11-26T03:24:16Z", "env": "A2", "run_id": "r20261126-2", "started_at": "2026-11-26T03:23:37Z", "status": "ok", "step": "cleanup", "tool": null}
+{"detail": "enabled=50", "ended_at": "2026-11-26T03:24:34Z", "env": "B", "run_id": "r20261126-2", "started_at": "2026-11-26T03:24:21Z", "status": "ok", "step": "plan", "tool": null}
+{"detail": "", "ended_at": "2026-11-26T03:26:11Z", "env": "B", "run_id": "r20261126-2", "started_at": "2026-11-26T03:24:34Z", "status": "ok", "step": "apply", "tool": null}
+{"detail": "entries=50", "ended_at": "2026-11-26T03:26:16Z", "env": "B", "run_id": "r20261126-2", "started_at": "2026-11-26T03:26:11Z", "status": "ok", "step": "index", "tool": null}
+{"detail": "total=50, errors=0", "ended_at": "2026-11-26T03:27:14Z", "env": "B", "run_id": "r20261126-2", "started_at": "2026-11-26T03:26:18Z", "status": "ok", "step": "verify", "tool": null}
+{"detail": "seconds=600", "ended_at": "2026-11-26T03:37:14Z", "env": "B", "run_id": "r20261126-2", "started_at": "2026-11-26T03:27:14Z", "status": "ok", "step": "wait", "tool": null}
+{"detail": "findings=4692, errors=7, dropped_non_binary=59", "ended_at": "2026-11-26T03:42:53Z", "env": "B", "run_id": "r20261126-2", "started_at": "2026-11-26T03:37:20Z", "status": "ok", "step": "scan", "tool": "steampipe"}
+{"detail": "", "ended_at": "2026-11-26T03:43:55Z", "env": "B", "run_id": "r20261126-2", "started_at": "2026-11-26T03:42:57Z", "status": "ok", "step": "destroy", "tool": null}
+{"detail": "is_empty=True", "ended_at": "2026-11-26T03:44:40Z", "env": "B", "run_id": "r20261126-2", "started_at": "2026-11-26T03:43:57Z", "status": "ok", "step": "cleanup", "tool": null}
+{"detail": "outcomes=50", "ended_at": "2026-11-26T03:44:42Z", "env": null, "run_id": "r20261126-2", "started_at": "2026-11-26T03:44:41Z", "status": "ok", "step": "score", "tool": null}
+{"detail": "summary.md,report.html", "ended_at": "2026-11-26T03:44:42Z", "env": null, "run_id": "r20261126-2", "started_at": "2026-11-26T03:44:42Z", "status": "ok", "step": "report", "tool": null}

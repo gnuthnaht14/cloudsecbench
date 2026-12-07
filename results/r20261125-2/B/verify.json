@@ -1,0 +1,258 @@
+{
+  "checked_at": "2026-11-25T17:15:41Z",
+  "env": "B",
+  "results": {
+    "cloudtrail.no_data_logging": {
+      "error": null,
+      "function": "cloudtrail.s3_data_logging_is_disabled",
+      "value": false
+    },
+    "cloudtrail.no_log_file_validation": {
+      "error": null,
+      "function": "cloudtrail.log_file_validation_is_disabled",
+      "value": false
+    },
+    "cloudtrail.no_logging": {
+      "error": null,
+      "function": "cloudtrail.logging_is_disabled",
+      "value": false
+    },
+    "cloudtrail.not_configured": {
+      "error": null,
+      "function": "cloudtrail.trail_is_not_configured",
+      "value": false
+    },
+    "cloudwatch.alarm_without_actions": {
+      "error": null,
+      "function": "cloudwatch.alarm_has_no_actions",
+      "value": false
+    },
+    "config.config_recorder_not_configured": {
+      "error": null,
+      "function": "config.recorder_is_not_recording",
+      "value": false
+    },
+    "ebs.ebs_default_encryption_disabled": {
+      "error": null,
+      "function": "ebs.default_encryption_is_disabled",
+      "value": false
+    },
+    "ebs.ebs_snapshot_unencrypted": {
+      "error": null,
+      "function": "ebs.snapshot_is_unencrypted",
+      "value": false
+    },
+    "ebs.ebs_volume_unencrypted": {
+      "error": null,
+      "function": "ebs.volume_is_unencrypted",
+      "value": false
+    },
+    "ec2.ec2_overlapping_security_group": {
+      "error": null,
+      "function": "ec2.sg_has_overlapping_cidrs",
+      "value": false
+    },
+    "ec2.ec2_security_group_whitelists_unknown_cidrs": {
+      "error": null,
+      "function": "ec2.sg_whitelists_public_cidr",
+      "value": false
+    },
+    "ec2.ec2_unexpected_security_group": {
+      "error": null,
+      "function": "ec2.sg_has_zero_network_cidr",
+      "value": false
+    },
+    "ec2.ec2_unneeded_security_group": {
+      "error": null,
+      "function": "ec2.sg_has_loopback_cidr",
+      "value": false
+    },
+    "ec2.ec2_unused_security_group": {
+      "error": null,
+      "function": "ec2.sg_is_unused",
+      "value": false
+    },
+    "ec2.instance_with_public_ip": {
+      "error": null,
+      "function": "ec2.instance_has_public_ip",
+      "value": false
+    },
+    "ec2.instance_with_user_data_secrets": {
+      "error": null,
+      "function": "ec2.instance_has_user_data_secrets",
+      "value": false
+    },
+    "ec2.security_group_opens_all_ports_to_all": {
+      "error": null,
+      "function": "ec2.sg_opens_all_ports_to_all",
+      "value": false
+    },
+    "ec2.security_group_opens_all_ports_to_self": {
+      "error": null,
+      "function": "ec2.sg_opens_all_ports_to_self",
+      "value": false
+    },
+    "ec2.security_group_opens_icmp_to_all": {
+      "error": null,
+      "function": "ec2.sg_opens_icmp_to_all",
+      "value": false
+    },
+    "ec2.security_group_opens_known_port_to_all": {
+      "error": null,
+      "function": "ec2.sg_opens_known_port_to_all",
+      "value": false
+    },
+    "ec2.security_group_opens_plaintext_port": {
+      "error": null,
+      "function": "ec2.sg_opens_plaintext_port",
+      "value": false
+    },
+    "ec2.security_group_opens_port_range": {
+      "error": null,
+      "function": "ec2.sg_opens_port_range",
+      "value": false
+    },
+    "ec2.security_group_opens_port_to_all": {
+      "error": null,
+      "function": "ec2.sg_opens_port_to_all",
+      "value": false
+    },
+    "ec2.security_group_whitelists_aws": {
+      "error": null,
+      "function": "ec2.sg_whitelists_public_cidr",
+      "value": false
+    },
+    "ec2.security_group_whitelists_aws_ip_from_banned_region": {
+      "error": null,
+      "function": "ec2.sg_whitelists_public_cidr",
+      "value": false
+    },
+    "ecr.ecr_repo_public": {
+      "error": null,
+      "function": "ecr.repository_policy_is_public",
+      "value": false
+    },
+    "ecr.ecr_scanning_disabled": {
+      "error": null,
+      "function": "ecr.scan_on_push_is_disabled",
+      "value": false
+    },
+    "elb.no_access_logs": {
+      "error": null,
+      "function": "elb.access_logs_are_disabled",
+      "value": false
+    },
+    "glacier.glacier_public": {
+      "error": null,
+      "function": "s3.bucket_policy_is_public",
+      "value": false
+    },
+    "iam.admin_iam_policy": {
+      "error": null,
+      "function": "iam.managed_policy_is_admin",
+      "value": false
+    },
+    "iam.assume_role_no_mfa": {
+      "error": null,
+      "function": "iam.role_trust_missing_mfa",
+      "value": false
+    },
+    "iam.assume_role_policy_allows_all": {
+      "error": null,
+      "function": "iam.role_trust_allows_all",
+      "value": false
+    },
+    "iam.password_policy_expiration_threshold": {
+      "error": null,
+      "function": "iam.password_max_age_over_90",
+      "value": false
+    },
+    "iam.password_policy_minimum_length": {
+      "error": null,
+      "function": "iam.password_min_length_below_14",
+      "value": false
+    },
+    "iam.password_policy_no_lowercase_required": {
+      "error": null,
+      "function": "iam.password_no_lowercase",
+      "value": false
+    },
+    "iam.password_policy_no_numbers_required": {
+      "error": null,
+      "function": "iam.password_no_numbers",
+      "value": false
+    },
+    "iam.password_policy_no_symbol_required": {
+      "error": null,
+      "function": "iam.password_no_symbols",
+      "value": false
+    },
+    "iam.password_policy_no_uppercase_required": {
+      "error": null,
+      "function": "iam.password_no_uppercase",
+      "value": false
+    },
+    "iam.password_policy_reuse_enabled": {
+      "error": null,
+      "function": "iam.password_reuse_below_24",
+      "value": false
+    },
+    "kms.key_rotation_disabled": {
+      "error": null,
+      "function": "kms.key_rotation_is_disabled",
+      "value": false
+    },
+    "kms.kms_key_exposed": {
+      "error": null,
+      "function": "kms.key_policy_is_exposed",
+      "value": false
+    },
+    "s3.allow_cleartext": {
+      "error": null,
+      "function": "s3.allows_cleartext",
+      "value": false
+    },
+    "s3.no_logging": {
+      "error": null,
+      "function": "s3.logging_is_disabled",
+      "value": false
+    },
+    "s3.no_versioning": {
+      "error": null,
+      "function": "s3.versioning_is_disabled",
+      "value": false
+    },
+    "s3.s3_getobject_only": {
+      "error": null,
+      "function": "s3.bucket_policy_is_public",
+      "value": false
+    },
+    "s3.s3_public": {
+      "error": null,
+      "function": "s3.bucket_policy_is_public",
+      "value": false
+    },
+    "s3.website_enabled": {
+      "error": null,
+      "function": "s3.website_is_enabled",
+      "value": false
+    },
+    "ses.identity_world_policy": {
+      "error": null,
+      "function": "ses.identity_policy_is_world_accessible",
+      "value": false
+    },
+    "sns.topic_world_policy": {
+      "error": null,
+      "function": "sns.topic_policy_is_world_accessible",
+      "value": false
+    },
+    "sqs.queue_world_policy": {
+      "error": null,
+      "function": "sqs.queue_policy_is_world_accessible",
+      "value": false
+    }
+  },
+  "run_id": "r20261125-2",
+  "schema": "cloudsecbench.verify/1"
+}

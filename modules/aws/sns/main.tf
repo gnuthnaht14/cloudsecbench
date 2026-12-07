@@ -8,7 +8,7 @@ resource "aws_sns_topic_policy" "main-policy" {
   arn = aws_sns_topic.main[0].arn
 
   policy = data.aws_iam_policy_document.sns-topic-policy[0].json
-  count = var.topic_world_policy ? 1 : 0
+  count  = var.topic_world_policy ? 1 : 0
 }
 
 

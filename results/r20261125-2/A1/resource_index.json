@@ -1,0 +1,641 @@
+{
+  "account_id": "908136806753",
+  "created_at": "2026-11-25T15:59:30Z",
+  "entries": {
+    "cloudtrail.no_data_logging": {
+      "resources": [
+        {
+          "arn": "arn:aws:cloudtrail:ap-southeast-2:908136806753:trail/sadcloud",
+          "ids": [
+            "arn:aws:cloudtrail:ap-southeast-2:908136806753:trail/sadcloud",
+            "sadcloud"
+          ],
+          "tf_address": "module.cloudtrail.aws_cloudtrail.main[0]",
+          "tf_type": "aws_cloudtrail"
+        }
+      ],
+      "scope": "account"
+    },
+    "cloudtrail.no_log_file_validation": {
+      "resources": [
+        {
+          "arn": "arn:aws:cloudtrail:ap-southeast-2:908136806753:trail/sadcloud",
+          "ids": [
+            "arn:aws:cloudtrail:ap-southeast-2:908136806753:trail/sadcloud",
+            "sadcloud"
+          ],
+          "tf_address": "module.cloudtrail.aws_cloudtrail.main[0]",
+          "tf_type": "aws_cloudtrail"
+        }
+      ],
+      "scope": "resource"
+    },
+    "cloudtrail.no_logging": {
+      "resources": [
+        {
+          "arn": "arn:aws:cloudtrail:ap-southeast-2:908136806753:trail/sadcloud",
+          "ids": [
+            "arn:aws:cloudtrail:ap-southeast-2:908136806753:trail/sadcloud",
+            "sadcloud"
+          ],
+          "tf_address": "module.cloudtrail.aws_cloudtrail.main[0]",
+          "tf_type": "aws_cloudtrail"
+        }
+      ],
+      "scope": "account"
+    },
+    "cloudwatch.alarm_without_actions": {
+      "resources": [
+        {
+          "arn": "arn:aws:cloudwatch:ap-southeast-2:908136806753:alarm:sadcloud-cloudwatch",
+          "ids": [
+            "sadcloud-cloudwatch"
+          ],
+          "tf_address": "module.cloudwatch.aws_cloudwatch_metric_alarm.main[0]",
+          "tf_type": "aws_cloudwatch_metric_alarm"
+        }
+      ],
+      "scope": "resource"
+    },
+    "ebs.ebs_default_encryption_disabled": {
+      "resources": [
+        {
+          "arn": null,
+          "ids": [
+            "terraform-20261125155743280700000003"
+          ],
+          "tf_address": "module.ebs.aws_ebs_encryption_by_default.main[0]",
+          "tf_type": "aws_ebs_encryption_by_default"
+        }
+      ],
+      "scope": "account"
+    },
+    "ebs.ebs_snapshot_unencrypted": {
+      "resources": [
+        {
+          "arn": "arn:aws:ec2:ap-southeast-2::snapshot/snap-08f37e03fa51fed3d",
+          "ids": [
+            "snap-08f37e03fa51fed3d"
+          ],
+          "tf_address": "module.ebs.aws_ebs_snapshot.main_snapshot[0]",
+          "tf_type": "aws_ebs_snapshot"
+        }
+      ],
+      "scope": "resource"
+    },
+    "ebs.ebs_volume_unencrypted": {
+      "resources": [
+        {
+          "arn": "arn:aws:ec2:ap-southeast-2:908136806753:volume/vol-0109c35d3d7ae6c03",
+          "ids": [
+            "vol-0109c35d3d7ae6c03"
+          ],
+          "tf_address": "module.ebs.aws_ebs_volume.main[0]",
+          "tf_type": "aws_ebs_volume"
+        }
+      ],
+      "scope": "resource"
+    },
+    "ec2.ec2_overlapping_security_group": {
+      "resources": [
+        {
+          "arn": "arn:aws:ec2:ap-southeast-2:908136806753:security-group/sg-0c2e118c4e90e813b",
+          "ids": [
+            "sg-0c2e118c4e90e813b",
+            "sadcloud-ec2-overlapping_security_group"
+          ],
+          "tf_address": "module.ec2.aws_security_group.overlapping_security_group[0]",
+          "tf_type": "aws_security_group"
+        }
+      ],
+      "scope": "resource"
+    },
+    "ec2.ec2_security_group_whitelists_unknown_cidrs": {
+      "resources": [
+        {
+          "arn": "arn:aws:ec2:ap-southeast-2:908136806753:security-group/sg-0bd3ed7c48e2346af",
+          "ids": [
+            "sg-0bd3ed7c48e2346af",
+            "sadcloud-ec2-whitelists_unknown_cidrs"
+          ],
+          "tf_address": "module.ec2.aws_security_group.whitelists_unknown_cidrs[0]",
+          "tf_type": "aws_security_group"
+        }
+      ],
+      "scope": "resource"
+    },
+    "ec2.ec2_unexpected_security_group": {
+      "resources": [
+        {
+          "arn": "arn:aws:ec2:ap-southeast-2:908136806753:security-group/sg-07a488b51ba902874",
+          "ids": [
+            "sg-07a488b51ba902874",
+            "sadcloud-ec2-unexpected_security_group"
+          ],
+          "tf_address": "module.ec2.aws_security_group.unexpected_security_group[0]",
+          "tf_type": "aws_security_group"
+        }
+      ],
+      "scope": "resource"
+    },
+    "ec2.ec2_unneeded_security_group": {
+      "resources": [
+        {
+          "arn": "arn:aws:ec2:ap-southeast-2:908136806753:security-group/sg-0dd33594ba126791c",
+          "ids": [
+            "sg-0dd33594ba126791c",
+            "sadcloud-ec2-unneeded_security_group"
+          ],
+          "tf_address": "module.ec2.aws_security_group.unneeded_security_group[0]",
+          "tf_type": "aws_security_group"
+        }
+      ],
+      "scope": "resource"
+    },
+    "ec2.ec2_unused_security_group": {
+      "resources": [
+        {
+          "arn": "arn:aws:ec2:ap-southeast-2:908136806753:security-group/sg-0a5a7ff77cc97cc3e",
+          "ids": [
+            "sg-0a5a7ff77cc97cc3e",
+            "sadcloud-ec2-unused_security_group"
+          ],
+          "tf_address": "module.ec2.aws_security_group.unused_security_group[0]",
+          "tf_type": "aws_security_group"
+        }
+      ],
+      "scope": "resource"
+    },
+    "ec2.instance_with_public_ip": {
+      "resources": [
+        {
+          "arn": "arn:aws:ec2:ap-southeast-2:908136806753:instance/i-04abc72ce2377fbfc",
+          "ids": [
+            "i-04abc72ce2377fbfc"
+          ],
+          "tf_address": "module.ec2.aws_instance.main[0]",
+          "tf_type": "aws_instance"
+        }
+      ],
+      "scope": "resource"
+    },
+    "ec2.instance_with_user_data_secrets": {
+      "resources": [
+        {
+          "arn": "arn:aws:ec2:ap-southeast-2:908136806753:instance/i-04abc72ce2377fbfc",
+          "ids": [
+            "i-04abc72ce2377fbfc"
+          ],
+          "tf_address": "module.ec2.aws_instance.main[0]",
+          "tf_type": "aws_instance"
+        }
+      ],
+      "scope": "resource"
+    },
+    "ec2.security_group_opens_all_ports_to_all": {
+      "resources": [
+        {
+          "arn": "arn:aws:ec2:ap-southeast-2:908136806753:security-group/sg-0f528ed5a7c957963",
+          "ids": [
+            "sg-0f528ed5a7c957963",
+            "sadcloud-ec2-all_ports_to_all"
+          ],
+          "tf_address": "module.ec2.aws_security_group.all_ports_to_all[0]",
+          "tf_type": "aws_security_group"
+        }
+      ],
+      "scope": "resource"
+    },
+    "ec2.security_group_opens_all_ports_to_self": {
+      "resources": [
+        {
+          "arn": "arn:aws:ec2:ap-southeast-2:908136806753:security-group/sg-0d2131b043cabea75",
+          "ids": [
+            "sg-0d2131b043cabea75",
+            "sadcloud-ec2-all_ports_to_self"
+          ],
+          "tf_address": "module.ec2.aws_security_group.all_ports_to_self[0]",
+          "tf_type": "aws_security_group"
+        }
+      ],
+      "scope": "resource"
+    },
+    "ec2.security_group_opens_icmp_to_all": {
+      "resources": [
+        {
+          "arn": "arn:aws:ec2:ap-southeast-2:908136806753:security-group/sg-01e1f58d4c789ef89",
+          "ids": [
+            "sg-01e1f58d4c789ef89",
+            "sadcloud-ec2-icmp_to_all"
+          ],
+          "tf_address": "module.ec2.aws_security_group.icmp_to_all[0]",
+          "tf_type": "aws_security_group"
+        }
+      ],
+      "scope": "resource"
+    },
+    "ec2.security_group_opens_known_port_to_all": {
+      "resources": [
+        {
+          "arn": "arn:aws:ec2:ap-southeast-2:908136806753:security-group/sg-0c9a6376d7ef9a1b7",
+          "ids": [
+            "sg-0c9a6376d7ef9a1b7",
+            "sadcloud-ec2-known_port_to_all"
+          ],
+          "tf_address": "module.ec2.aws_security_group.known_port_to_all[0]",
+          "tf_type": "aws_security_group"
+        }
+      ],
+      "scope": "resource"
+    },
+    "ec2.security_group_opens_plaintext_port": {
+      "resources": [
+        {
+          "arn": "arn:aws:ec2:ap-southeast-2:908136806753:security-group/sg-01d37a6808e55c3bd",
+          "ids": [
+            "sg-01d37a6808e55c3bd",
+            "sadcloud-ec2-opens_plaintext_port"
+          ],
+          "tf_address": "module.ec2.aws_security_group.opens_plaintext_port[0]",
+          "tf_type": "aws_security_group"
+        }
+      ],
+      "scope": "resource"
+    },
+    "ec2.security_group_opens_port_range": {
+      "resources": [
+        {
+          "arn": "arn:aws:ec2:ap-southeast-2:908136806753:security-group/sg-0bc96ea68ef2910f2",
+          "ids": [
+            "sg-0bc96ea68ef2910f2",
+            "sadcloud-ec2-opens_port_range"
+          ],
+          "tf_address": "module.ec2.aws_security_group.opens_port_range[0]",
+          "tf_type": "aws_security_group"
+        }
+      ],
+      "scope": "resource"
+    },
+    "ec2.security_group_opens_port_to_all": {
+      "resources": [
+        {
+          "arn": "arn:aws:ec2:ap-southeast-2:908136806753:security-group/sg-0c960a2947c16ae74",
+          "ids": [
+            "sg-0c960a2947c16ae74",
+            "sadcloud-ec2-opens_port_to_all"
+          ],
+          "tf_address": "module.ec2.aws_security_group.opens_port_to_all[0]",
+          "tf_type": "aws_security_group"
+        }
+      ],
+      "scope": "resource"
+    },
+    "ec2.security_group_whitelists_aws": {
+      "resources": [
+        {
+          "arn": "arn:aws:ec2:ap-southeast-2:908136806753:security-group/sg-0738e1b8f51ad6c0a",
+          "ids": [
+            "sg-0738e1b8f51ad6c0a",
+            "sadcloud-ec2-whitelists_aws"
+          ],
+          "tf_address": "module.ec2.aws_security_group.whitelists_aws[0]",
+          "tf_type": "aws_security_group"
+        }
+      ],
+      "scope": "resource"
+    },
+    "ec2.security_group_whitelists_aws_ip_from_banned_region": {
+      "resources": [
+        {
+          "arn": "arn:aws:ec2:ap-southeast-2:908136806753:security-group/sg-02d426644b718e4cb",
+          "ids": [
+            "sg-02d426644b718e4cb",
+            "sadcloud-ec2-whitelists_aws_ip_from_banned_region"
+          ],
+          "tf_address": "module.ec2.aws_security_group.whitelists_aws_ip_from_banned_region[0]",
+          "tf_type": "aws_security_group"
+        }
+      ],
+      "scope": "resource"
+    },
+    "ecr.ecr_repo_public": {
+      "resources": [
+        {
+          "arn": "arn:aws:ecr:ap-southeast-2:908136806753:repository/sadcloud",
+          "ids": [
+            "sadcloud"
+          ],
+          "tf_address": "module.ecr.aws_ecr_repository.main[0]",
+          "tf_type": "aws_ecr_repository"
+        }
+      ],
+      "scope": "resource"
+    },
+    "ecr.ecr_scanning_disabled": {
+      "resources": [
+        {
+          "arn": "arn:aws:ecr:ap-southeast-2:908136806753:repository/sadcloud",
+          "ids": [
+            "sadcloud"
+          ],
+          "tf_address": "module.ecr.aws_ecr_repository.main[0]",
+          "tf_type": "aws_ecr_repository"
+        }
+      ],
+      "scope": "resource"
+    },
+    "elb.no_access_logs": {
+      "resources": [
+        {
+          "arn": "arn:aws:elasticloadbalancing:ap-southeast-2:908136806753:loadbalancer/sadcloud-elb",
+          "ids": [
+            "sadcloud-elb"
+          ],
+          "tf_address": "module.elb.aws_elb.main[0]",
+          "tf_type": "aws_elb"
+        }
+      ],
+      "scope": "resource"
+    },
+    "glacier.glacier_public": {
+      "resources": [
+        {
+          "arn": "arn:aws:s3:::sadcloud-public-glacier-908136806753-ap-southeast-2",
+          "ids": [
+            "sadcloud-public-glacier-908136806753-ap-southeast-2"
+          ],
+          "tf_address": "module.glacier.aws_s3_bucket.glacier_bucket[0]",
+          "tf_type": "aws_s3_bucket"
+        }
+      ],
+      "scope": "resource"
+    },
+    "iam.admin_iam_policy": {
+      "resources": [
+        {
+          "arn": "arn:aws:iam::908136806753:policy/wildcard_IAM_policy20261125155746592300000005",
+          "ids": [
+            "arn:aws:iam::908136806753:policy/wildcard_IAM_policy20261125155746592300000005",
+            "wildcard_IAM_policy20261125155746592300000005"
+          ],
+          "tf_address": "module.iam.aws_iam_policy.policy[0]",
+          "tf_type": "aws_iam_policy"
+        }
+      ],
+      "scope": "resource"
+    },
+    "iam.assume_role_policy_allows_all": {
+      "resources": [
+        {
+          "arn": "arn:aws:iam::908136806753:role/terraform-20261125155742261000000001",
+          "ids": [
+            "terraform-20261125155742261000000001"
+          ],
+          "tf_address": "module.iam.aws_iam_role.allow_all[0]",
+          "tf_type": "aws_iam_role"
+        }
+      ],
+      "scope": "resource"
+    },
+    "iam.password_policy_expiration_threshold": {
+      "resources": [
+        {
+          "arn": null,
+          "ids": [
+            "iam-account-password-policy"
+          ],
+          "tf_address": "module.iam.aws_iam_account_password_policy.main[0]",
+          "tf_type": "aws_iam_account_password_policy"
+        }
+      ],
+      "scope": "account"
+    },
+    "iam.password_policy_minimum_length": {
+      "resources": [
+        {
+          "arn": null,
+          "ids": [
+            "iam-account-password-policy"
+          ],
+          "tf_address": "module.iam.aws_iam_account_password_policy.main[0]",
+          "tf_type": "aws_iam_account_password_policy"
+        }
+      ],
+      "scope": "account"
+    },
+    "iam.password_policy_no_lowercase_required": {
+      "resources": [
+        {
+          "arn": null,
+          "ids": [
+            "iam-account-password-policy"
+          ],
+          "tf_address": "module.iam.aws_iam_account_password_policy.main[0]",
+          "tf_type": "aws_iam_account_password_policy"
+        }
+      ],
+      "scope": "account"
+    },
+    "iam.password_policy_no_numbers_required": {
+      "resources": [
+        {
+          "arn": null,
+          "ids": [
+            "iam-account-password-policy"
+          ],
+          "tf_address": "module.iam.aws_iam_account_password_policy.main[0]",
+          "tf_type": "aws_iam_account_password_policy"
+        }
+      ],
+      "scope": "account"
+    },
+    "iam.password_policy_no_symbol_required": {
+      "resources": [
+        {
+          "arn": null,
+          "ids": [
+            "iam-account-password-policy"
+          ],
+          "tf_address": "module.iam.aws_iam_account_password_policy.main[0]",
+          "tf_type": "aws_iam_account_password_policy"
+        }
+      ],
+      "scope": "account"
+    },
+    "iam.password_policy_no_uppercase_required": {
+      "resources": [
+        {
+          "arn": null,
+          "ids": [
+            "iam-account-password-policy"
+          ],
+          "tf_address": "module.iam.aws_iam_account_password_policy.main[0]",
+          "tf_type": "aws_iam_account_password_policy"
+        }
+      ],
+      "scope": "account"
+    },
+    "iam.password_policy_reuse_enabled": {
+      "resources": [
+        {
+          "arn": null,
+          "ids": [
+            "iam-account-password-policy"
+          ],
+          "tf_address": "module.iam.aws_iam_account_password_policy.main[0]",
+          "tf_type": "aws_iam_account_password_policy"
+        }
+      ],
+      "scope": "account"
+    },
+    "kms.key_rotation_disabled": {
+      "resources": [
+        {
+          "arn": "arn:aws:kms:ap-southeast-2:908136806753:key/41e8fad9-671e-435a-89e9-13a13a2a846d",
+          "ids": [
+            "41e8fad9-671e-435a-89e9-13a13a2a846d"
+          ],
+          "tf_address": "module.kms.aws_kms_key.main[0]",
+          "tf_type": "aws_kms_key"
+        }
+      ],
+      "scope": "resource"
+    },
+    "kms.kms_key_exposed": {
+      "resources": [
+        {
+          "arn": "arn:aws:kms:ap-southeast-2:908136806753:key/07cb7d03-42b3-48cc-8d4f-06cef088e75f",
+          "ids": [
+            "07cb7d03-42b3-48cc-8d4f-06cef088e75f"
+          ],
+          "tf_address": "module.kms.aws_kms_key.exposed[0]",
+          "tf_type": "aws_kms_key"
+        }
+      ],
+      "scope": "resource"
+    },
+    "s3.allow_cleartext": {
+      "resources": [
+        {
+          "arn": "arn:aws:s3:::sadcloud20261125155746739600000006",
+          "ids": [
+            "sadcloud20261125155746739600000006"
+          ],
+          "tf_address": "module.s3.aws_s3_bucket.main[0]",
+          "tf_type": "aws_s3_bucket"
+        }
+      ],
+      "scope": "resource"
+    },
+    "s3.no_logging": {
+      "resources": [
+        {
+          "arn": "arn:aws:s3:::sadcloud20261125155746739600000006",
+          "ids": [
+            "sadcloud20261125155746739600000006"
+          ],
+          "tf_address": "module.s3.aws_s3_bucket.main[0]",
+          "tf_type": "aws_s3_bucket"
+        }
+      ],
+      "scope": "resource"
+    },
+    "s3.no_versioning": {
+      "resources": [
+        {
+          "arn": "arn:aws:s3:::sadcloud20261125155746739600000006",
+          "ids": [
+            "sadcloud20261125155746739600000006"
+          ],
+          "tf_address": "module.s3.aws_s3_bucket.main[0]",
+          "tf_type": "aws_s3_bucket"
+        }
+      ],
+      "scope": "resource"
+    },
+    "s3.s3_getobject_only": {
+      "resources": [
+        {
+          "arn": "arn:aws:s3:::sadcloudhetonlys320261125155748030500000008",
+          "ids": [
+            "sadcloudhetonlys320261125155748030500000008"
+          ],
+          "tf_address": "module.s3.aws_s3_bucket.getonly[0]",
+          "tf_type": "aws_s3_bucket"
+        }
+      ],
+      "scope": "resource"
+    },
+    "s3.s3_public": {
+      "resources": [
+        {
+          "arn": "arn:aws:s3:::sadcloudhetonlys320261125155747310100000007",
+          "ids": [
+            "sadcloudhetonlys320261125155747310100000007"
+          ],
+          "tf_address": "module.s3.aws_s3_bucket.public[0]",
+          "tf_type": "aws_s3_bucket"
+        }
+      ],
+      "scope": "resource"
+    },
+    "s3.website_enabled": {
+      "resources": [
+        {
+          "arn": "arn:aws:s3:::sadcloud20261125155746739600000006",
+          "ids": [
+            "sadcloud20261125155746739600000006"
+          ],
+          "tf_address": "module.s3.aws_s3_bucket.main[0]",
+          "tf_type": "aws_s3_bucket"
+        }
+      ],
+      "scope": "resource"
+    },
+    "ses.identity_world_policy": {
+      "resources": [
+        {
+          "arn": "arn:aws:ses:ap-southeast-2:908136806753:identity/example.com",
+          "ids": [
+            "example.com"
+          ],
+          "tf_address": "module.ses.aws_ses_domain_identity.main[0]",
+          "tf_type": "aws_ses_domain_identity"
+        }
+      ],
+      "scope": "resource"
+    },
+    "sns.topic_world_policy": {
+      "resources": [
+        {
+          "arn": "arn:aws:sns:ap-southeast-2:908136806753:sadcloud",
+          "ids": [
+            "arn:aws:sns:ap-southeast-2:908136806753:sadcloud",
+            "sadcloud"
+          ],
+          "tf_address": "module.sns.aws_sns_topic.main[0]",
+          "tf_type": "aws_sns_topic"
+        }
+      ],
+      "scope": "resource"
+    },
+    "sqs.queue_world_policy": {
+      "resources": [
+        {
+          "arn": "arn:aws:sqs:ap-southeast-2:908136806753:sadcloud",
+          "ids": [
+            "https://sqs.ap-southeast-2.amazonaws.com/908136806753/sadcloud",
+            "sadcloud"
+          ],
+          "tf_address": "module.sqs.aws_sqs_queue.main[0]",
+          "tf_type": "aws_sqs_queue"
+        }
+      ],
+      "scope": "resource"
+    }
+  },
+  "env": "A1",
+  "region": "ap-southeast-2",
+  "run_id": "r20261125-2",
+  "schema": "cloudsecbench.resource_index/1"
+}

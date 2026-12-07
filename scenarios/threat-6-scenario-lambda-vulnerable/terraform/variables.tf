@@ -1,6 +1,7 @@
 variable "profile" {
-  description = "The AWS profile to use."
+  description = "AWS CLI profile used by the destroy-time cleanup hook. Leave empty to use the default credential chain."
   type        = string
+  default     = ""
 }
 
 variable "region" {
@@ -12,11 +13,6 @@ variable "region" {
 variable "cgid" {
   description = "CGID variable for unique naming."
   type        = string
-}
-
-variable "whitelist" {
-  description = "User's public IP address(es)."
-  type        = list(string)
 }
 
 variable "stack-name" {

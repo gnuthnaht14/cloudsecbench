@@ -1,5 +1,5 @@
 resource "aws_kms_key" "main" {
-  description             = "sadcloud key"
+  description         = "sadcloud key"
   enable_key_rotation = !var.key_rotation_disabled
 
   count = var.key_rotation_disabled ? 1 : 0
@@ -13,7 +13,7 @@ resource "aws_kms_alias" "main" {
 }
 
 resource "aws_kms_key" "exposed" {
-  description             = "sadcloud key"
+  description         = "sadcloud key"
   enable_key_rotation = true
 
   count = var.kms_key_exposed ? 1 : 0

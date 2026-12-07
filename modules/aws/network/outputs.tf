@@ -23,3 +23,15 @@ output "subnet_cidr" {
   description = "CIDR of created subnet"
   value       = length(aws_vpc.main) > 0 ? aws_vpc.main[0].id : null
 }
+
+output "resource_count" {
+  value = (
+    length(aws_vpc.main) +
+    length(aws_subnet.main) +
+    length(aws_subnet.secondary) +
+    length(aws_internet_gateway.main) +
+    length(aws_route_table.main) +
+    length(aws_route_table_association.main) +
+    length(aws_route_table_association.secondary)
+  )
+}

@@ -28,7 +28,7 @@ resource "aws_iam_user_policy" "standard_user" {
         Sid      = ""
         Effect   = "Allow"
         Action   = "sts:AssumeRole"
-        Resource = "arn:aws:iam::940877411605:role/lambda-invoker*"
+        Resource = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/lambda-invoker*"
       },
       {
         Sid    = ""

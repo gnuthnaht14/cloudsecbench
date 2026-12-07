@@ -1,0 +1,6 @@
+# Copy this file to provider.tf and edit it for your lab account.
+# provider.tf is gitignored so real credentials/profile names are not committed.
+provider "aws" {
+  region = "us-east-1"
+  # profile = "my-lab-profile"
+}

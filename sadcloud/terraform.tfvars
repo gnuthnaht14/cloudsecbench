@@ -1,31 +1,25 @@
-all_ec2_findings              = true
-all_ses_findings              = true
-all_s3_findings               = true
+enabled_findings = []
+all_findings     = false
 
-all_iam_findings              = true
-all_cloudtrail_findings       = true
-all_kms_findings              = true
-all_config_findings           = true
-all_cloudwatch_findings       = true
-all_sns_findings              = true
-all_sqs_findings              = true
-
-all_cloudformation_findings   = true
-all_elasticsearch_findings    = true
-
-all_redshift_findings         = true
-all_eks_findings              = true
-all_lightsail_findings        = true
-all_rds_findings              = true
-
-all_ebs_findings              = true
-all_ecr_findings              = true
-all_glacier_findings          = true
-all_elb_findings              = true
-all_elbv2_findings            = true
-all_acm_findings              = false
-
-
-#all_lambda_findings           = true
-#all_dynamodb_findings         = true
-#all_cloudfront_findings       = true
+all_acm_findings            = false
+all_cloudformation_findings = false
+all_cloudtrail_findings     = false
+all_cloudwatch_findings     = false
+all_config_findings         = false
+all_ebs_findings            = false
+all_ec2_findings            = false
+all_ecr_findings            = false
+all_eks_findings            = false
+all_elasticsearch_findings  = false
+all_elb_findings            = false
+all_elbv2_findings          = false
+all_glacier_findings        = false
+all_iam_findings            = false
+all_kms_findings            = false
+all_lightsail_findings      = false
+all_rds_findings            = false
+all_redshift_findings       = false
+all_s3_findings             = false
+all_ses_findings            = false
+all_sns_findings            = false
+all_sqs_findings            = false

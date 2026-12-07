@@ -1,0 +1,20 @@
+{
+  "boto3": "1.43.78",
+  "providers": {
+    "aws": "5.100.0",
+    "random": "3.9.1",
+    "time": "0.14.2"
+  },
+  "python": "3.12.13",
+  "run_id": "r20261125-1",
+  "schema": "cloudsecbench.versions/1",
+  "terraform": "1.15.8",
+  "tools": {
+    "checkov": "3.4.11",
+    "cloudsploit": "cf9cd42d",
+    "prowler": "5.48.0",
+    "scoutsuite": "5.14.0",
+    "steampipe": "2.5.1",
+    "trivy": "0.76.2"
+  }
+}

@@ -1,4 +1,7 @@
-.terraform*
+.terraform/
+.terraform/**
+# Keep the provider lock file so installs are reproducible across machines.
+!.terraform.lock.hcl
 terraform.tfstate*
 *.tfstate
 *.tfstate.*
@@ -6,6 +9,7 @@ terraform.tfstate*
 
 # Provider config (may contain credentials)
 **/provider.tf
+**/providers.tf
 
 # Variable files that may contain sensitive data
 *.auto.tfvars
@@ -13,7 +17,6 @@ terraform.tfstate*
 
 # Terraform plan files
 *.tfplan
-README*
 
 # Cleanup & helper scripts
 cleanup*.ps1
@@ -22,3 +25,26 @@ verify-*.ps1
 *-test.tfvars
 plan-help.txt
 noteFix.txt
+
+# Windows "Mark of the Web" alternate-data-stream junk files
+*:Zone.Identifier
+*Zone.Identifier
+
+# Python bytecode and test cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Benchmark run raw outputs and Terraform plans
+results/*/baseline/raw/
+results/*/*/raw/
+results/*/*/plan.json
+
+# Local drafts, documents, and export archives
+*.pdf
+/*.zip
+thesis*/
+sample_thesis/
+output/
+review/
+tmp/

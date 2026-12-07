@@ -8,12 +8,12 @@ variable "name" {
 
 variable "vpc_id" {
   description = "ID of created VPC"
-  default = "default_vpc_id"
+  default     = "default_vpc_id"
 }
 
 variable "main_subnet_id" {
   description = "ID of created VPC"
-  default = "default_main_subnet_id"
+  default     = "default_main_subnet_id"
 }
 
 ############## Findings ##############

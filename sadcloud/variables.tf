@@ -1,3 +1,46 @@
+variable "aws_region" {
+  description = "AWS region for this run (no hardcoded default)"
+  type        = string
+
+  validation {
+    condition     = length(trimspace(var.aws_region)) > 0
+    error_message = "aws_region must be a non-empty AWS region name."
+  }
+}
+
+variable "env" {
+  description = "CloudSecBench ENV A variant (A1 or A2)"
+  type        = string
+  default     = "A1"
+
+  validation {
+    condition     = contains(["A1", "A2"], var.env)
+    error_message = "env must be A1 or A2."
+  }
+}
+
+variable "run_id" {
+  description = "CloudSecBench run identifier for default_tags"
+  type        = string
+  default     = "dev"
+
+  validation {
+    condition     = length(trimspace(var.run_id)) > 0
+    error_message = "run_id must be non-empty."
+  }
+}
+
+variable "enabled_findings" {
+  description = "List of ground-truth IDs (<module>.<variable>) to enable"
+  type        = list(string)
+  default     = []
+
+  validation {
+    condition     = alltrue([for id in var.enabled_findings : can(regex("^[a-z0-9_]+\\.[a-z0-9_]+$", id))])
+    error_message = "Every enabled_findings entry must match ^[a-z0-9_]+\\.[a-z0-9_]+$."
+  }
+}
+
 variable "all_findings" {
   description = "enable all findings"
   type        = bool

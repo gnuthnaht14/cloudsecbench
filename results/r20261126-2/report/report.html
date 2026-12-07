@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CloudSecBench Report - r20261126-2</title>
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;max-width:1040px;margin:2rem auto;padding:0 1rem;color:#0f172a;line-height:1.5}
+h1,h2{border-bottom:1px solid #e2e8f0;padding-bottom:.3rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.9rem}
+th,td{border:1px solid #cbd5e1;padding:.4rem .6rem;text-align:left}
+th{background:#f8fafc}
+.note{color:#475569;font-size:.85rem}
+.chart{margin:1rem 0;padding:.75rem;border:1px solid #e2e8f0;border-radius:6px;background:#fff}
+pre{background:#f8fafc;border:1px solid #e2e8f0;padding:.75rem;overflow-x:auto;font-size:.82rem}
+</style>
+</head>
+<body>
+<h1>CloudSecBench Run Report: r20261126-2</h1>
+<p><strong>Purpose:</strong> <code>main</code> | <strong>Region:</strong> <code>ap-southeast-2</code></p>
+<h2>RQ1: Detection Performance</h2>
+<table><thead><tr><th>Track</th><th>Tool</th><th>|GT_t|</th><th>TPR (All)</th><th>Wilson 95% CI</th><th>TPR (cis+fsbp)</th><th>FPR</th><th>Youden J</th><th>Macro TPR</th><th>Precision*</th><th>F1*</th></tr></thead>
+<tbody><tr><td>runtime</td><td>steampipe</td><td>50</td><td>0.560</td><td>[0.423, 0.688]</td><td>0.655</td><td>0.027</td><td>0.533</td><td>0.732</td><td>0.966</td><td>0.709</td></tr></tbody></table>
+<p class="note">*Precision and F1 depend on the synthetic ENV A:ENV B ratio and should be interpreted alongside TPR/FPR/J.</p>
+<div class="chart"><strong>RQ1 Visual: TPR (blue, with Wilson 95% CI) &amp; FPR (red)</strong><br>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 80" width="100%" style="max-width:720px;font-family:sans-serif;font-size:12px;">
+<line x1="175" y1="16" x2="175" y2="64" stroke="#64748b"/>
+<line x1="595" y1="16" x2="595" y2="64" stroke="#cbd5e1" stroke-dasharray="3,3"/>
+<text x="167" y="34" text-anchor="end" fill="#0f172a">runtime/steampipe</text>
+<rect x="175" y="22" width="235.2" height="12" fill="#2563eb" rx="2"/>
+<line x1="352.7" y1="28" x2="464.1" y2="28" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="352.7" y1="25" x2="352.7" y2="31" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="464.1" y1="25" x2="464.1" y2="31" stroke="#0f172a" stroke-width="1.5"/>
+<rect x="175" y="38" width="11.4" height="10" fill="#dc2626" rx="2"/>
+<text x="605" y="36" fill="#334155">TPR=0.56, FPR=0.03</text>
+</svg>
+</div>
+<h2>RQ1: Pairwise Exact McNemar Tests</h2>
+<p class="note">Fewer than 2 tools in track; no pairwise McNemar comparisons.</p>
+<h2>RQ2: Miss Decomposition (TPR = Coverage &times; Recall_app)</h2>
+<table><thead><tr><th>Track</th><th>Tool</th><th>|GT_t|</th><th>Coverage</th><th>Recall_app</th><th>TP</th><th>FN</th><th>no_rule</th><th>tool_error</th><th>rule_missed</th></tr></thead>
+<tbody><tr><td>runtime</td><td>steampipe</td><td>50</td><td>0.740</td><td>0.757</td><td>28</td><td>22</td><td>13</td><td>0</td><td>9</td></tr></tbody></table>
+<div class="chart"><strong>RQ2 Visual: TP (green), no_rule (gray), tool_error (amber), rule_missed (red)</strong><br>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 66" width="100%" style="max-width:720px;font-family:sans-serif;font-size:12px;">
+<text x="167" y="29" text-anchor="end" fill="#0f172a">runtime/steampipe</text>
+<rect x="175.0" y="17" width="235.2" height="16" fill="#16a34a"/>
+<rect x="410.2" y="17" width="109.2" height="16" fill="#94a3b8"/>
+<rect x="519.4" y="17" width="75.6" height="16" fill="#dc2626"/>
+<text x="605" y="29" fill="#334155">TP=28, NR=13, TE=0, RM=9</text>
+</svg>
+</div>
+<h2>Markdown Summary</h2>
+<pre># CloudSecBench Run Report: r20261126-2
+
+- **Purpose:** `main`
+- **Region:** `ap-southeast-2`
+- **Git commit:** `3f4546edc6afaafd4da9cb88fc42a67e42e011b7` (`git_dirty=False`)
+- **Benchmark yield:** 50/50 included in GT
+
+## RQ1: Detection Performance (Micro-Average, Basis Split &amp; Macro)
+
+### Track: `runtime`
+
+| Tool | \|GT_t\| | Checkable | TPR (All) | Wilson 95% CI | TPR (cis+fsbp) | FPR | Youden J | Macro TPR | Precision* | F1* |
+|---|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|
+| steampipe | 50 | 37 | 0.560 | [0.423, 0.688] | 0.655 | 0.027 | 0.533 | 0.732 | 0.966 | 0.709 |
+
+*Note: Precision and F1 depend on the synthetic ENV A:ENV B ratio and should be interpreted alongside TPR/FPR/J.*
+
+- **Union TPR (`runtime`):** 28/50 (0.560)
+- **Missed by all tools:** `cloudtrail.not_configured`, `ec2.ec2_overlapping_security_group`, `ec2.ec2_security_group_whitelists_unknown_cidrs`, `ec2.ec2_unexpected_security_group`, `ec2.ec2_unneeded_security_group`, `ec2.security_group_opens_all_ports_to_all`, `ec2.security_group_opens_all_ports_to_self`, `ec2.security_group_opens_icmp_to_all`, `ec2.security_group_opens_plaintext_port`, `ec2.security_group_opens_port_range`, `ec2.security_group_whitelists_aws`, `ec2.security_group_whitelists_aws_ip_from_banned_region`, `iam.assume_role_no_mfa`, `iam.assume_role_policy_allows_all`, `iam.password_policy_expiration_threshold`, `iam.password_policy_minimum_length`, `iam.password_policy_no_lowercase_required`, `iam.password_policy_no_numbers_required`, `iam.password_policy_no_symbol_required`, `iam.password_policy_no_uppercase_required`, `iam.password_policy_reuse_enabled`, `ses.identity_world_policy`
+- **Unique to `steampipe`:** none
+
+## RQ1: Pairwise Exact McNemar Tests
+
+*Fewer than 2 tools in track; no pairwise McNemar comparisons.*
+
+## RQ2: Miss Decomposition (`TPR = Coverage * Recall_app`)
+
+### Track: `runtime`
+
+| Tool | \|GT_t\| | Coverage | Recall_app | TP | Total FN | `no_rule` | `tool_error` | `rule_missed` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| steampipe | 50 | 0.740 | 0.757 | 28 | 22 | 13 | 0 | 9 |
+
+## Per-Category Breakdown
+
+### `runtime` / `steampipe`
+
+| Category | GT | Checkable | TP | FN | FP | TN | TPR | FPR |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `encryption_at_rest` | 3 | 3 | 3 | 0 | 0 | 3 | 1.000 | 0.000 |
+| `encryption_in_transit` | 1 | 1 | 1 | 0 | 0 | 1 | 1.000 | 0.000 |
+| `iam_overprivilege` | 2 | 1 | 1 | 1 | 0 | 1 | 0.500 | 0.000 |
+| `identity_auth` | 8 | 7 | 0 | 8 | 0 | 7 | 0.000 | 0.000 |
+| `inventory_hygiene` | 4 | 1 | 1 | 3 | 0 | 1 | 0.250 | 0.000 |
+| `key_management` | 1 | 1 | 1 | 0 | 0 | 1 | 1.000 | 0.000 |
+| `logging_monitoring` | 8 | 8 | 7 | 1 | 1 | 7 | 0.875 | 0.125 |
+| `network_exposure` | 11 | 4 | 3 | 8 | 0 | 4 | 0.273 | 0.000 |
+| `public_access` | 9 | 8 | 8 | 1 | 0 | 8 | 0.889 | 0.000 |
+| `secrets_exposure` | 1 | 1 | 1 | 0 | 0 | 1 | 1.000 | 0.000 |
+| `versioning_backup` | 1 | 1 | 1 | 0 | 0 | 1 | 1.000 | 0.000 |
+| `vulnerability_scanning` | 1 | 1 | 1 | 0 | 0 | 1 | 1.000 | 0.000 |
+
+## Cross-Run Stability (`purpose=main`, runs=4)
+
+| Track | Tool | Runs | Min TP Jaccard | Mean TP Jaccard | Min FP Jaccard | Changed TP IDs |
+|---|---|---|---:|---:|---:|---|
+| iac | checkov | r20261125-1, r20261125-2, r20261126-1 | 1.000 | 1.000 | 1.000 | none |
+| iac | trivy | r20261125-1, r20261125-2, r20261126-1 | 1.000 | 1.000 | 1.000 | none |
+| runtime | cloudsploit | r20261125-1, r20261125-2, r20261126-1 | 1.000 | 1.000 | 1.000 | none |
+| runtime | prowler | r20261125-1, r20261125-2, r20261126-1 | 1.000 | 1.000 | 1.000 | none |
+| runtime | scoutsuite | r20261125-1, r20261125-2, r20261126-1 | 1.000 | 1.000 | 1.000 | none |
+| runtime | steampipe | r20261125-1, r20261125-2, r20261126-1, r20261126-2 | 0.000 | 0.500 | 0.000 | `cloudtrail.no_data_logging`, `cloudtrail.no_log_file_validation`, `cloudtrail.no_logging`, `cloudwatch.alarm_without_actions`, `config.config_recorder_not_configured`, `ebs.ebs_default_encryption_disabled`, `ebs.ebs_snapshot_unencrypted`, `ebs.ebs_volume_unencrypted`, `ec2.ec2_unused_security_group`, `ec2.instance_with_public_ip`, `ec2.instance_with_user_data_secrets`, `ec2.security_group_opens_known_port_to_all`, `ec2.security_group_opens_port_to_all`, `ecr.ecr_repo_public`, `ecr.ecr_scanning_disabled`, `elb.no_access_logs`, `glacier.glacier_public`, `iam.admin_iam_policy`, `kms.key_rotation_disabled`, `kms.kms_key_exposed`, `s3.allow_cleartext`, `s3.no_logging`, `s3.no_versioning`, `s3.s3_getobject_only`, `s3.s3_public`, `s3.website_enabled`, `sns.topic_world_policy`, `sqs.queue_world_policy` |
+
+## Diagnostics
+
+- **Extra findings (not counted as FP):** 143
+- **Warnings:** 0
+</pre>
+</body>
+</html>

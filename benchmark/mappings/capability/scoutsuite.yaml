@@ -1,0 +1,152 @@
+schema_version: 1
+tool: scoutsuite
+tool_version: 5.14.0
+track: runtime
+built_from: ScoutSuite 5.14.0 default AWS ruleset
+rules:
+  cloudtrail-no-data-logging:
+  - cloudtrail.no_data_logging
+  cloudtrail-no-log-file-validation:
+  - cloudtrail.no_log_file_validation
+  cloudtrail-no-logging:
+  - cloudtrail.no_logging
+  cloudtrail-not-configured:
+  - cloudtrail.not_configured
+  cloudwatch-alarm-without-actions:
+  - cloudwatch.alarm_without_actions
+  config-recorder-not-configured:
+  - config.config_recorder_not_configured
+  ec2-ebs-default-encryption-disabled:
+  - ebs.ebs_default_encryption_disabled
+  ec2-ebs-snapshot-not-encrypted:
+  - ebs.ebs_snapshot_unencrypted
+  ec2-ebs-volume-not-encrypted:
+  - ebs.ebs_volume_unencrypted
+  ec2-instance-with-user-data-secrets:
+  - ec2.instance_with_user_data_secrets
+  ec2-security-group-opens-DNS-port-to-all:
+  - ec2.security_group_opens_known_port_to_all
+  ec2-security-group-opens-MongoDB-port-to-all:
+  - ec2.security_group_opens_known_port_to_all
+  ec2-security-group-opens-MsSQL-port-to-all:
+  - ec2.security_group_opens_known_port_to_all
+  ec2-security-group-opens-MySQL-port-to-all:
+  - ec2.security_group_opens_known_port_to_all
+  ec2-security-group-opens-NFS-port-to-all:
+  - ec2.security_group_opens_known_port_to_all
+  ec2-security-group-opens-Oracle DB-port-to-all:
+  - ec2.security_group_opens_known_port_to_all
+  ec2-security-group-opens-PostgreSQL-port-to-all:
+  - ec2.security_group_opens_known_port_to_all
+  ec2-security-group-opens-RDP-port-to-all:
+  - ec2.security_group_opens_known_port_to_all
+  ec2-security-group-opens-SMTP-port-to-all:
+  - ec2.security_group_opens_known_port_to_all
+  ec2-security-group-opens-SSH-port-to-all:
+  - ec2.security_group_opens_known_port_to_all
+  ec2-security-group-opens-TCP-port-to-all:
+  - ec2.security_group_opens_port_to_all
+  ec2-security-group-opens-UDP-port-to-all:
+  - ec2.security_group_opens_port_to_all
+  ec2-security-group-opens-all-ports-to-all:
+  - ec2.security_group_opens_all_ports_to_all
+  ec2-security-group-opens-all-ports-to-self:
+  - ec2.security_group_opens_all_ports_to_self
+  ec2-security-group-opens-icmp-to-all:
+  - ec2.security_group_opens_icmp_to_all
+  ec2-security-group-opens-plaintext-port-FTP:
+  - ec2.security_group_opens_plaintext_port
+  ec2-security-group-opens-plaintext-port-Telnet:
+  - ec2.security_group_opens_plaintext_port
+  ec2-security-group-opens-port-range:
+  - ec2.security_group_opens_port_range
+  ec2-security-group-whitelists-aws:
+  - ec2.security_group_whitelists_aws
+  ec2-unused-security-group:
+  - ec2.ec2_unused_security_group
+  elb-no-access-logs:
+  - elb.no_access_logs
+  iam-assume-role-lacks-external-id-and-mfa:
+  - iam.assume_role_no_mfa
+  iam-assume-role-policy-allows-all:
+  - iam.assume_role_policy_allows_all
+  iam-managed-policy-allows-full-privileges:
+  - iam.admin_iam_policy
+  iam-password-policy-expiration-threshold:
+  - iam.password_policy_expiration_threshold
+  iam-password-policy-minimum-length:
+  - iam.password_policy_minimum_length
+  iam-password-policy-no-expiration:
+  - iam.password_policy_expiration_threshold
+  iam-password-policy-reuse-enabled:
+  - iam.password_policy_reuse_enabled
+  kms-cmk-rotation-disabled:
+  - kms.key_rotation_disabled
+  s3-bucket-AllUsers-read:
+  - s3.s3_public
+  - glacier.glacier_public
+  s3-bucket-AllUsers-read_acp:
+  - s3.s3_public
+  - glacier.glacier_public
+  s3-bucket-AllUsers-write:
+  - s3.s3_public
+  - glacier.glacier_public
+  s3-bucket-AllUsers-write_acp:
+  - s3.s3_public
+  - glacier.glacier_public
+  s3-bucket-allowing-cleartext:
+  - s3.allow_cleartext
+  s3-bucket-no-logging:
+  - s3.no_logging
+  s3-bucket-no-versioning:
+  - s3.no_versioning
+  s3-bucket-world-Delete-policy:
+  - s3.s3_public
+  - glacier.glacier_public
+  s3-bucket-world-Get-policy:
+  - s3.s3_getobject_only
+  - s3.s3_public
+  - glacier.glacier_public
+  s3-bucket-world-List-policy:
+  - s3.s3_public
+  - glacier.glacier_public
+  s3-bucket-world-Put-policy:
+  - s3.s3_public
+  - glacier.glacier_public
+  s3-bucket-world-policy-star:
+  - s3.s3_public
+  - glacier.glacier_public
+  ses-identity-world-SendEmail-policy:
+  - ses.identity_world_policy
+  ses-identity-world-SendRawEmail-policy:
+  - ses.identity_world_policy
+  sns-topic-world-AddPermission-policy:
+  - sns.topic_world_policy
+  sns-topic-world-DeleteTopic-policy:
+  - sns.topic_world_policy
+  sns-topic-world-GetTopicAttributes-policy:
+  - sns.topic_world_policy
+  sns-topic-world-ListSubscriptionsByTopic-policy:
+  - sns.topic_world_policy
+  sns-topic-world-Publish-policy:
+  - sns.topic_world_policy
+  sns-topic-world-RemovePermission-policy:
+  - sns.topic_world_policy
+  sns-topic-world-SetTopicAttributes-policy:
+  - sns.topic_world_policy
+  sns-topic-world-Subscribe-policy:
+  - sns.topic_world_policy
+  sqs-queue-world-ChangeMessageVisibility-policy:
+  - sqs.queue_world_policy
+  sqs-queue-world-DeleteMessage-policy:
+  - sqs.queue_world_policy
+  sqs-queue-world-GetQueueAttributes-policy:
+  - sqs.queue_world_policy
+  sqs-queue-world-GetQueueUrl-policy:
+  - sqs.queue_world_policy
+  sqs-queue-world-PurgeQueue-policy:
+  - sqs.queue_world_policy
+  sqs-queue-world-ReceiveMessage-policy:
+  - sqs.queue_world_policy
+  sqs-queue-world-SendMessage-policy:
+  - sqs.queue_world_policy

@@ -1,0 +1,15 @@
+{
+  "boto3": "1.43.78",
+  "providers": {
+    "aws": "5.100.0",
+    "random": "3.9.1",
+    "time": "0.14.2"
+  },
+  "python": "3.12.13",
+  "run_id": "r20261124-3",
+  "schema": "cloudsecbench.versions/1",
+  "terraform": "1.15.8",
+  "tools": {
+    "prowler": "5.48.0"
+  }
+}

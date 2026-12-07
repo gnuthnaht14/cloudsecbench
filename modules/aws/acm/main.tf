@@ -1,5 +1,5 @@
 resource "aws_acm_certificate" "main" {
-  count = var.certificate_transparency_disabled ? 1 : 0
+  count             = var.certificate_transparency_disabled ? 1 : 0
   domain_name       = "example.com"
   validation_method = "EMAIL"
 

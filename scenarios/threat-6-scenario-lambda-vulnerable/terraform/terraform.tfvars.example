@@ -1,0 +1,5 @@
+# Copy to terraform.tfvars and edit.
+# `profile` can stay empty when you use AWS_* environment variables.
+profile = ""
+cgid    = "lab01"
+region  = "us-east-1"

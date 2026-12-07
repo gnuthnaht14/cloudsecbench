@@ -11,7 +11,7 @@ variable "glacier_transition_days" {
 }
 
 variable "allow_public_policy" {
-  description = "When true, allow creation of a public S3 bucket policy and public access block for the glacier bucket. Only enable if account-level Block Public Access is disabled."
+  description = "When true, create the public S3 bucket policy and public access block for the glacier bucket. This is the finding itself; set to false only when account-level Block Public Access would reject it."
   type        = bool
-  default     = false
+  default     = true
 }
