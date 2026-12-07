@@ -30,11 +30,21 @@ noteFix.txt
 *:Zone.Identifier
 *Zone.Identifier
 
-# Python bytecode
+# Python bytecode and test cache
 __pycache__/
 *.pyc
+.pytest_cache/
 
 # Benchmark run raw outputs and Terraform plans
 results/*/baseline/raw/
 results/*/*/raw/
 results/*/*/plan.json
+
+# Local drafts, documents, and export archives
+*.pdf
+/*.zip
+thesis*/
+sample_thesis/
+output/
+review/
+tmp/
