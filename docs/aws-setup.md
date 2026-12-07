@@ -21,7 +21,7 @@ Empirical single-service Terraform apply/destroy checks in `ap-southeast-2` acro
 | Service | Usability | Notes |
 |---|---|---|
 | `s3`, `glacier`, `ebs`, `kms`, `sns`, `sqs`, `ecr`, `cloudwatch`, `ses`, `cloudtrail`, `config`, `elb` | Usable | Clean apply & destroy (KMS keys enter free `PendingDeletion` window) |
-| `iam` | Partial (9/11) | `iam:CreateGroup` denied by SCP `p-escmkwmv` (excludes `inline_group_policy`, `admin_not_indicated_policy`) |
+| `iam` | Partial (10/15) | `iam:CreateGroup` denied by SCP `p-escmkwmv` (excludes `inline_group_policy`, `admin_not_indicated_policy`); 3 other wired flags are unimplemented or unverified |
 | `ec2` | Partial (16/17) | `t3.micro` usable; `t2.micro` blocked by Free Tier restriction (`disallowed_instance_type`) |
 
 ## ENV A Variant Split
@@ -38,3 +38,5 @@ Mutually exclusive Terraform flags in `sadcloud` are separated into two sequenti
 - **ScoutSuite:** `5.14.0` (exit code `200` indicates non-fatal collection errors recorded in `scoutsuite_errors_aws-*.json`)
 - **Steampipe + Powerpipe:** Steampipe `v2.5.1` (`aws v1.36.0`), Powerpipe `v1.6.0` (`steampipe-mod-aws-compliance v1.14.0`)
 - **CloudSploit:** `cf9cd42d` (Node `v22.14.0`)
+- **Checkov:** `3.4.11` (IaC track, scans saved `plan.json`)
+- **Trivy:** `0.76.2` (IaC track, scans saved `plan.json`)

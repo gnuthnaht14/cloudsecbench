@@ -17,6 +17,11 @@ Requirements:
 | `test_resource_index.py` | Resource index extraction (`arn`, `ids`, `tf_address`) from Terraform state JSON |
 | `test_cleanup.py` | Leftover resource checks, KMS pending-deletion filtering, and stale EC2 tag filtering |
 | `test_adapter_prowler.py` | Prowler OCSF normalization, `AccessDenied` error capture, exit-code handling, and version checks |
+| `test_adapter_scoutsuite.py` | ScoutSuite JS/JSON normalization, collection error capture, and exit-code `200` handling |
+| `test_adapter_steampipe.py` | Steampipe/Powerpipe benchmark export normalization, exit-code handling, and missing-export checks |
+| `test_adapter_cloudsploit.py` | CloudSploit JSON normalization, warning/error capture, and CodeStar shim handling |
+| `test_adapter_checkov.py` | Checkov Terraform `plan.json` scan normalization and IaC address matching |
+| `test_adapter_trivy.py` | Trivy Terraform `plan.json` scan normalization and IaC address matching |
 | `test_scoring.py` | Resource/account/IaC matching, baseline subtraction, miss labels, Wilson CI, McNemar, and Jaccard stability |
 | `test_report.py` | Offline Markdown and HTML/SVG report generation from saved run artifacts |
 | `test_cli.py` | CLI orchestration, contract validation, and pre-flight safety guards |
